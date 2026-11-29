@@ -1,6 +1,7 @@
 import { content, site } from '@/lib/portfolio'
 import { Glyph } from '@/components/icons'
 import { Heatmap } from '@/components/heatmap'
+import { AlsoSkills } from '@/components/also-skills'
 import { BP_NODE, BP_PG, BP_SQL, BP_TI, TEX_LAYERS } from '@/components/blueprints'
 
 export function Nav() {
@@ -128,15 +129,7 @@ export function Skills() {
             <div><div className="t1">Soporte TI</div><div className="t2">Inventario de equipos, actas de entrega, trato con usuarios y limpieza preventiva.</div></div>
           </div>
         </div>
-        <div className="also">
-          {extraGroups.map((g) => (
-            <div className="grp" key={g.title}>
-              <div className="lbl">{g.title}</div>
-              <div className="items">{g.items.map((it) => <span key={it}>{it}</span>)}</div>
-              {'note' in g && g.note && <div className="note">{g.note as string}</div>}
-            </div>
-          ))}
-        </div>
+        <AlsoSkills groups={extraGroups} />
       </div>
     </section>
   )

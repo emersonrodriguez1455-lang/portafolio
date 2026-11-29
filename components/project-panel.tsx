@@ -55,6 +55,7 @@ export function ProjectPanel({ project, index, onClose }: { project: ProjectView
       <div className="sheet">
         <div className="tex"><i className="dots" /><i className="glow" /></div>
         <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: REG }} />
+        <button ref={closeRef} type="button" className="sh-close" aria-label="Cerrar proyecto" onClick={onClose}>{Glyph.x}</button>
         {p && (
           <div className="sh-in" ref={inRef} key={p.id}>
             <div className="sh-top">
@@ -63,7 +64,6 @@ export function ProjectPanel({ project, index, onClose }: { project: ProjectView
                 <span className={`pill${p.live ? ' live' : ''}`}>{p.status}</span>
                 <h3 id="sh-title">{p.title}</h3>
               </div>
-              <button ref={closeRef} type="button" className="sh-close" aria-label="Cerrar proyecto" onClick={onClose}>{Glyph.x}</button>
             </div>
 
             <div className="sh-row">

@@ -520,3 +520,95 @@ nav{transition:opacity .25s}
   .tile.ti .bp{left:6%;right:auto;margin:0;width:88%;top:auto;bottom:16px;transform:none}
   .tile.t-pg .bp{top:86px}
 }
+
+/* ======= móvil: ronda de pulido ======= */
+h1,.head h2,.gp h3,.sheet h3,.cc h2{text-wrap:balance}
+.sh-close{position:absolute;right:18px;top:18px;z-index:6;width:44px;height:44px;background:rgba(14,14,18,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sh-top{padding-right:56px}
+.also-toggle{display:none}
+.cc .mail{padding:8px 0}
+.tog button{width:44px;height:44px}
+.tog{padding:3px}
+@media (max-width:640px){
+  /* navegación: áreas táctiles de 44 px */
+  nav{padding:4px 4px 4px 8px}
+  nav .links{gap:0}
+  nav .links a{display:flex;align-items:center;min-height:44px;padding:0 8px;font-size:13px}
+  nav .cv{min-height:44px;min-width:44px;justify-content:center;padding:0 13px;margin-left:2px}
+  nav .cv svg{width:16px;height:16px}
+  /* hero */
+  h1{font-size:clamp(60px,18.2vw,100px)}
+  .kicker{margin-bottom:16px}
+  .role{font-size:19px;margin:18px 0 14px}
+  .hero .cta .btn{min-height:50px}
+  .heat .tag{font-size:12px}
+  .heat .t,.heat .legend{font-size:12px}
+  /* tarjetas del carrusel plano */
+  .fcard .gp{padding:18px 16px 16px}
+  .fcard .gp .pill{font-size:12px}
+  .fcard .gp .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fcard .gp .b{min-height:46px;justify-content:center;font-size:15px}
+  .fcard .gp .b.main{grid-column:1/-1}
+  .fcard .gp .b:only-of-type{grid-column:1/-1}
+  .chip{font-size:13px}
+  .pill{font-size:12px}
+  .counter .n{font-size:64px}
+  .arr{width:48px;height:48px}
+  /* habilidades */
+  .bento{grid-auto-rows:minmax(122px,auto)}
+  .tile{padding:18px}
+  .tile.ti{min-height:200px;grid-row:auto;align-items:flex-start;padding-top:22px}
+  .tile.ti .bp{top:auto;bottom:16px}
+  .tile .name small,.tile .name{font-size:12.5px}
+  .tile.big .name{font-size:13px}
+  .also{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  .grp{padding:16px 16px}
+  .grp .lbl{font-size:12px;margin-bottom:10px}
+  .grp .items span{font-size:13.5px;padding:6px 10px}
+  .also[data-open=false] .grp:nth-child(n+4){display:none}
+  .also-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:10px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);font-weight:600;font-size:15px;color:var(--text)}
+  .also-toggle svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+  /* sobre mí */
+  .head p{font-size:15px}
+  /* contacto */
+  .cc .btns .btn{min-height:52px}
+  .cc .mail{font-size:clamp(14px,4.4vw,19px);padding:10px 0}
+  /* panel como hoja inferior */
+  .sheet{max-height:94dvh;border-radius:24px 24px 0 0}
+  .sh-in{display:flex;flex-direction:column;gap:18px;padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+  .sh-row,.sh-row+.sh-row{display:contents;margin:0}
+  .sh-top{order:0;margin-bottom:0;padding-right:52px}
+  .frame{order:1}
+  .sh-left{order:2}
+  .sh-right{order:3}
+  .flow{order:4}
+  .case{order:5;margin-top:4px;padding-top:20px}
+  .sh-close{right:12px;top:12px}
+  .sh-top .idx{margin-bottom:10px}
+  .sheet h3{font-size:30px;line-height:1.02}
+  .sheet .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sheet .b{min-height:50px;justify-content:center;font-size:15px}
+  .sheet .btns .b.main{grid-column:auto}
+  .sheet .btns .b:only-child{grid-column:1/-1}
+  .sh-left p{font-size:15.5px}
+  .vcap{font-size:12.5px}
+  .cs{padding:16px 16px}
+  .cs p,.cs li{font-size:15px}
+  .sh-note{font-size:12px;margin-top:12px}
+  .shot .cap{font-size:12px;padding:5px 10px}
+  .flow .fl{font-size:12px}
+}
+@media (max-width:380px){
+  nav .links a{padding:0 6px;font-size:12.5px}
+  .tile.big .name b{font-size:38px}
+}
+@media (max-width:640px){.sh-in>*{flex-shrink:0}}
+@media (max-width:640px){.sh-in .frame,.sh-in .flow,.sh-in .sh-left,.sh-in .sh-right,.sh-in .case,.sh-in .sh-top{flex-shrink:0}.sh-in .flow{order:4}}
+footer .big{padding-bottom:.16em}
+@media (max-width:640px){
+  .cc h2{font-size:min(12.6vw,56px)}
+  .tile.ti{min-height:214px}
+  .tile.ti .bp{width:94%;left:3%;bottom:14px}
+}
+@media (max-width:640px){.cc .mail{font-size:clamp(12px,3.85vw,19px);letter-spacing:-.02em;word-break:normal}}
+@media (max-width:640px){.cc .mail{min-height:44px;display:inline-flex;align-items:center}}

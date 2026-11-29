@@ -6,6 +6,7 @@ import '@fontsource/jetbrains-mono/latin-500.css'
 import content from '@/content/content.json'
 import { GoogleAnalytics } from '@/components/google-analytics'
 import { SITE_URL, SEO_TITLE, SEO_DESCRIPTION, buildJsonLd } from '@/lib/site'
+import { LITE_BOOT } from '@/lib/lite'
 import './globals.css'
 
 // Clash Display y Satoshi (Fontshare) se sirven desde /public/fonts; JetBrains Mono con @fontsource.
@@ -53,7 +54,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-GT">
+    <html lang="es-GT" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LITE_BOOT }} />
+        <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       {/* Algunas extensiones del navegador agregan atributos al <body> antes de hidratar; se ignoran solo en este nodo */}
       <body suppressHydrationWarning>
         <script

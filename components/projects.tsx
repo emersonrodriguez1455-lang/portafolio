@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PROJECTS, type ProjectView } from '@/lib/portfolio'
 import { Chip, Glyph } from '@/components/icons'
 import { ProjectPanel } from '@/components/project-panel'
+import { isLite } from '@/lib/lite'
 
 const W = 860, STR = 28, TOTAL = 24, XS = 640, ZS = 210, RY = 30
 const R = W / ((TOTAL * Math.PI) / 180)
@@ -48,7 +49,17 @@ export function Projects() {
   const tap = useRef<{ x: number | null; moved: number }>({ x: null, moved: 0 })
   const lock = useRef(false)
   const activeRef = useRef(active)
+  const [lite, setLite] = useState(false)
   activeRef.current = active
+
+  useEffect(() => {
+    const root = document.documentElement
+    const sync = () => setLite(isLite())
+    sync()
+    const mo = new MutationObserver(sync)
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] })
+    return () => mo.disconnect()
+  }, [])
 
   const modeOf = (p: ProjectView): Mode => (p.img.dark ? themes[p.id] ?? 'light' : 'light')
   const imgOf = (p: ProjectView) => (modeOf(p) === 'dark' && p.img.dark ? p.img.dark : p.img.light)
@@ -166,13 +177,17 @@ export function Projects() {
             <div className="track">
               {PROJECTS.map((p, i) => {
                 const d = i - active, ad = Math.abs(d)
+                const maxAd = lite ? 1 : 2
+                const shown = ad <= maxAd
+                const img = shown ? imgOf(p) : ''
                 return (
                   <div
                     key={p.id}
                     className="p3d"
                     role="button"
-                    tabIndex={ad > 2 ? -1 : 0}
+                    tabIndex={shown ? 0 : -1}
                     aria-label={`Ver proyecto: ${p.title}`}
+                    aria-hidden={!shown}
                     onClick={() => {
                       if (Math.abs(drag.current.moved) >= 6) return
                       if (i !== active) setActive(i)
@@ -185,15 +200,20 @@ export function Projects() {
                       setOpen(p.id)
                     }}
                     style={{
-                      transform: `translate3d(${d * XS}px,0,${-ad * ZS}px) rotateY(${-d * RY}deg)`,
+                      transform: lite
+                        ? `translate3d(${d * XS}px,0,0) scale(${ad === 0 ? 1 : 0.86})`
+                        : `translate3d(${d * XS}px,0,${-ad * ZS}px) rotateY(${-d * RY}deg)`,
+                      ['--tx' as string]: `${d * XS}px`,
+                      ['--sc' as string]: ad === 0 ? 1 : 0.86,
                       ['--dim' as string]: d === 0 ? 1 : Math.max(0.2, 0.52 - 0.14 * (ad - 1)),
-                      ['--img' as string]: `url("${imgOf(p)}")`,
+                      ...(img ? { ['--img' as string]: `url("${img}")` } : {}),
                       ...(p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : {}),
-                      opacity: ad > 2 ? 0 : 1,
-                      pointerEvents: ad > 2 ? 'none' : 'auto',
+                      opacity: shown ? 1 : 0,
+                      pointerEvents: shown ? 'auto' : 'none',
                     }}
                   >
-                    {strips.map((s) => (
+                    <span className="p3d-shot" aria-hidden="true" />
+                    {!lite && shown && strips.map((s) => (
                       <span key={s.k} className={`strip${s.k === 0 ? ' first' : s.k === STR - 1 ? ' last' : ''}`} style={s.style} />
                     ))}
                   </div>
@@ -207,7 +227,7 @@ export function Projects() {
       </div>
 
       <div className="flat" ref={flatRef}>
-        {PROJECTS.map((p) => (
+        {PROJECTS.map((p, i) => (
           <div className="fcard" key={p.id}>
             <div
               className="fshot"
@@ -218,8 +238,18 @@ export function Projects() {
               onPointerMove={(e) => { if (tap.current.x !== null) tap.current.moved = e.clientX - tap.current.x }}
               onClick={() => { if (Math.abs(tap.current.moved) < 8) setOpen(p.id) }}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(p.id) } }}
-              style={{ ['--img' as string]: `url("${imgOf(p)}")`, ...(p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : {}) }}
+              style={p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : undefined}
             >
+              <img
+                className="fshot-img"
+                src={imgOf(p)}
+                alt=""
+                width={860}
+                height={538}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                draggable={false}
+              />
               <Toggle p={p} mode={modeOf(p)} set={setMode(p.id)} />
             </div>
             <div className="gp"><Info p={p} onOpen={() => setOpen(p.id)} /></div>

@@ -81,20 +81,20 @@ export function Skills() {
         <div className="bento">
           <div className="tile big t-node">
             <div className="tex big" dangerouslySetInnerHTML={tex(BP_NODE)} />
-            <img className="ico inv" src="/icons/nodejs.svg" alt="" width={96} height={96} />
+            <img className="ico inv" loading="lazy" decoding="async" src="/icons/nodejs.svg" alt="" width={96} height={96} />
             <div className="name"><b>Node.js</b>Backend · Express · APIs REST<small>en estudio · nivel inicial</small></div>
             <span className="ghostname">API</span>
           </div>
-          <div className="tile t-js"><div className="tex" /><img className="ico" src="/icons/javascript.svg" alt="" width={42} height={42} /><div className="name">JavaScript</div></div>
-          <div className="tile t-ex"><div className="tex" /><img className="ico inv" src="/icons/express.svg" alt="" width={42} height={42} /><div className="name">Express</div></div>
+          <div className="tile t-js"><div className="tex" /><img className="ico" loading="lazy" decoding="async" src="/icons/javascript.svg" alt="" width={42} height={42} /><div className="name">JavaScript</div></div>
+          <div className="tile t-ex"><div className="tex" /><img className="ico inv" loading="lazy" decoding="async" src="/icons/express.svg" alt="" width={42} height={42} /><div className="name">Express</div></div>
           <div className="tile sql"><div className="tex big" dangerouslySetInnerHTML={tex(BP_SQL)} /><div className="big-txt">SQL</div><code>SELECT * FROM skills;</code></div>
-          <div className="tile t-react"><div className="tex" /><img className="ico" src="/icons/react.svg" alt="" width={42} height={42} /><div className="name">React</div></div>
-          <div className="tile t-tw"><div className="tex" /><img className="ico" src="/icons/tailwindcss.svg" alt="" width={42} height={42} /><div className="name">Tailwind CSS</div></div>
-          <div className="tile t-pg"><div className="tex big" dangerouslySetInnerHTML={tex(BP_PG)} /><img className="ico" src="/icons/postgresql.svg" alt="" width={72} height={72} /><div className="name">PostgreSQL<small>base de datos · nivel básico</small></div><span className="ghostname">PG</span></div>
-          <div className="tile t-mysql"><div className="tex" /><img className="ico" src="/icons/mysql.svg" alt="" width={42} height={42} /><div className="name">MySQL</div></div>
-          <div className="tile t-git"><div className="tex" /><img className="ico" src="/icons/git.svg" alt="" width={42} height={42} /><div className="name">Git</div></div>
-          <div className="tile t-gh"><div className="tex" /><img className="ico inv" src="/icons/github.svg" alt="" width={42} height={42} /><div className="name">GitHub</div></div>
-          <div className="tile t-vc"><div className="tex" /><img className="ico inv" src="/icons/vercel.svg" alt="" width={42} height={42} /><div className="name">Vercel</div></div>
+          <div className="tile t-react"><div className="tex" /><img className="ico" loading="lazy" decoding="async" src="/icons/react.svg" alt="" width={42} height={42} /><div className="name">React</div></div>
+          <div className="tile t-tw"><div className="tex" /><img className="ico" loading="lazy" decoding="async" src="/icons/tailwindcss.svg" alt="" width={42} height={42} /><div className="name">Tailwind CSS</div></div>
+          <div className="tile t-pg"><div className="tex big" dangerouslySetInnerHTML={tex(BP_PG)} /><img className="ico" loading="lazy" decoding="async" src="/icons/postgresql.svg" alt="" width={72} height={72} /><div className="name">PostgreSQL<small>base de datos · nivel básico</small></div><span className="ghostname">PG</span></div>
+          <div className="tile t-mysql"><div className="tex" /><img className="ico" loading="lazy" decoding="async" src="/icons/mysql.svg" alt="" width={42} height={42} /><div className="name">MySQL</div></div>
+          <div className="tile t-git"><div className="tex" /><img className="ico" loading="lazy" decoding="async" src="/icons/git.svg" alt="" width={42} height={42} /><div className="name">Git</div></div>
+          <div className="tile t-gh"><div className="tex" /><img className="ico inv" loading="lazy" decoding="async" src="/icons/github.svg" alt="" width={42} height={42} /><div className="name">GitHub</div></div>
+          <div className="tile t-vc"><div className="tex" /><img className="ico inv" loading="lazy" decoding="async" src="/icons/vercel.svg" alt="" width={42} height={42} /><div className="name">Vercel</div></div>
           <div className="tile ti">
             <div className="tex big" dangerouslySetInnerHTML={tex(BP_TI)} />
             {Glyph.headset}

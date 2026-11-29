@@ -33,10 +33,6 @@ export function Hero() {
           </div>
         </div>
         <div className="art">
-          <figure className="me">
-            <i className="me-glow" aria-hidden="true" />
-            <img src="/me/me-head.webp" alt="Emerson Sontay" width={300} height={300} decoding="async" />
-          </figure>
           <div className="term">
             <div className="bar"><i /><i /><i /><span>server.js</span></div>
             <pre>

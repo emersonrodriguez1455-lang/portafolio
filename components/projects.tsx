@@ -45,7 +45,10 @@ export function Projects() {
   const stageRef = useRef<HTMLDivElement>(null)
   const flatRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number | null; moved: number }>({ x: null, moved: 0 })
+  const tap = useRef<{ x: number | null; moved: number }>({ x: null, moved: 0 })
   const lock = useRef(false)
+  const activeRef = useRef(active)
+  activeRef.current = active
 
   const modeOf = (p: ProjectView): Mode => (p.img.dark ? themes[p.id] ?? 'light' : 'light')
   const imgOf = (p: ProjectView) => (modeOf(p) === 'dark' && p.img.dark ? p.img.dark : p.img.light)
@@ -67,7 +70,7 @@ export function Projects() {
   useEffect(() => {
     const fit = () => {
       const cw = stageRef.current?.clientWidth || window.innerWidth
-      const s = Math.min(1, cw / 1440) * (cw >= 1280 ? 0.86 : 1)
+      const s = Math.min(1, cw / 1440) * (cw >= 1280 ? 0.86 : 1) * 1.12
       setScale(s); setLeft((cw - 1440 * s) / 2)
     }
     fit()
@@ -93,9 +96,15 @@ export function Projects() {
       }
     }
     const key = (e: KeyboardEvent) => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
       if (document.body.classList.contains('lock')) return
       const r = stage.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || r.height === 0) return
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target !== stage) return
+        e.preventDefault()
+        setOpen(PROJECTS[activeRef.current]?.id ?? null)
+        return
+      }
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
       setActive((a) => Math.max(0, Math.min(PROJECTS.length - 1, a + (e.key === 'ArrowRight' ? 1 : -1))))
     }
     stage.addEventListener('pointerdown', down)
@@ -161,9 +170,20 @@ export function Projects() {
                   <div
                     key={p.id}
                     className="p3d"
-                    role="img"
-                    aria-label={p.img.alt}
-                    onClick={() => { if (Math.abs(drag.current.moved) < 6 && i !== active) setActive(i) }}
+                    role="button"
+                    tabIndex={ad > 2 ? -1 : 0}
+                    aria-label={`Ver proyecto: ${p.title}`}
+                    onClick={() => {
+                      if (Math.abs(drag.current.moved) >= 6) return
+                      if (i !== active) setActive(i)
+                      setOpen(p.id)
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key !== 'Enter' && e.key !== ' ') return
+                      e.preventDefault()
+                      if (i !== active) setActive(i)
+                      setOpen(p.id)
+                    }}
                     style={{
                       transform: `translate3d(${d * XS}px,0,${-ad * ZS}px) rotateY(${-d * RY}deg)`,
                       ['--dim' as string]: d === 0 ? 1 : Math.max(0.2, 0.52 - 0.14 * (ad - 1)),
@@ -189,7 +209,17 @@ export function Projects() {
       <div className="flat" ref={flatRef}>
         {PROJECTS.map((p) => (
           <div className="fcard" key={p.id}>
-            <div className="fshot" role="img" aria-label={p.img.alt} style={{ ['--img' as string]: `url("${imgOf(p)}")`, ...(p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : {}) }}>
+            <div
+              className="fshot"
+              role="button"
+              tabIndex={0}
+              aria-label={`Ver proyecto: ${p.title}`}
+              onPointerDown={(e) => { (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); tap.current = { x: e.clientX, moved: 0 } }}
+              onPointerMove={(e) => { if (tap.current.x !== null) tap.current.moved = e.clientX - tap.current.x }}
+              onClick={() => { if (Math.abs(tap.current.moved) < 8) setOpen(p.id) }}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(p.id) } }}
+              style={{ ['--img' as string]: `url("${imgOf(p)}")`, ...(p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : {}) }}
+            >
               <Toggle p={p} mode={modeOf(p)} set={setMode(p.id)} />
             </div>
             <div className="gp"><Info p={p} onOpen={() => setOpen(p.id)} /></div>

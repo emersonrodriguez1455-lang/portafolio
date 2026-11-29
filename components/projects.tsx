@@ -77,16 +77,18 @@ export function Projects() {
     }
   }, [])
 
-  // escala del escenario 3D
+  // escala del escenario 3D (resize agrupado en un frame para no forzar layout seguido)
   useEffect(() => {
     const fit = () => {
       const cw = stageRef.current?.clientWidth || window.innerWidth
       const s = Math.min(1, cw / 1440) * (cw >= 1280 ? 0.86 : 1) * 1.12
       setScale(s); setLeft((cw - 1440 * s) / 2)
     }
+    let id = 0
+    const onResize = () => { cancelAnimationFrame(id); id = requestAnimationFrame(fit) }
     fit()
-    window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
+    window.addEventListener('resize', onResize)
+    return () => { cancelAnimationFrame(id); window.removeEventListener('resize', onResize) }
   }, [])
 
   // arrastre, rueda horizontal y flechas del teclado
@@ -177,17 +179,13 @@ export function Projects() {
             <div className="track">
               {PROJECTS.map((p, i) => {
                 const d = i - active, ad = Math.abs(d)
-                const maxAd = lite ? 1 : 2
-                const shown = ad <= maxAd
-                const img = shown ? imgOf(p) : ''
                 return (
                   <div
                     key={p.id}
                     className="p3d"
                     role="button"
-                    tabIndex={shown ? 0 : -1}
+                    tabIndex={ad > 2 ? -1 : 0}
                     aria-label={`Ver proyecto: ${p.title}`}
-                    aria-hidden={!shown}
                     onClick={() => {
                       if (Math.abs(drag.current.moved) >= 6) return
                       if (i !== active) setActive(i)
@@ -206,14 +204,14 @@ export function Projects() {
                       ['--tx' as string]: `${d * XS}px`,
                       ['--sc' as string]: ad === 0 ? 1 : 0.86,
                       ['--dim' as string]: d === 0 ? 1 : Math.max(0.2, 0.52 - 0.14 * (ad - 1)),
-                      ...(img ? { ['--img' as string]: `url("${img}")` } : {}),
+                      ['--img' as string]: `url("${imgOf(p)}")`,
                       ...(p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : {}),
-                      opacity: shown ? 1 : 0,
-                      pointerEvents: shown ? 'auto' : 'none',
+                      opacity: ad > 2 ? 0 : 1,
+                      pointerEvents: ad > 2 ? 'none' : 'auto',
                     }}
                   >
                     <span className="p3d-shot" aria-hidden="true" />
-                    {!lite && shown && strips.map((s) => (
+                    {(!lite) && strips.map((s) => (
                       <span key={s.k} className={`strip${s.k === 0 ? ' first' : s.k === STR - 1 ? ' last' : ''}`} style={s.style} />
                     ))}
                   </div>
@@ -227,7 +225,7 @@ export function Projects() {
       </div>
 
       <div className="flat" ref={flatRef}>
-        {PROJECTS.map((p, i) => (
+        {PROJECTS.map((p) => (
           <div className="fcard" key={p.id}>
             <div
               className="fshot"
@@ -238,18 +236,8 @@ export function Projects() {
               onPointerMove={(e) => { if (tap.current.x !== null) tap.current.moved = e.clientX - tap.current.x }}
               onClick={() => { if (Math.abs(tap.current.moved) < 8) setOpen(p.id) }}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(p.id) } }}
-              style={p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : undefined}
+              style={{ ['--img' as string]: `url("${imgOf(p)}")`, ...(p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : {}) }}
             >
-              <img
-                className="fshot-img"
-                src={imgOf(p)}
-                alt=""
-                width={860}
-                height={538}
-                loading={i === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                draggable={false}
-              />
               <Toggle p={p} mode={modeOf(p)} set={setMode(p.id)} />
             </div>
             <div className="gp"><Info p={p} onOpen={() => setOpen(p.id)} /></div>

@@ -1129,19 +1129,17 @@ nav.topnav .links a{padding:8px 15px}
   .fcard .gp{margin:-14px 10px 0}
 }
 
-/* ======= Rendimiento: secciones fuera de vista y modo lite =======
-   content-visibility:auto evita layout/pintado de bloques que no se ven
-   (web.dev/articles/content-visibility). No se aplica a #proyectos porque
-   el panel fijo del proyecto vive dentro de esa sección. */
-#sobre-mi,#habilidades{content-visibility:auto;contain-intrinsic-size:auto 1600px}
-#contacto{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* El escenario recorta por overflow; contain:layout aísla el cálculo
+   sin recortar las tarjetas 3D (contain:paint sí las cortaría). */
+.stage3d,.flat{contain:layout}
 
-.fshot-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none;border-radius:inherit}
+/* Pausar el cursor del hero cuando esa sección no se ve. */
+html.off-hero .cursor{animation-play-state:paused}
+
 .p3d-shot{display:none}
 
-/* Modo lite (html.lite): PCs/móviles de bajos recursos, Save-Data,
-   prefers-reduced-motion, o ?lite=1. El diseño se simplifica: sin blur de
-   backdrop-filter, sin scanlines, carrusel plano (una captura, no 28 tiras 3D). */
+/* Modo lite: solo ?lite=1, Save-Data o prefers-reduced-motion.
+   El modo completo no usa estas reglas. */
 html.lite .p3d .strip{display:none!important}
 html.lite .p3d-shot{
   display:block;position:absolute;inset:0;border-radius:16px;background-image:var(--img);

@@ -69,13 +69,9 @@ export function ProjectPanel({ project, index, onClose }: { project: ProjectView
             <div className="sh-row">
               <figure className="frame">
                 {p.video ? (
-                  on ? (
-                    <video className="vidreal" controls muted playsInline preload="none" poster={p.video.poster} aria-label={`Video demo de ${p.title}`}>
-                      <source src={p.video.src} type="video/mp4" />
-                    </video>
-                  ) : (
-                    <img className="vidreal" src={p.video.poster} alt="" width={1280} height={720} decoding="async" />
-                  )
+                  <video className="vidreal" controls muted playsInline preload="none" poster={p.video.poster} aria-label={`Video demo de ${p.title}`}>
+                    {on && <source src={p.video.src} type="video/mp4" />}
+                  </video>
                 ) : (
                   <div className="vid shotsv"><Shots p={p} /></div>
                 )}

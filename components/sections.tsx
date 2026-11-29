@@ -20,10 +20,13 @@ export function Hero() {
             <a className="btn primary" href={site.cvUrl} download>{Glyph.download}Descargar CV</a>
             <a className="btn ghost" href="#proyectos">Ver proyectos&nbsp;↓</a>
           </div>
-          <div className="facts" aria-label="Datos rápidos">
-            <div><b>{PROJECTS.length}</b><span>proyectos</span></div>
-            <div><b>GT</b><span>{site.location.split(',')[0]}</span></div>
-            <div><b>Jr</b><span>Backend</span></div>
+          <div className="factsw">
+            <i className="fg f1" aria-hidden="true" /><i className="fg f2" aria-hidden="true" />
+            <div className="facts" aria-label="Datos rápidos">
+              <div><b>{PROJECTS.length}</b><span>proyectos</span></div>
+              <div><b>GT</b><span>{site.location.split(',')[0]}</span></div>
+              <div><b>Jr</b><span>Backend</span></div>
+            </div>
           </div>
         </div>
         <div className="art">
@@ -111,8 +114,10 @@ export function Contact() {
     <section className="contact" id="contacto">
       <div className="glow" />
       <div className="wrap">
+        <div className="ccw">
+        <span className="deco" aria-hidden="true">hola</span>
+        <i className="cg" aria-hidden="true" />
         <div className="cc sk">
-          <span className="deco" aria-hidden="true">hola</span>
           <div className="cc-l">
             <div className="eyebrow">// 04 contacto</div>
             <h2>¿Hablamos?</h2>
@@ -128,6 +133,7 @@ export function Contact() {
               ))}
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

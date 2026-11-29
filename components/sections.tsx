@@ -2,19 +2,9 @@ import { content, site } from '@/lib/portfolio'
 import { Glyph } from '@/components/icons'
 import { Heatmap } from '@/components/heatmap'
 import { AlsoSkills } from '@/components/also-skills'
+export { Nav } from '@/components/nav'
+export { About } from '@/components/about'
 import { BP_NODE, BP_PG, BP_SQL, BP_TI, TEX_LAYERS } from '@/components/blueprints'
-
-export function Nav() {
-  return (
-    <nav aria-label="Principal">
-      <a className="logo" href="#top">Emerson<b>.</b>dev</a>
-      <div className="links">
-        {content.nav.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
-      </div>
-      <a className="cv" href={site.cvUrl} download>{Glyph.download}<span>Descargar&nbsp;</span>CV</a>
-    </nav>
-  )
-}
 
 export function Hero() {
   return (
@@ -65,35 +55,6 @@ export function Marquee() {
     </span>
   ))
   return <div className="marquee" aria-hidden="true"><div className="track">{items}{items}</div></div>
-}
-
-export function About() {
-  const a = content.about
-  return (
-    <section className="sec" id="sobre-mi">
-      <div className="wrap">
-        <div className="head">
-          <div><div className="eyebrow">// 02 sobre mí</div><h2>Sobre mí</h2></div>
-          <p>Backend primero, con experiencia real en frontend y soporte TI.</p>
-        </div>
-        <div className="about">
-          <div className="ab-main">
-            {a.paragraphs.map((t) => <p key={t}>{t}</p>)}
-          </div>
-          <div className="ab-side">
-            <div className="ab-card">
-              <div className="lbl">// {content.ai.title.toLowerCase()}</div>
-              <p>{content.ai.text}</p>
-            </div>
-            <div className="ab-card">
-              <div className="lbl">// estudios</div>
-              <p>{a.education}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
 }
 
 const tex = (svg = '') => ({ __html: svg ? TEX_LAYERS + svg : '' })

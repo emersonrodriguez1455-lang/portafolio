@@ -67,7 +67,7 @@ export function Projects() {
   useEffect(() => {
     const fit = () => {
       const cw = stageRef.current?.clientWidth || window.innerWidth
-      const s = Math.min(1, cw / 1440)
+      const s = Math.min(1, cw / 1440) * (cw >= 1280 ? 0.86 : 1)
       setScale(s); setLeft((cw - 1440 * s) / 2)
     }
     fit()

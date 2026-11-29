@@ -1,5 +1,5 @@
 import { Projects } from '@/components/projects'
-import { About, Contact, Footer, Hero, Marquee, Nav, Skills } from '@/components/sections'
+import { About, Contact, Footer, Hero, Nav, Skills } from '@/components/sections'
 
 export default function Home() {
   return (
@@ -8,7 +8,6 @@ export default function Home() {
       <main>
         <Hero />
         <Projects />
-        <Marquee />
         <About />
         <Skills />
         <Contact />

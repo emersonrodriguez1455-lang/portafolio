@@ -1,4 +1,4 @@
-import { content, site } from '@/lib/portfolio'
+import { content, site, PROJECTS } from '@/lib/portfolio'
 import { Glyph } from '@/components/icons'
 import { Heatmap } from '@/components/heatmap'
 import { AlsoSkills } from '@/components/also-skills'
@@ -19,6 +19,11 @@ export function Hero() {
           <div className="cta">
             <a className="btn primary" href={site.cvUrl} download>{Glyph.download}Descargar CV</a>
             <a className="btn ghost" href="#proyectos">Ver proyectos&nbsp;↓</a>
+          </div>
+          <div className="facts" aria-label="Datos rápidos">
+            <div><b>{PROJECTS.length}</b><span>proyectos</span></div>
+            <div><b>GT</b><span>{site.location.split(',')[0]}</span></div>
+            <div><b>Jr</b><span>Backend</span></div>
           </div>
         </div>
         <div className="art">
@@ -42,24 +47,24 @@ export function Hero() {
   )
 }
 
-const MQ: [string, boolean, string][] = [
-  ['javascript', false, 'JavaScript'], ['nodejs', true, 'Node.js'], ['express', true, 'Express'], ['', false, 'SQL'],
-  ['react', false, 'React'], ['tailwindcss', false, 'Tailwind CSS'], ['postgresql', false, 'PostgreSQL'], ['mysql', false, 'MySQL'],
-  ['git', false, 'Git'], ['github', true, 'GitHub'], ['vercel', true, 'Vercel'], ['', false, 'Soporte TI'],
-]
-export function Marquee() {
-  const items = MQ.map(([src, inv, name], i) => (
-    <span key={i} style={{ display: 'contents' }}>
-      <span className="item">{src && <img src={`/icons/${src}.svg`} alt="" className={inv ? 'inv' : ''} width={22} height={22} />}{name}</span>
-      <span className="dot" />
-    </span>
-  ))
-  return <div className="marquee" aria-hidden="true"><div className="track">{items}{items}</div></div>
-}
-
 const tex = (svg = '') => ({ __html: svg ? TEX_LAYERS + svg : '' })
 export function Skills() {
-  const extraGroups = content.skills.groups.filter((g) => !['Trabajo con IA'].includes(g.title))
+  // lo que ya es una tarjeta con ícono en el bento no se repite en la lista
+  // Todo lo que ya es tarjeta con icono en el bento (o está dicho en ella) no se repite abajo.
+  const SHOWN = new Set(['JavaScript', 'SQL', 'React', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'MySQL', 'Git', 'GitHub', 'Vercel', 'API REST y JSON'])
+  const extraGroups = content.skills.groups
+    .filter((g) => g.title !== 'Trabajo con IA' && g.title !== 'Soporte TI')
+    .map((g) => ({ ...g, items: g.items.filter((i) => !SHOWN.has(i)) }))
+    .filter((g) => g.items.length)
+    .reduce<typeof content.skills.groups>((acc, g) => {
+      // "Lenguajes" y "Frameworks y frontend" quedaron con 2 cosas cada uno: se juntan
+      if (g.title === 'Frameworks y frontend') {
+        const l = acc.find((x) => x.title === 'Lenguajes')
+        if (l) { l.title = 'Frontend'; l.items = [...l.items, ...g.items]; return acc }
+      }
+      acc.push({ ...g, items: [...g.items] })
+      return acc
+    }, [])
   return (
     <section className="sec" id="habilidades">
       <div className="wrap">
@@ -87,7 +92,7 @@ export function Skills() {
           <div className="tile ti">
             <div className="tex big" dangerouslySetInnerHTML={tex(BP_TI)} />
             {Glyph.headset}
-            <div><div className="t1">Soporte TI</div><div className="t2">Inventario de equipos, actas de entrega, trato con usuarios y limpieza preventiva.</div></div>
+            <div><div className="t1">Soporte TI</div><div className="t2">Inventario de equipos, actas de entrega, trato con usuarios, resolución de problemas y limpieza preventiva.</div></div>
           </div>
         </div>
         <AlsoSkills groups={extraGroups} />

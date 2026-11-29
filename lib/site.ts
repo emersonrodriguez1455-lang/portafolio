@@ -31,7 +31,7 @@ export function buildJsonLd() {
           'Ingeniería en Sistemas en la Universidad Mariano Gálvez de Guatemala, con inicio previsto en 2027.',
         url: `${SITE_URL}/`,
         email: `mailto:${site.email}`,
-        image: `${SITE_URL}/og-image-v2.png`,
+        image: `${SITE_URL}/og-image-v3.png`,
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Chimaltenango',

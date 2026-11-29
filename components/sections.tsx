@@ -13,7 +13,10 @@ export function Hero() {
       <div className="wrap hero-grid">
         <div>
           <div className="kicker"><i>~/emerson</i> <span>$ whoami</span></div>
-          <h1><span className="l1">Emerson</span><span className="l2"><span className="nm">Sontay</span></span></h1>
+          <div className="h1w">
+            <h1><span className="l1">Emerson</span><span className="l2"><span className="nm">Sontay</span></span></h1>
+            <span className="me-chip"><img src="/me/me-chip.webp" alt="Emerson Sontay" width={120} height={120} decoding="async" /></span>
+          </div>
           <div className="role">Desarrollador Junior<span>·</span>Backend</div>
           <p className="intro">{content.hero.summary}</p>
           <div className="cta">
@@ -30,6 +33,10 @@ export function Hero() {
           </div>
         </div>
         <div className="art">
+          <figure className="me">
+            <i className="me-glow" aria-hidden="true" />
+            <img src="/me/me-head.webp" alt="Emerson Sontay" width={300} height={300} decoding="async" />
+          </figure>
           <div className="term">
             <div className="bar"><i /><i /><i /><span>server.js</span></div>
             <pre>

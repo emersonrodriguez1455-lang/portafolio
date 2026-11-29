@@ -775,16 +775,10 @@ nav.topnav .links a .hi{display:none;width:18px;height:18px;fill:none;stroke:cur
 .heat .t{color:#ececf0;font-size:13px}
 .heat .tag{color:var(--amber);border-color:rgba(242,182,107,.45)}
 /* sobre mí */
-.trio .gcard:nth-child(1) .gi{color:var(--violet);border-color:rgba(183,166,255,.4);background:rgba(183,166,255,.1)}
-.trio .gcard:nth-child(2) .gi{color:var(--amber);border-color:rgba(242,182,107,.4);background:rgba(242,182,107,.1)}
-.trio .gcard:nth-child(3) .gi{color:var(--accent);border-color:rgba(169,210,255,.4);background:rgba(169,210,255,.1)}
 .stats b{color:var(--amber)}
 .ai-tx .lbl2{color:var(--violet)}
 .ai-svg .node{fill:var(--violet)}
 .ai .deco{-webkit-text-stroke-color:rgba(183,166,255,.2)}
-.gcard.ed:nth-of-type(1) .yr{-webkit-text-stroke-color:rgba(183,166,255,.4)}
-.gcard.ed:nth-of-type(2) .yr{-webkit-text-stroke-color:rgba(242,182,107,.4)}
-.gcard.ed:nth-of-type(1) .gi{color:var(--violet)}.gcard.ed:nth-of-type(2) .gi{color:var(--amber)}
 .edl{color:var(--violet)}
 
 /* hero: el código no se parte */
@@ -981,21 +975,6 @@ nav.topnav .links a{padding:8px 15px}
 }
 
 /* --- Sobre mí: el número/año en contorno pasa por detrás de un panel de vidrio --- */
-.gcard>*{position:relative;z-index:2}
-.gcard .onum,.gcard.ed .yr{position:absolute;z-index:0}
-.gcard::after{content:"";position:absolute;z-index:1;left:8px;right:8px;top:50px;bottom:8px;border-radius:17px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);
-  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
-.gcard.ed::after{top:64px}
-.trio .gcard:nth-child(1){background:radial-gradient(circle at 88% 0%,rgba(183,166,255,.30),transparent 58%),linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.02))}
-.trio .gcard:nth-child(2){background:radial-gradient(circle at 88% 0%,rgba(242,182,107,.28),transparent 58%),linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.02))}
-.trio .gcard:nth-child(3){background:radial-gradient(circle at 88% 0%,rgba(169,210,255,.26),transparent 58%),linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.02))}
-.gcard.ed:nth-of-type(1){background:radial-gradient(circle at 85% 0%,rgba(183,166,255,.30),transparent 58%),linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.02))}
-.gcard.ed:nth-of-type(2){background:radial-gradient(circle at 85% 0%,rgba(242,182,107,.28),transparent 58%),linear-gradient(150deg,rgba(255,255,255,.085),rgba(255,255,255,.02))}
-.trio .gcard:nth-child(1) .onum{-webkit-text-stroke-color:rgba(183,166,255,.5)}
-.trio .gcard:nth-child(2) .onum{-webkit-text-stroke-color:rgba(242,182,107,.5)}
-.trio .gcard:nth-child(3) .onum{-webkit-text-stroke-color:rgba(169,210,255,.5)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gcard::after{background:rgba(10,10,14,.4)}}
 
 /* --- Contacto: el "hola" gigante asoma por arriba y pasa por detrás del vidrio --- */
 .ccw{position:relative;isolation:isolate}
@@ -1030,5 +1009,90 @@ nav.topnav .links a{padding:8px 15px}
 .ccw .cc{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025) 60%,rgba(255,255,255,.06));border-color:rgba(255,255,255,.16);
   -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ccw .cc{background:linear-gradient(145deg,#17171b,#0c0c0e 70%)}}
-.ccw .deco{top:-.6em;-webkit-text-stroke:1.5px rgba(255,156,138,.5)}
-.gcard::after{border-color:rgba(255,255,255,.06)}
+.ccw .deco{top:-.64em;color:rgba(255,156,138,.1);-webkit-text-stroke:2px rgba(255,156,138,.7)}
+
+
+/* =====================================================================
+   RONDA 7 — Sobre mí: cada tarjeta es UNA sola superficie de vidrio.
+   El número/año en contorno vive DETRÁS de la tarjeta (en el contenedor .gw), asoma por arriba
+   y la tarjeta desenfoca la parte que queda debajo. El brillo de color queda atrás.
+   ===================================================================== */
+.gw{position:relative;isolation:isolate;padding-top:46px;--c:var(--violet);display:flex;flex-direction:column}
+.gw>.gcard{flex:1}
+.gw::before{content:"";position:absolute;z-index:-2;left:-6%;right:-6%;top:-6px;height:62%;pointer-events:none;
+  background:radial-gradient(ellipse at 78% 24%,color-mix(in srgb,var(--c) 38%,transparent),transparent 62%)}
+.trio .gw:nth-child(2){--c:var(--amber)}
+.trio .gw:nth-child(3){--c:var(--accent)}
+.edgrid .gw:nth-child(2){--c:var(--amber)}
+.gw .onum,.gw .yr{position:absolute;z-index:-1;right:18px;top:0;font-family:var(--display);font-weight:600;font-size:124px;line-height:1;letter-spacing:-.06em;pointer-events:none;user-select:none;
+  color:rgba(255,255,255,.05);color:color-mix(in srgb,var(--c) 14%,transparent);-webkit-text-stroke:1.5px color-mix(in srgb,var(--c) 70%,transparent)}
+.gw .yr{font-size:clamp(110px,10vw,150px)}
+.gw .gcard{background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border-color:rgba(255,255,255,.17);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 40px rgba(0,0,0,.35)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gw .gcard{background:#16161a}}
+.gw .gi{color:var(--c);border-color:color-mix(in srgb,var(--c) 42%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.gw .gcard>*{position:relative;z-index:1}
+@media (max-width:820px){
+  .gw{padding-top:40px}
+  .gw .onum,.gw .yr{font-size:104px;right:14px}
+  .gw .gcard{-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+}
+
+/* ronda 7: el "hola" se lee como letras: relleno tenue + contorno coral, asoma entero por arriba y la tarjeta desenfoca su base */
+.contact{padding-top:150px}
+@media (max-width:640px){.contact{padding-top:128px}.ccw .deco{font-size:min(40vw,168px);right:3%;top:-.66em;-webkit-text-stroke:1.5px rgba(255,156,138,.7)}}
+/* ronda 7b: que el número asome más (≈55 % arriba, el resto desenfocado debajo del vidrio) */
+.gw{padding-top:74px}
+.gw .yr{font-size:clamp(104px,9vw,132px)}
+.edgrid .gw{padding-top:70px}
+@media (max-width:820px){.gw{padding-top:62px}.gw .onum,.gw .yr{font-size:100px}.edgrid .gw{padding-top:60px}.edgrid .gw+.gw{margin-top:0}}
+/* ronda 7c: el brillo de color es un círculo que cabe entero en su caja (antes se cortaba con borde recto) */
+.gw::before{left:-16px;right:-16px;top:-40px;height:300px;
+  background:radial-gradient(circle 150px at calc(100% - 150px) 110px,color-mix(in srgb,var(--c) 40%,transparent),transparent)}
+@media (max-width:820px){.gw::before{left:-8px;right:-8px;top:-30px;height:240px;background:radial-gradient(circle 130px at calc(100% - 130px) 100px,color-mix(in srgb,var(--c) 40%,transparent),transparent)}}
+
+
+/* =====================================================================
+   RONDA 7d — FOTO. Idea tomada de ldeleon.com (foto enmarcada y mezclada con el nombre, tamaño medido),
+   adaptada a nuestro sistema: recorte sobre vidrio, brillo azul hielo/violeta, sin cambiar la cara.
+   - Inicio compu: la cabeza asoma por detrás de la ventana de código (el vidrio desenfoca los hombros).
+   - Inicio móvil: avatar pequeño en vidrio junto al apellido.
+   - Sobre mí: busto emergiendo de la tarjeta principal.
+   ===================================================================== */
+.me-chip{display:none}
+.h1w{position:relative}
+.art::before{display:none}
+.art{padding-top:128px}
+.art .term{position:relative;z-index:2}
+.me{position:absolute;z-index:1;margin:0;right:26px;top:-6px;width:250px;height:250px;pointer-events:none}
+.me::before{content:"";position:absolute;inset:34px 8px 0 8px;border-radius:50%;background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16)}
+.me-glow{position:absolute;inset:-40px -50px -10px -50px;border-radius:50%;background:radial-gradient(circle at 55% 55%,rgba(169,210,255,.30),rgba(183,166,255,.12) 45%,transparent 68%)}
+.me img{position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:saturate(.92) contrast(1.04)}
+
+.lead-glow{position:absolute;z-index:0;right:-60px;bottom:-90px;width:520px;height:460px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(183,166,255,.34),rgba(183,166,255,.08) 50%,transparent 68%)}
+.lead-me{position:absolute;z-index:1;right:30px;bottom:0;width:min(290px,29%);margin:0;pointer-events:none}
+.lead-me img{display:block;width:100%;height:auto;filter:saturate(.92) contrast(1.04)}
+.lead p{position:relative;z-index:2;max-width:min(30em,calc(100% - 320px))}
+.lead-cap{position:relative;z-index:2;display:flex;align-items:center;gap:12px;margin-top:26px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.lead-cap b{font-weight:600;color:var(--text);padding:6px 12px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+
+@media (max-width:1100px){.me{width:210px;height:210px;right:12px}.art{padding-top:108px}}
+@media (max-width:768px){
+  .me-chip{display:block;position:absolute;right:2px;bottom:4px;width:76px;height:76px;border-radius:50%;padding:3px;overflow:hidden;
+    background:linear-gradient(150deg,rgba(183,166,255,.55),rgba(169,210,255,.35));border:1px solid rgba(255,255,255,.3);
+    box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 28px rgba(169,210,255,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+  .me-chip img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;background:linear-gradient(180deg,#2a2d38,#14151b)}
+}
+@media (max-width:820px){
+  .lead{padding-bottom:150px}
+  .lead p{max-width:none}
+  .lead-me{right:6px;width:150px}
+  .lead-cap{position:absolute;left:22px;bottom:26px;margin:0;flex-direction:column;align-items:flex-start;gap:8px}
+  .lead-glow{right:-80px;bottom:-80px;width:360px;height:340px}
+  .fcard .gp{margin:-14px 10px 0}
+}
+/* 7e: la cabeza queda completa encima de la ventana; los hombros se desvanecen antes de entrar al vidrio */
+.me{top:-34px;width:232px;height:232px;right:30px}
+.me img{-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 80%);mask-image:linear-gradient(180deg,#000 66%,transparent 80%)}
+.me::before{inset:30px 10px 0 10px}
+@media (max-width:1100px){.me{width:200px;height:200px;right:12px;top:-28px}}

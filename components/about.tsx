@@ -72,30 +72,35 @@ export function About() {
         <div className="ab2">
           <article className="lead sk">
             <span className="deco" aria-hidden="true">backend</span>
+            <i className="lead-glow" aria-hidden="true" />
             <p>{p1}</p>
+            <figure className="lead-me">
+              <img src="/me/me-bust.webp" alt="Emerson Sontay" width={260} height={307} loading="lazy" decoding="async" />
+            </figure>
+            <div className="lead-cap" aria-hidden="true"><b>Emerson Sontay</b><span>Chimaltenango, GT</span></div>
           </article>
 
           <div className="trio">
-            <article className="gcard sk">
-              {num('01')}<span className="gi">{IC.mind}</span>
+            <div className="gw">{num('01')}<article className="gcard sk">
+              <span className="gi">{IC.mind}</span>
               <div className="lbl2">// cómo pienso</div>
               <p>{p2}</p>
               <div className="steps" aria-hidden="true">{['hablar', 'diseñar', 'probar', 'mejorar'].map((t, i) => <span key={t} className="stp">{i > 0 && <i>→</i>}<b>{t}</b></span>)}</div>
-            </article>
-            <article className="gcard sk">
-              {num('02')}<span className="gi">{IC.work}</span>
+            </article></div>
+            <div className="gw">{num('02')}<article className="gcard sk">
+              <span className="gi">{IC.work}</span>
               <div className="lbl2">// práctica profesional</div>
               <p>{p3}</p>
               <div className="stats" aria-hidden="true">
                 <span><b>2</b>sistemas internos</span><span><b>13</b>áreas con actas</span><span><b>2026</b>ago · sep</span>
               </div>
-            </article>
-            <article className="gcard sk">
-              {num('03')}<span className="gi">{IC.next}</span>
+            </article></div>
+            <div className="gw">{num('03')}<article className="gcard sk">
+              <span className="gi">{IC.next}</span>
               <div className="lbl2">// hacia dónde voy</div>
               <p>{p4}</p>
               <div className="steps tags" aria-hidden="true">{['Node.js', 'Express', 'APIs REST', 'SQL'].map((t) => <span key={t}>{t}</span>)}</div>
-            </article>
+            </article></div>
           </div>
 
           <article className="ai sk">
@@ -115,11 +120,13 @@ export function About() {
             <div className="lbl2 edl">// estudios</div>
             <div className="edgrid">
               {edu.map((t, i) => (
-                <article className="gcard sk ed" key={t}>
+                <div className="gw" key={t}>
                   <span className="yr" aria-hidden="true">{yr(t)}</span>
-                  <span className="gi">{i === 0 ? IC.cap : IC.uni}</span>
-                  <p>{t}</p>
-                </article>
+                  <article className="gcard sk ed">
+                    <span className="gi">{i === 0 ? IC.cap : IC.uni}</span>
+                    <p>{t}</p>
+                  </article>
+                </div>
               ))}
             </div>
           </div>

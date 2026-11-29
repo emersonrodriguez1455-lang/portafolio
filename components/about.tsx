@@ -71,7 +71,7 @@ export function About() {
 
         <div className="ab2">
           <article className="lead sk">
-            <span className="ghost" aria-hidden="true">backend</span>
+            <span className="deco" aria-hidden="true">backend</span>
             <p>{p1}</p>
           </article>
 
@@ -99,7 +99,7 @@ export function About() {
           </div>
 
           <article className="ai sk">
-            <span className="ghost" aria-hidden="true">IA</span>
+            <span className="deco" aria-hidden="true">IA</span>
             <div className="ai-art">
               <div className="ai-crop"><AiArt /></div>
               <ul className="ai-ck">{['yo dirijo las decisiones', 'reviso cada cambio antes de aceptarlo', 'pruebo, ajusto y vuelvo a probar'].map((t) => <li key={t}><i /><span>{t}</span></li>)}</ul>

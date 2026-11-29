@@ -27,9 +27,10 @@ export async function Heatmap() {
   return (
     <a className="heat" href={site.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${half} contribuciones en GitHub en el último medio año`}>
       <div className="top">
-        <span className="t">contribuciones en GitHub · último medio año</span>
-        <span className="tag">{half} en 6 meses</span>
+        <span className="t">Mi actividad en GitHub</span>
+        <span className="tag">{half} commits · 6 meses</span>
       </div>
+      <p className="how">Cada cuadro es un día. Más claro = más actividad.</p>
       <div className="hm">
         {cols.map((c, i) => (
           <div className="col" key={i}>
@@ -37,7 +38,7 @@ export async function Heatmap() {
           </div>
         ))}
       </div>
-      <div className="legend">menos <span className="d" /><span className="d l1" /><span className="d l2" /><span className="d l3" /><span className="d l4" /> más</div>
+      <div className="legend" aria-hidden="true">menos <span className="d" /><span className="d l1" /><span className="d l2" /><span className="d l3" /><span className="d l4" /> más</div>
     </a>
   )
 }

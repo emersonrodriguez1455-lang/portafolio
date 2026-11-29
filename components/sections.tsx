@@ -28,8 +28,8 @@ export function Hero() {
               <span className="ln">1</span><span className="k">import</span> <span className="f">express</span> <span className="k">from</span> <span className="s">&apos;express&apos;</span>;{'\n'}
               <span className="ln">2</span><span className="k">const</span> <span className="f">app</span> = <span className="f">express</span>();{'\n'}
               <span className="ln">3</span>{'\n'}
-              <span className="ln">4</span><span className="f">app</span>.<span className="f">get</span>(<span className="s">&apos;/tickets&apos;</span>, <span className="k">async</span> (<span className="f">req</span>, <span className="f">res</span>) =&gt; {'{'}{'\n'}
-              <span className="ln">5</span>  <span className="k">const</span> <span className="f">rows</span> = <span className="k">await</span> <span className="f">sql</span><span className="s">`SELECT * FROM tickets`</span>;{'\n'}
+              <span className="ln">4</span><span className="f">app</span>.<span className="f">get</span>(<span className="s">&apos;/tickets&apos;</span>, (<span className="f">req</span>, <span className="f">res</span>) =&gt; {'{'}{'\n'}
+              <span className="ln">5</span>  <span className="k">const</span> <span className="f">rows</span> = <span className="f">db</span>.<span className="f">tickets</span>();{'\n'}
               <span className="ln">6</span>  <span className="f">res</span>.<span className="f">json</span>(<span className="f">rows</span>){'\n'}
               <span className="ln">7</span>{'})'}
             </pre>
@@ -97,20 +97,31 @@ export function Skills() {
 }
 
 export function Contact() {
+  const soc: [string, string, string, boolean][] = [
+    ['WhatsApp', site.whatsappUrl, '/icons/whatsapp.svg', true],
+    ['LinkedIn', site.linkedinUrl, '/icons/linkedin.svg', true],
+    ['GitHub', site.githubUrl, '/icons/github.svg', true],
+  ]
   return (
     <section className="contact" id="contacto">
       <div className="glow" />
       <div className="wrap">
-        <div className="cc">
-          <div className="eyebrow">// 04 contacto</div>
-          <h2>¿Hablamos?</h2>
-          <a className="mail" href={`mailto:${site.email}`}>{site.email}</a>
-          <p className="sub">Escríbeme por correo, WhatsApp o LinkedIn, lo que te quede más cómodo. Te respondo lo antes posible.</p>
-          <div className="btns">
+        <div className="cc sk">
+          <span className="deco" aria-hidden="true">hola</span>
+          <div className="cc-l">
+            <div className="eyebrow">// 04 contacto</div>
+            <h2>¿Hablamos?</h2>
+            <a className="mail" href={`mailto:${site.email}`}>{site.email}</a>
+            <p className="sub">Escríbeme por correo, WhatsApp o LinkedIn, lo que te quede más cómodo. Te respondo lo antes posible.</p>
+          </div>
+          <div className="cc-r">
             <a className="btn primary" href={`mailto:${site.email}`}>{Glyph.mail}Escribir correo</a>
-            <a className="btn ghost" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer"><img className="ico" src="/icons/whatsapp.svg" alt="" width={18} height={18} />WhatsApp</a>
-            <a className="btn ghost" href={site.githubUrl} target="_blank" rel="noopener noreferrer"><img className="ico" src="/icons/github.svg" alt="" width={18} height={18} />GitHub</a>
-            <a className="btn ghost" href={site.linkedinUrl} target="_blank" rel="noopener noreferrer"><img className="ico" src="/icons/linkedin.svg" alt="" width={18} height={18} />LinkedIn</a>
+            <a className="btn ghost" href={site.cvUrl} download>{Glyph.download}Descargar CV</a>
+            <div className="socials" role="group" aria-label="Redes">
+              {soc.map(([n, u, i]) => (
+                <a key={n} className="soc" href={u} target="_blank" rel="noopener noreferrer"><img className="ico" src={i} alt="" width={22} height={22} /><span>{n}</span></a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

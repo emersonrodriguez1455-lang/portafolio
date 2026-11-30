@@ -5,6 +5,7 @@ import '@fontsource/jetbrains-mono/latin-400.css'
 import '@fontsource/jetbrains-mono/latin-500.css'
 import content from '@/content/content.json'
 import { GoogleAnalytics } from '@/components/google-analytics'
+import { MicrosoftClarity } from '@/components/microsoft-clarity'
 import { SITE_URL, SEO_TITLE, SEO_DESCRIPTION, buildJsonLd } from '@/lib/site'
 import { LITE_BOOT } from '@/lib/lite'
 import './globals.css'
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Analytics />
             <SpeedInsights />
             <GoogleAnalytics />
+            <MicrosoftClarity />
           </>
         )}
       </body>

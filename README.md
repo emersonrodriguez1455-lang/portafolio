@@ -2,8 +2,7 @@
 
 Portafolio personal de Emerson Sontay, desarrollador junior con enfoque en backend y soporte de TI (Chimaltenango, Guatemala).
 
-**Sitio en vivo:** https://emersonsontay.me  
-(Mientras el DNS del dominio termina de configurarse, también está en https://portafolio-c8jc.vercel.app)
+**Sitio en vivo:** https://emersonsontay.me
 
 Es un sitio de una sola página. Primero se ven los proyectos (Tickets TIC, Formatos TIC, AgroAlerta AI y Rastro) y después Sobre mí, IA, Habilidades y Contacto. Cada tarjeta se abre en un caso completo con el problema, la solución, mi rol y las tecnologías.
 
@@ -38,7 +37,7 @@ pnpm dev      # http://localhost:3000
 pnpm build    # versión de producción
 ```
 
-El repositorio está conectado a Vercel: cada cambio en `main` se publica en https://emersonsontay.me y en https://portafolio-c8jc.vercel.app. La URL canónica es `NEXT_PUBLIC_SITE_URL` (`https://emersonsontay.me`). El redirect desde `*.vercel.app` al dominio queda apagado hasta que el DNS esté listo (`REDIRECT_VERCEL_APP_TO_DOMAIN=true`).
+El repositorio está conectado a Vercel: cada cambio en `main` se publica en https://emersonsontay.me. La URL canónica es `NEXT_PUBLIC_SITE_URL`. El sitio anterior en `*.vercel.app` redirige al dominio (`REDIRECT_VERCEL_APP_TO_DOMAIN=true`).
 
 ## Estructura
 
@@ -86,8 +85,10 @@ components/ui-bits.tsx      Piezas pequeñas: marcador PENDIENTE, insignia, íco
 - Metadatos, Open Graph, canonical y JSON-LD (Person, WebSite, ProfilePage) en `app/layout.tsx` y `lib/site.ts`.
 - `app/sitemap.ts` → `/sitemap.xml`, `app/robots.ts` → `/robots.txt` (permite buscadores y rastreadores de IA), `public/llms.txt` → `/llms.txt`.
 - Vercel Web Analytics y Speed Insights se cargan solo en producción (se ven en el panel del proyecto en Vercel).
+- Google Analytics 4 y Microsoft Clarity quedan apagados hasta que existan `NEXT_PUBLIC_GA_ID` y `NEXT_PUBLIC_CLARITY_ID` en Vercel.
 - Variables opcionales en Vercel (Settings → Environment Variables, luego volver a desplegar):
   - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: código de Google Search Console (solo el valor de `content`).
   - `NEXT_PUBLIC_GA_ID`: ID de Google Analytics 4 (`G-XXXXXXXXXX`). Sin esta variable, GA4 queda apagado.
+  - `NEXT_PUBLIC_CLARITY_ID`: ID de Microsoft Clarity. Sin esta variable, Clarity queda apagado.
   - `NEXT_PUBLIC_SITE_URL`: URL canónica (ahora `https://emersonsontay.me`).
   - `REDIRECT_VERCEL_APP_TO_DOMAIN`: pon `true` solo cuando el DNS de emersonsontay.me ya esté activo, para redirigir `*.vercel.app` al dominio.

@@ -1,7 +1,7 @@
 import content from '@/content/content.json'
 
-/** URL pública del sitio. Si se conecta un dominio propio, basta con cambiar NEXT_PUBLIC_SITE_URL en Vercel. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portafolio-c8jc.vercel.app').replace(/\/$/, '')
+/** URL canónica del portafolio. Se puede sobrescribir con NEXT_PUBLIC_SITE_URL en Vercel. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://emersonsontay.me').replace(/\/$/, '')
 
 const { site } = content
 
@@ -13,21 +13,25 @@ export const SEO_DESCRIPTION =
 /** Datos estructurados schema.org (JSON-LD). Solo datos que ya aparecen en el portafolio. */
 export function buildJsonLd() {
   const personId = `${SITE_URL}/#persona`
-  const sameAs = [site.githubUrl, (site as { linkedinUrl?: string }).linkedinUrl].filter(Boolean)
+  const sameAs = [
+    `${SITE_URL}/`,
+    site.githubUrl,
+    (site as { linkedinUrl?: string }).linkedinUrl,
+  ].filter(Boolean)
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Person',
         '@id': personId,
-        name: site.name,
-        alternateName: [site.fullName, 'Emerson Sontay Rodríguez'],
+        name: 'Emerson Gerardo Sontay Rodríguez',
+        alternateName: ['Emerson Sontay', 'Emerson Rodríguez'],
         givenName: 'Emerson Gerardo',
         familyName: 'Sontay Rodríguez',
-        jobTitle: site.role,
+        jobTitle: 'Desarrollador junior, enfoque en backend',
         description:
           'Desarrollador junior con enfoque en backend (Node.js, Express, SQL, APIs REST) y experiencia en frontend con React. ' +
-          'Hizo su práctica profesional en LEGUMEX (El Tejar, Chimaltenango), donde desarrolló el frontend de dos sistemas internos. ' +
+          'Hizo su práctica profesional en LEGUMEX (El Tejar, Chimaltenango), donde colaboró en el frontend de dos sistemas internos. ' +
           'Ingeniería en Sistemas en la Universidad Mariano Gálvez de Guatemala, con inicio previsto en 2027.',
         url: `${SITE_URL}/`,
         email: `mailto:${site.email}`,
@@ -45,6 +49,15 @@ export function buildJsonLd() {
           name: 'Liceo Cristiano Hispanoamericano',
           address: { '@type': 'PostalAddress', addressLocality: 'Chimaltenango', addressCountry: 'GT' },
         },
+        affiliation: {
+          '@type': 'OrganizationRole',
+          roleName: 'Estudiante de Ingeniería en Sistemas (inicio previsto en 2027)',
+          startDate: '2027',
+          affiliation: {
+            '@type': 'CollegeOrUniversity',
+            name: 'Universidad Mariano Gálvez de Guatemala',
+          },
+        },
         hasCredential: {
           '@type': 'EducationalOccupationalCredential',
           name: 'Bachillerato Industrial y Perito en Computación',
@@ -54,6 +67,7 @@ export function buildJsonLd() {
         knowsAbout: [
           'JavaScript', 'SQL', 'HTML5', 'CSS3', 'React', 'Tailwind CSS', 'Vite', 'Node.js', 'Express',
           'APIs REST', 'PostgreSQL', 'MySQL', 'SQLite', 'Desarrollo web', 'Backend',
+          'Soporte TI', 'Inventario de equipos',
         ],
         knowsLanguage: { '@type': 'Language', name: 'Español', alternateName: 'es' },
         sameAs,

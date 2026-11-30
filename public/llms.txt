@@ -1,28 +1,30 @@
 # Emerson Sontay
 
-> Emerson Gerardo Sontay Rodríguez (Emerson Sontay) es un desarrollador junior de Chimaltenango, Guatemala, con enfoque en backend (Node.js, Express, SQL, APIs REST) y experiencia en frontend con React en sistemas internos reales. Usa la IA como herramienta de apoyo y revisa y prueba lo que entrega.
+> Emerson Gerardo Sontay Rodríguez (Emerson Sontay) es un desarrollador junior de Chimaltenango, Guatemala, con enfoque en backend (Node.js, Express, SQL, APIs REST) y experiencia en frontend con React en sistemas internos. Usa la IA como herramienta de apoyo y revisa y prueba lo que entrega.
 
-## Datos básicos
+> Emerson Gerardo Sontay Rodríguez (Emerson Sontay) is a junior developer from Chimaltenango, Guatemala, focused on backend work (Node.js, Express, SQL, REST APIs), with frontend experience in React on internal systems. He uses AI as a support tool and reviews and tests what he delivers.
 
-- Nombre completo: Emerson Gerardo Sontay Rodríguez (también "Emerson Sontay")
-- Rol: Desarrollador Junior, enfoque en backend; también React
-- Ubicación: Chimaltenango, Guatemala
-- Formación: Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Ingeniería en Sistemas en la Universidad Mariano Gálvez de Guatemala, con inicio previsto en 2027.
-- Experiencia: práctica profesional en LEGUMEX (empresa agroindustrial en El Tejar, Chimaltenango), agosto a septiembre de 2026. Desarrolló el frontend de dos sistemas internos, en pareja con una compañera de backend y con apoyo de los ingenieros del área TIC.
-- Habilidades: JavaScript, SQL, HTML5, CSS3, React, Tailwind CSS, Vite, diseño responsive; en estudio: Node.js, Express, APIs REST, PostgreSQL, MySQL, SQLite.
-- Idioma: español
+## Datos básicos / Basic facts
 
-## Proyectos
+- Nombre completo / Full name: Emerson Gerardo Sontay Rodríguez (también / also "Emerson Sontay", "Emerson Rodríguez")
+- Rol / Role: Desarrollador junior, enfoque en backend; también React / Junior developer, backend-focused; also React
+- Ubicación / Location: Chimaltenango, Guatemala
+- Formación / Education: Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Ingeniería en Sistemas en la Universidad Mariano Gálvez de Guatemala, con inicio previsto en 2027. / Industrial high-school diploma and computer technician, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Systems Engineering at Universidad Mariano Gálvez de Guatemala, planned start in 2027.
+- Experiencia / Experience: práctica profesional en LEGUMEX (empresa agroindustrial en El Tejar, Chimaltenango), agosto a septiembre de 2026. Colaboró en el frontend de dos sistemas internos, en pareja con una compañera de backend y con apoyo de los ingenieros del área TIC; usó IA como herramienta de apoyo y revisó y probó lo entregado. / Professional internship at LEGUMEX (an agribusiness in El Tejar, Chimaltenango), August–September 2026. He collaborated on the frontend of two internal systems, paired with a backend teammate and supported by the IT engineers; he used AI as a support tool and reviewed and tested what was delivered.
+- Habilidades / Skills: JavaScript, SQL, HTML5, CSS3, React, Tailwind CSS, Vite, diseño responsive; en estudio / currently studying: Node.js, Express, APIs REST, PostgreSQL, MySQL, SQLite; soporte TI / IT support (inventario de equipos, actas de entrega, trato con usuarios).
+- Idioma / Language: español / Spanish
 
-- [Sistema de Tickets TIC](https://tickets-tic-demo.vercel.app): mesa de ayuda interna de TI para LEGUMEX (frontend en React). Demo con datos ficticios.
-- [Sistema de Formatos TIC](https://formatos-tic-demo.vercel.app): entregas y devoluciones de equipo con actas en PDF y firma digital (frontend en React, en pareja con una practicante de backend en Laravel). Demo con datos ficticios.
-- AgroAlerta AI (Hackathon Build and Pitch 2026, Universidad del Valle de Guatemala): MVP experimental para clasificar enfermedades de la hoja de café a partir de una foto. Su rol: propuso usar un modelo de IA especializado y afinó la idea con el equipo.
-- Rastro (Hackathon NextCraft): mapa de retos en lugares reales. Su rol: investigación, ideas y diseño junto al compañero de frontend; no aportó código.
+## Proyectos / Projects
 
-## Enlaces
+- [Sistema de Tickets TIC](https://tickets-tic-demo.vercel.app): mesa de ayuda interna de TI para LEGUMEX (frontend en React, con apoyo de IA). Demo con datos ficticios. / Internal IT help-desk frontend for LEGUMEX (React, built with AI assistance). Demo with fictional data.
+- [Sistema de Formatos TIC](https://formatos-tic-demo.vercel.app): entregas y devoluciones de equipo con actas en PDF y firma digital (frontend en React, en pareja con una practicante de backend en Laravel, con apoyo de IA). Demo con datos ficticios. / Equipment checkout/return frontend with PDF records and digital signatures (React, paired with a Laravel backend intern, built with AI assistance). Demo with fictional data.
+- AgroAlerta AI (Hackathon Build and Pitch 2026, Universidad del Valle de Guatemala): MVP experimental para clasificar enfermedades de la hoja de café a partir de una foto. Su rol: propuso usar un modelo de IA especializado y afinó la idea con el equipo. / Experimental MVP to classify coffee-leaf diseases from a photo. His role: proposed using a specialized AI model and refined the idea with the team.
+- Rastro (Hackathon NextCraft): mapa de retos en lugares reales. Su rol: investigación, ideas y diseño junto al compañero de frontend; no aportó código. / A map of real-world challenges. His role: research, ideas, and design with the frontend teammate; he did not contribute code.
 
-- Portafolio: https://portafolio-c8jc.vercel.app/
+## Enlaces / Links
+
+- Portafolio / Portfolio: https://emersonsontay.me/
 - GitHub: https://github.com/emersonrodriguez1455-lang
 - LinkedIn: https://www.linkedin.com/in/emerson-sontay-rodriguez-253090334/
-- CV (PDF): https://portafolio-c8jc.vercel.app/cv/emerson-sontay-cv.pdf
-- Correo: emersonrodriguez1455@gmail.com
+- CV (PDF): https://emersonsontay.me/cv/emerson-sontay-cv.pdf
+- Correo / Email: emersonrodriguez1455@gmail.com

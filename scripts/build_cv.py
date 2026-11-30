@@ -456,7 +456,7 @@ def build():
     cv.section("EDUCACIÓN", needed=72)
     job_header(
         cv,
-        "Bachillerato Industrial con Especialidad en Computación",
+        "Bachillerato Industrial y Perito en Computación",
         "2026",
     )
     para(cv, [("Liceo Cristiano Hispanoamericano, Chimaltenango.", False)])

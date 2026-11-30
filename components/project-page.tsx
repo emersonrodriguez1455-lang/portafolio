@@ -41,7 +41,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
   if (p.video) preload(posterOf(p.video.poster), { as: 'image', fetchPriority: 'high' })
   else preload(p.img.light, { as: 'image', fetchPriority: 'high', imageSrcSet: `${small(p.img.light)} 720w, ${p.img.light} 1440w`, imageSizes: '(max-width:820px) 92vw, 620px' })
   return (
-    <main id="contenido" className="ppage" style={{ ['--amb' as string]: p.amb.light }}>
+    <main id="contenido" tabIndex={-1} className="ppage" style={{ ['--amb' as string]: p.amb.light }}>
       <div className="pp-amb" aria-hidden="true" />
       <div className="wrap">
         <div className="subnav">

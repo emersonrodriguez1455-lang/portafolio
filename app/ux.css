@@ -216,3 +216,15 @@ html.lite .lb::backdrop{background:rgba(6,6,9,.95)}
 @media (max-width:560px){.lb-stage img{max-height:calc(100dvh - 120px)}}
 /* legibilidad del vidrio sobre capturas claras (ronda 2) */
 nav.topnav{background:rgba(14,14,18,.84)}
+
+/* ---------- ronda 3 ---------- */
+.stage3d .gp .b{min-height:50px}
+.stage3d .tog button{width:50px;height:50px}
+.crumbs a{min-width:var(--target);justify-content:center}
+.crumbs li[aria-current]::before{margin-right:6px}
+.blog .subnav{max-width:740px;margin-left:auto;margin-right:auto}
+.blog .bl-head + *{scroll-margin-top:100px}
+/* tipografía: titulares balanceados y párrafos sin viudas (sin costo de JS) */
+h1,h2,h3,.pp-h{text-wrap:balance}
+p,li{text-wrap:pretty}
+::selection{background:rgba(169,210,255,.32);color:#fff}

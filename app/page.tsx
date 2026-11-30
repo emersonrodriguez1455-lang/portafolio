@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <RuntimeOpt />
       <Nav />
-      <main id="contenido">
+      <main id="contenido" tabIndex={-1}>
         <Hero />
         <Projects />
         <About />

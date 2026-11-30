@@ -82,7 +82,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') }} />
       <Nav current="blog" />
-      <main id="contenido" className="ppage blog">
+      <main id="contenido" tabIndex={-1} className="ppage blog">
         <div className="pp-amb" aria-hidden="true" />
         <div className="wrap">
           <div className="subnav">

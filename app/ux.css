@@ -228,3 +228,4 @@ nav.topnav{background:rgba(14,14,18,.84)}
 h1,h2,h3,.pp-h{text-wrap:balance}
 p,li{text-wrap:pretty}
 ::selection{background:rgba(169,210,255,.32);color:#fff}
+@media (max-width:900px){nav.topnav .logo{display:none}}

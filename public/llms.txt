@@ -16,10 +16,12 @@
 
 ## Proyectos / Projects
 
-- [Sistema de Tickets TIC](https://tickets-tic-demo.vercel.app): mesa de ayuda interna de TI para LEGUMEX (frontend en React, con apoyo de IA). Demo con datos ficticios. / Internal IT help-desk frontend for LEGUMEX (React, built with AI assistance). Demo with fictional data.
-- [Sistema de Formatos TIC](https://formatos-tic-demo.vercel.app): entregas y devoluciones de equipo con actas en PDF y firma digital (frontend en React, en pareja con una practicante de backend en Laravel, con apoyo de IA). Demo con datos ficticios. / Equipment checkout/return frontend with PDF records and digital signatures (React, paired with a Laravel backend intern, built with AI assistance). Demo with fictional data.
-- AgroAlerta AI (Hackathon Build and Pitch 2026, Universidad del Valle de Guatemala): MVP experimental para clasificar enfermedades de la hoja de café a partir de una foto. Su rol: propuso usar un modelo de IA especializado y afinó la idea con el equipo. / Experimental MVP to classify coffee-leaf diseases from a photo. His role: proposed using a specialized AI model and refined the idea with the team.
-- Rastro (Hackathon NextCraft): mapa de retos en lugares reales. Su rol: investigación, ideas y diseño junto al compañero de frontend; no aportó código. / A map of real-world challenges. His role: research, ideas, and design with the frontend teammate; he did not contribute code.
+Cada proyecto tiene su propia página con descripción, stack, video o capturas y el rol real de Emerson. / Each project has its own page with description, stack, video or screenshots, and Emerson's actual role.
+
+- [Sistema de Tickets TIC](https://emersonsontay.me/proyectos/tickets-tic): mesa de ayuda interna de TI para LEGUMEX (frontend en React, con apoyo de IA). Demo con datos ficticios: https://tickets-tic-demo.vercel.app / Internal IT help-desk frontend for LEGUMEX (React, built with AI assistance). Demo with fictional data.
+- [Sistema de Formatos TIC](https://emersonsontay.me/proyectos/formatos-tic): entregas y devoluciones de equipo con actas en PDF y firma digital (frontend en React, en pareja con una practicante de backend en Laravel, con apoyo de IA). Demo con datos ficticios: https://formatos-tic-demo.vercel.app / Equipment checkout/return frontend with PDF records and digital signatures (React, paired with a Laravel backend intern, built with AI assistance). Demo with fictional data.
+- [AgroAlerta AI](https://emersonsontay.me/proyectos/agroalerta-ai) (Hackathon Build and Pitch 2026, Universidad del Valle de Guatemala): MVP experimental para clasificar enfermedades de la hoja de café a partir de una foto. Su rol: propuso usar un modelo de IA especializado y afinó la idea con el equipo. / Experimental MVP to classify coffee-leaf diseases from a photo. His role: proposed using a specialized AI model and refined the idea with the team.
+- [Rastro](https://emersonsontay.me/proyectos/rastro) (Hackathon NextCraft 2026): mapa de retos en lugares reales. Su rol: investigación, ideas y diseño junto al compañero de frontend; no aportó código. / A map of real-world challenges. His role: research, ideas, and design with the frontend teammate; he did not contribute code.
 
 ## Enlaces / Links
 

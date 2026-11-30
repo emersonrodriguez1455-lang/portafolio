@@ -75,7 +75,7 @@ export function About() {
             <i className="lead-glow" aria-hidden="true" />
             <p>{p1}</p>
             <figure className="lead-me">
-              <img src="/me/me-bust.webp" alt="Emerson Sontay" width={260} height={307} loading="lazy" decoding="async" />
+              <img src="/me/me-bust-300.webp" srcSet="/me/me-bust-220.webp 220w, /me/me-bust-300.webp 300w, /me/me-bust.webp 520w" sizes="(max-width:820px) 124px, min(290px, 29vw)" alt="Emerson Sontay" width={260} height={307} loading="lazy" decoding="async" />
             </figure>
             <div className="lead-cap" aria-hidden="true"><b>Emerson Sontay</b><span>Chimaltenango, GT</span></div>
           </article>

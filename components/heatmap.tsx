@@ -25,7 +25,7 @@ export async function Heatmap() {
   for (let i = 0; i < grid.length; i += 7) cols.push(grid.slice(i, i + 7))
   const half = grid.reduce((a, x) => a + x.count, 0)
   return (
-    <a className="heat" href={site.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`${half} contribuciones en GitHub en el último medio año`}>
+    <a className="heat" href={site.githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`Mi actividad en GitHub ${half} commits · 6 meses Cada cuadro es un día. Más claro = más actividad.`}>
       <div className="top">
         <span className="t">Mi actividad en GitHub</span>
         <span className="tag">{half} commits · 6 meses</span>

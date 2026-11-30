@@ -15,7 +15,7 @@ export function Hero() {
           <div className="kicker"><i>~/emerson</i> <span>$ whoami</span></div>
           <div className="h1w">
             <h1><span className="l1">Emerson</span><span className="l2"><span className="nm">Sontay</span></span></h1>
-            <span className="me-chip"><img src="/me/me-chip.webp" alt="Emerson Sontay" width={120} height={120} decoding="async" fetchPriority="high" /></span>
+            <span className="me-chip"><img src="/me/me-chip-160.webp" srcSet="/me/me-chip-160.webp 160w, /me/me-chip.webp 240w" sizes="70px" alt="Emerson Sontay" width={120} height={120} decoding="async" fetchPriority="high" /></span>
           </div>
           <div className="role">Desarrollador Junior<span>·</span>Backend</div>
           <p className="intro">{content.hero.summary}</p>

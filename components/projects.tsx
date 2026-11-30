@@ -1,9 +1,10 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { PROJECTS, type ProjectView } from '@/lib/portfolio'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { PROJECTS, projectPath, type ProjectView } from '@/lib/portfolio'
 import { Chip, Glyph } from '@/components/icons'
-import { ProjectPanel } from '@/components/project-panel'
 import { isLite } from '@/lib/lite'
 
 const W = 860, STR = 28, TOTAL = 24, XS = 640, ZS = 210, RY = 30
@@ -21,7 +22,7 @@ function Toggle({ p, mode, set }: { p: ProjectView; mode: Mode; set: (m: Mode) =
   )
 }
 
-function Info({ p, onOpen }: { p: ProjectView; onOpen: () => void }) {
+function Info({ p }: { p: ProjectView }) {
   return (
     <>
       <span className={`pill${p.live ? ' live' : ''}`}>{p.status}</span>
@@ -29,7 +30,7 @@ function Info({ p, onOpen }: { p: ProjectView; onOpen: () => void }) {
       <p>{p.summary}</p>
       <div className="chips">{p.chips.map((c) => <Chip key={c} name={c} />)}</div>
       <div className="btns">
-        <button type="button" className="b main" onClick={onOpen}>Ver proyecto {Glyph.expand}</button>
+        <Link className="b main" href={projectPath(p.id)}>Ver proyecto {Glyph.expand}</Link>
         {p.demoUrl && <a className="b" href={p.demoUrl} target="_blank" rel="noopener noreferrer">Demo {Glyph.up}</a>}
         {p.repoUrl && <a className="b" href={p.repoUrl} target="_blank" rel="noopener noreferrer">Código {Glyph.code}</a>}
       </div>
@@ -40,7 +41,10 @@ function Info({ p, onOpen }: { p: ProjectView; onOpen: () => void }) {
 export function Projects() {
   const [active, setActive] = useState(0)
   const [themes, setThemes] = useState<Record<string, Mode>>({})
-  const [open, setOpen] = useState<string | null>(null)
+  const router = useRouter()
+  const open = useCallback((id: string) => router.push(projectPath(id)), [router])
+  const openRef = useRef(open)
+  openRef.current = open
   const [scale, setScale] = useState(1)
   const [left, setLeft] = useState(0)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -114,7 +118,8 @@ export function Projects() {
       if (e.key === 'Enter' || e.key === ' ') {
         if (e.target !== stage) return
         e.preventDefault()
-        setOpen(PROJECTS[activeRef.current]?.id ?? null)
+        const id = PROJECTS[activeRef.current]?.id
+        if (id) openRef.current(id)
         return
       }
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
@@ -189,13 +194,13 @@ export function Projects() {
                     onClick={() => {
                       if (Math.abs(drag.current.moved) >= 6) return
                       if (i !== active) setActive(i)
-                      setOpen(p.id)
+                      open(p.id)
                     }}
                     onKeyDown={(e) => {
                       if (e.key !== 'Enter' && e.key !== ' ') return
                       e.preventDefault()
                       if (i !== active) setActive(i)
-                      setOpen(p.id)
+                      open(p.id)
                     }}
                     style={{
                       transform: lite
@@ -220,7 +225,7 @@ export function Projects() {
             </div>
           </div>
           <div className="tog-slot"><Toggle p={cur} mode={modeOf(cur)} set={setMode(cur.id)} /></div>
-          <div className="gp swap" id="gp" key={cur.id}><Info p={cur} onOpen={() => setOpen(cur.id)} /></div>
+          <div className="gp swap" id="gp" key={cur.id}><Info p={cur} /></div>
         </div>
       </div>
 
@@ -234,19 +239,17 @@ export function Projects() {
               aria-label={`Ver proyecto: ${p.title}`}
               onPointerDown={(e) => { (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId); tap.current = { x: e.clientX, moved: 0 } }}
               onPointerMove={(e) => { if (tap.current.x !== null) tap.current.moved = e.clientX - tap.current.x }}
-              onClick={() => { if (Math.abs(tap.current.moved) < 8) setOpen(p.id) }}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(p.id) } }}
+              onClick={() => { if (Math.abs(tap.current.moved) < 8) open(p.id) }}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(p.id) } }}
               style={{ ['--img' as string]: `url("${imgOf(p)}")`, ...(p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : {}) }}
             >
               <Toggle p={p} mode={modeOf(p)} set={setMode(p.id)} />
             </div>
-            <div className="gp"><Info p={p} onOpen={() => setOpen(p.id)} /></div>
+            <div className="gp"><Info p={p} /></div>
           </div>
         ))}
       </div>
       <p className="hint mono">Arrastra, usa las flechas ← → o desplázate en horizontal</p>
-
-      <ProjectPanel project={open ? PROJECTS.find((p) => p.id === open)! : null} index={open ? PROJECTS.findIndex((p) => p.id === open) : 0} onClose={() => setOpen(null)} />
     </section>
   )
 }

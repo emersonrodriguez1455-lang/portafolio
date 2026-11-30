@@ -1172,3 +1172,48 @@ html.lite .term,html.lite .ai,html.lite .sheet{box-shadow:0 8px 24px rgba(0,0,0,
 @media (max-width:820px){
   html.lite .tabbar{background:rgba(14,14,18,.96)}
 }
+
+/* =====================================================================
+   PÁGINAS DE PROYECTO (/proyectos/<slug>): el mismo panel, como página.
+   ===================================================================== */
+.ppage{position:relative;padding:112px 0 30px;overflow-x:clip}
+.pp-amb{position:absolute;left:50%;top:-120px;width:1200px;height:760px;margin-left:-600px;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--amb) 30%,transparent),color-mix(in srgb,var(--amb) 8%,transparent) 45%,transparent 70%);opacity:.75}
+.ppage .wrap{position:relative;z-index:1;max-width:1120px}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:12.5px;color:var(--dim);margin:0 0 18px}
+.crumbs li{display:flex;align-items:center;gap:6px}
+.crumbs li + li::before{content:'/';color:rgba(255,255,255,.25)}
+.crumbs a{color:#b4b4bc;transition:color .2s}
+.crumbs a:hover{color:#fff}
+.crumbs [aria-current]{color:#e4e4e8}
+.pp-sheet{width:100%;transform:none;margin:0 auto;max-height:none!important}
+.pp-sheet .sh-top{padding-right:0}
+.pp-sheet .sh-in{max-height:none;overflow:visible;padding:34px 36px 34px}
+.pp-h{font-family:var(--display);font-weight:600;font-size:clamp(34px,4.6vw,56px);line-height:1;margin-top:2px;letter-spacing:-.02em;word-spacing:.14em}
+.cs h2{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#b4b4bc;margin-bottom:8px}
+.pp-shot{margin:0}
+.pp-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.vid.shotsv .pp-shot{min-height:0}
+.pp-more{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:22px}
+.pp-nx{display:flex;flex-direction:column;gap:6px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);transition:border-color .2s,background .2s}
+.pp-nx:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.pp-nx.r{text-align:right;align-items:flex-end}
+.pp-nx .k{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.pp-nx .k svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pp-nx b{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em}
+.pp-all{align-self:center;font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);white-space:nowrap;transition:background .2s}
+.pp-all:hover{background:rgba(255,255,255,.16)}
+@media (max-width:820px){
+  .pp-more{grid-template-columns:1fr 1fr}
+  .pp-all{grid-column:1 / -1;grid-row:2;justify-self:center}
+}
+@media (max-width:560px){
+  .ppage{padding:84px 0 110px}
+  .pp-sheet{border-radius:22px!important}
+  .pp-sheet .sh-in{padding:22px 18px 24px}
+  .pp-h{font-size:34px}
+  .pp-nx{padding:14px 14px}
+  .pp-nx b{font-size:16px}
+}
+html.lite .pp-amb{display:none}
+html.lite .pp-sheet{background:linear-gradient(145deg,#1a1a1f,#0e0e11)}

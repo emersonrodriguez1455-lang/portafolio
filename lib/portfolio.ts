@@ -34,9 +34,17 @@ export type ProjectView = {
   video: { src: string; poster: string; description?: string } | null
   flow: Flow
   sections: { title: string; text?: string; list?: string[] }[]
+  /** Nombre largo (con el hackathon) y lista completa de tecnologías, para la página propia. */
+  fullTitle: string
+  technologies: string[]
+  /** Imagen 1200×630 para compartir (Open Graph). */
+  og: string
 }
 
-type Extra = Omit<ProjectView, 'title' | 'summary' | 'demoUrl' | 'repoUrl' | 'video' | 'sections' | 'id'> & { chips: string[] }
+/** Ruta de la página propia de un proyecto. */
+export const projectPath = (id: string) => `/proyectos/${id}`
+
+type Extra = Omit<ProjectView, 'title' | 'summary' | 'demoUrl' | 'repoUrl' | 'video' | 'sections' | 'id' | 'fullTitle' | 'technologies' | 'og'> & { chips: string[] }
 
 // Datos visuales de cada proyecto. Los textos, enlaces y videos salen de content.json.
 const EXTRA: Record<string, Extra> = {
@@ -107,6 +115,9 @@ export const PROJECTS: ProjectView[] = content.projects.map((p) => {
     repoUrl: p.repoUrl ?? null,
     video: v.show && v.src ? { src: v.src, poster: v.poster ?? p.image.src, description: v.description } : null,
     sections: p.sections as ProjectView['sections'],
+    fullTitle: p.title,
+    technologies: p.technologies ?? [],
+    og: `/og/proyectos/${p.id}.jpg`,
   }
 })
 

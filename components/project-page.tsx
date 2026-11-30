@@ -1,79 +1,66 @@
-'use client'
-
-import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import type { ProjectView } from '@/lib/portfolio'
-import { PROJECTS } from '@/lib/portfolio'
+import { PROJECTS, projectPath } from '@/lib/portfolio'
 import { Chip, Glyph } from '@/components/icons'
 import { flowSVG } from '@/components/blueprints'
 
 const REG =
   '<svg class="reg" viewBox="0 0 420 420" aria-hidden="true"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="84" stroke-dasharray="4 6"/><circle cx="300" cy="300" r="48"/><path d="M300 150v300M150 300h300"/><rect x="60" y="60" width="150" height="100"/><rect x="85" y="85" width="100" height="50"/><path d="M60 190h150M60 205h110" stroke-dasharray="2 5"/></svg>'
 
-function Shots({ p }: { p: ProjectView }) {
+function Shots({ p, eager = false }: { p: ProjectView; eager?: boolean }) {
   const imgs: [string, string, React.ReactNode][] = p.img.dark
     ? [['Día', p.img.light, Glyph.sun], ['Noche', p.img.dark, Glyph.moon]]
     : [['Captura', p.img.light, null]]
   return (
     <div className={`shots2${imgs.length === 1 ? ' one' : ''}`}>
       {imgs.map(([n, u, ic]) => (
-        <div key={n} className="shot" role="img" aria-label={`${p.img.alt} (${n.toLowerCase()})`} style={{ backgroundImage: `url('${u}')` }}>
-          <span className="cap">{ic}{n}</span>
-        </div>
+        <figure key={n} className="shot pp-shot">
+          <img src={u} alt={`${p.img.alt} (${n.toLowerCase()})`} width={1440} height={900} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchPriority: 'high' as const } : {})} />
+          <figcaption className="cap">{ic}{n}</figcaption>
+        </figure>
       ))}
     </div>
   )
 }
 
-/** Panel expandido de un proyecto: video real (si existe), flujo, enlaces y el caso completo. Esc o la X lo cierran. */
-export function ProjectPanel({ project, index, onClose }: { project: ProjectView | null; index: number; onClose: () => void }) {
-  const [shown, setShown] = useState<ProjectView | null>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
-  const lastFocus = useRef<Element | null>(null)
-  const inRef = useRef<HTMLDivElement>(null)
-  const on = !!project
-
-  useEffect(() => {
-    if (project) {
-      setShown(project)
-      lastFocus.current = document.activeElement
-      document.body.classList.add('lock')
-      if (inRef.current) inRef.current.scrollTop = 0
-      const t = setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 60)
-      const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); onClose() } }
-      document.addEventListener('keydown', key, true)
-      return () => { clearTimeout(t); document.removeEventListener('keydown', key, true) }
-    }
-    document.body.classList.remove('lock')
-    inRef.current?.querySelectorAll('video').forEach((v) => v.pause())
-    ;(lastFocus.current as HTMLElement | null)?.focus?.({ preventScroll: true })
-  }, [project, onClose])
-
-  const p = project ?? shown
+/** Página propia de un proyecto: mismo diseño del panel, pero como página que Google puede indexar. */
+export function ProjectPage({ p }: { p: ProjectView }) {
+  const index = PROJECTS.findIndex((x) => x.id === p.id)
+  const prev = PROJECTS[index - 1]
+  const next = PROJECTS[index + 1]
+  const stack = p.technologies.length ? p.technologies : null
   return (
-    <div className={`ov${on ? ' on' : ''}`} role="dialog" aria-modal="true" aria-labelledby="sh-title" aria-hidden={!on} onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="halo" />
-      <div className="sheet">
-        <div className="tex"><i className="dots" /><i className="glow" /></div>
-        <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: REG }} />
-        <button ref={closeRef} type="button" className="sh-close" aria-label="Cerrar proyecto" onClick={onClose}>{Glyph.x}</button>
-        {p && (
-          <div className="sh-in" ref={inRef} key={p.id}>
-            <div className="sh-top">
+    <main className="ppage" style={{ ['--amb' as string]: p.amb.light }}>
+      <div className="pp-amb" aria-hidden="true" />
+      <div className="wrap">
+        <nav className="crumbs" aria-label="Ruta de navegación">
+          <ol>
+            <li><Link href="/">Inicio</Link></li>
+            <li><Link href="/#proyectos">Proyectos</Link></li>
+            <li aria-current="page">{p.title}</li>
+          </ol>
+        </nav>
+
+        <article className="sheet pp-sheet">
+          <div className="tex"><i className="dots" /><i className="glow" /></div>
+          <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: REG }} />
+          <div className="sh-in">
+            <header className="sh-top">
               <div>
                 <div className="idx">// proyecto {String(index + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}</div>
                 <span className={`pill${p.live ? ' live' : ''}`}>{p.status}</span>
-                <h3 id="sh-title">{p.title}</h3>
+                <h1 className="pp-h">{p.title}</h1>
               </div>
-            </div>
+            </header>
 
             <div className="sh-row">
               <figure className="frame">
                 {p.video ? (
                   <video className="vidreal" controls muted playsInline preload="none" poster={p.video.poster} aria-label={`Video demo de ${p.title}`}>
-                    {on && <source src={p.video.src} type="video/mp4" />}
+                    <source src={p.video.src} type="video/mp4" />
                   </video>
                 ) : (
-                  <div className="vid shotsv"><Shots p={p} /></div>
+                  <div className="vid shotsv"><Shots p={p} eager /></div>
                 )}
                 {p.video?.description && <figcaption className="vcap">{p.video.description}</figcaption>}
               </figure>
@@ -86,8 +73,8 @@ export function ProjectPanel({ project, index, onClose }: { project: ProjectView
             <div className="sh-row">
               <div className="sh-left">
                 <p>{p.summary}</p>
-                <div className="lbl">Stack</div>
-                <div className="chips">{p.chips.map((c) => <Chip key={c} name={c} />)}</div>
+                <div className="lbl">{stack ? 'Stack' : 'Equipo y enfoque'}</div>
+                <div className="chips">{(stack ?? p.chips).map((c) => <Chip key={c} name={c} />)}</div>
                 {(p.demoUrl || p.repoUrl) && (
                   <div className="btns">
                     {p.demoUrl && <a className="b main" href={p.demoUrl} target="_blank" rel="noopener noreferrer">Ver demo {Glyph.up}</a>}
@@ -104,15 +91,25 @@ export function ProjectPanel({ project, index, onClose }: { project: ProjectView
             <div className="case">
               {p.sections.map((s) => (
                 <section key={s.title} className={`cs${s.title === 'Mi rol' ? ' mine' : ''}`}>
-                  <h4>{s.title}</h4>
+                  <h2>{s.title}</h2>
                   {s.text && <p>{s.text}</p>}
                   {s.list && <ul>{s.list.map((li) => <li key={li}>{li}</li>)}</ul>}
                 </section>
               ))}
             </div>
           </div>
-        )}
+        </article>
+
+        <nav className="pp-more" aria-label="Más proyectos">
+          {prev ? (
+            <Link className="pp-nx" href={projectPath(prev.id)}><span className="k">{Glyph.prev} Anterior</span><b>{prev.title}</b></Link>
+          ) : <span />}
+          <Link className="pp-all" href="/#proyectos">Todos los proyectos</Link>
+          {next ? (
+            <Link className="pp-nx r" href={projectPath(next.id)}><span className="k">Siguiente {Glyph.next}</span><b>{next.title}</b></Link>
+          ) : <span />}
+        </nav>
       </div>
-    </div>
+    </main>
   )
 }

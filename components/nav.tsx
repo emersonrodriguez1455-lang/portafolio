@@ -6,6 +6,8 @@ import { Glyph } from '@/components/icons'
 
 const LINKS = [{ label: 'Inicio', href: '#top' }, ...content.nav]
 const IDS = LINKS.map((l) => l.href.slice(1))
+// Enlaces a páginas propias (no secciones del inicio). Se agregan aquí cuando existan.
+const PAGES: { label: string; href: string; id: string }[] = []
 
 const I = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 const TAB_ICON: Record<string, React.ReactNode> = {
@@ -16,9 +18,16 @@ const TAB_ICON: Record<string, React.ReactNode> = {
 }
 const TABS = content.nav.map((n) => ({ ...n, id: n.href.slice(1) }))
 
+type NavProps = {
+  /** En páginas internas (proyectos, blog) los enlaces apuntan a "/#seccion" y no hay scroll-spy. */
+  current?: string
+}
+
 /** Navegación: barra superior en escritorio, barra inferior con íconos en celular. Scroll-spy y píldora que desliza en ambas. */
-export function Nav() {
-  const [active, setActive] = useState('top')
+export function Nav({ current }: NavProps = {}) {
+  const sub = current !== undefined
+  const base = sub ? '/' : ''
+  const [active, setActive] = useState(current ?? 'top')
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null)
   const [tab, setTab] = useState<{ x: number; w: number } | null>(null)
   const linksRef = useRef<HTMLDivElement>(null)
@@ -26,6 +35,7 @@ export function Nav() {
 
   // sección activa: la que cruza la línea del 45 % del viewport (y "contacto" al llegar al final)
   useEffect(() => {
+    if (sub) return
     const vis = new Map<string, boolean>()
     const pick = () => {
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
@@ -40,7 +50,7 @@ export function Nav() {
     IDS.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el) })
     window.addEventListener('scroll', pick, { passive: true })
     return () => { io.disconnect(); window.removeEventListener('scroll', pick) }
-  }, [])
+  }, [sub])
 
   // posición/ancho de los indicadores
   useEffect(() => {
@@ -59,11 +69,16 @@ export function Nav() {
   return (
     <>
       <nav className="topnav" aria-label="Principal">
-        <a className="logo" href="#top">Emerson<b>.</b>dev</a>
+        <a className="logo" href={sub ? '/' : '#top'}>Emerson<b>.</b>dev</a>
         <div className="links" ref={linksRef}>
           <span className="nav-pill" aria-hidden="true" style={pill ? { opacity: 1, width: pill.w, transform: `translateX(${pill.x}px)` } : undefined} />
           {LINKS.map((n) => {
             const on = n.href.slice(1) === active
+            const href = sub && n.href === '#top' ? '/' : base + n.href
+            return <a key={n.href} href={href} aria-current={on ? 'true' : undefined} className={on ? 'on' : ''}>{n.label}</a>
+          })}
+          {PAGES.map((n) => {
+            const on = n.id === active
             return <a key={n.href} href={n.href} aria-current={on ? 'true' : undefined} className={on ? 'on' : ''}>{n.label}</a>
           })}
         </div>
@@ -76,7 +91,7 @@ export function Nav() {
           {TABS.map((n) => {
             const on = n.id === active
             return (
-              <a key={n.id} href={n.href} aria-current={on ? 'true' : undefined} className={on ? 'on' : ''}>
+              <a key={n.id} href={base + n.href} aria-current={on ? 'true' : undefined} className={on ? 'on' : ''}>
                 {TAB_ICON[n.id]}<span>{n.label}</span>
               </a>
             )

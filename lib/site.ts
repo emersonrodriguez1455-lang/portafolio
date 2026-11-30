@@ -7,7 +7,7 @@ const { site } = content
 
 export const SEO_TITLE = `${site.name} · ${site.role} en Chimaltenango, Guatemala`
 export const SEO_DESCRIPTION =
-  `${site.fullName} (${site.name}) es desarrollador junior de Chimaltenango, Guatemala, con enfoque en backend ` +
+  `${site.fullName} (${site.name}) es desarrollador de Chimaltenango, Guatemala, con enfoque en backend ` +
   '(Node.js, Express, SQL, APIs REST) y experiencia en frontend con React en sistemas internos de LEGUMEX. Portafolio, proyectos y contacto.'
 
 /** Datos estructurados schema.org (JSON-LD). Solo datos que ya aparecen en el portafolio. */
@@ -28,9 +28,9 @@ export function buildJsonLd() {
         alternateName: ['Emerson Sontay', 'Emerson Rodríguez'],
         givenName: 'Emerson Gerardo',
         familyName: 'Sontay Rodríguez',
-        jobTitle: 'Desarrollador junior, enfoque en backend',
+        jobTitle: 'Desarrollador backend',
         description:
-          'Desarrollador junior con enfoque en backend (Node.js, Express, SQL, APIs REST) y experiencia en frontend con React. ' +
+          'Desarrollador con enfoque en backend (Node.js, Express, SQL, APIs REST) y experiencia en frontend con React. ' +
           'Hizo su práctica profesional en LEGUMEX (El Tejar, Chimaltenango), donde colaboró en el frontend de dos sistemas internos. ' +
           'Ingeniería en Sistemas en la Universidad Mariano Gálvez de Guatemala, con inicio previsto en 2027.',
         url: `${SITE_URL}/`,

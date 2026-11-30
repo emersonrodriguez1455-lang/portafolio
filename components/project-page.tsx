@@ -4,6 +4,7 @@ import type { ProjectView } from '@/lib/portfolio'
 import { PROJECTS, projectPath } from '@/lib/portfolio'
 import { Chip, Glyph } from '@/components/icons'
 import { flowSVG } from '@/components/blueprints'
+import { BackLink } from '@/components/back-link'
 
 const REG =
   '<svg class="reg" viewBox="0 0 420 420" aria-hidden="true"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="84" stroke-dasharray="4 6"/><circle cx="300" cy="300" r="48"/><path d="M300 150v300M150 300h300"/><rect x="60" y="60" width="150" height="100"/><rect x="85" y="85" width="100" height="50"/><path d="M60 190h150M60 205h110" stroke-dasharray="2 5"/></svg>'
@@ -19,7 +20,10 @@ function Shots({ p, eager = false, sizes }: { p: ProjectView; eager?: boolean; s
     <div className={`shots2${imgs.length === 1 ? ' one' : ''}`}>
       {imgs.map(([n, u, ic]) => (
         <figure key={n} className="shot pp-shot">
+          <button type="button" className="zoom" data-zoom={u} data-zoom-group={p.id} data-zoom-alt={`${p.img.alt} (${n.toLowerCase()})`} aria-label={`Ampliar captura: ${n.toLowerCase()}`}>
           <img src={u} srcSet={`${small(u)} 720w, ${u} 1440w`} sizes={sizes} alt={`${p.img.alt} (${n.toLowerCase()})`} width={1440} height={900} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchPriority: 'high' as const } : {})} />
+          <span className="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2M11 8v6M8 11h6" /></svg></span>
+          </button>
           <figcaption className="cap">{ic}{n}</figcaption>
         </figure>
       ))}
@@ -37,9 +41,11 @@ export function ProjectPage({ p }: { p: ProjectView }) {
   if (p.video) preload(posterOf(p.video.poster), { as: 'image', fetchPriority: 'high' })
   else preload(p.img.light, { as: 'image', fetchPriority: 'high', imageSrcSet: `${small(p.img.light)} 720w, ${p.img.light} 1440w`, imageSizes: '(max-width:820px) 92vw, 620px' })
   return (
-    <main className="ppage" style={{ ['--amb' as string]: p.amb.light }}>
+    <main id="contenido" className="ppage" style={{ ['--amb' as string]: p.amb.light }}>
       <div className="pp-amb" aria-hidden="true" />
       <div className="wrap">
+        <div className="subnav">
+        <BackLink href="/#proyectos" />
         <nav className="crumbs" aria-label="Ruta de navegación">
           <ol>
             <li><Link href="/">Inicio</Link></li>
@@ -47,6 +53,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
             <li aria-current="page">{p.title}</li>
           </ol>
         </nav>
+        </div>
 
         <article className="sheet pp-sheet">
           <div className="tex"><i className="dots" /><i className="glow" /></div>

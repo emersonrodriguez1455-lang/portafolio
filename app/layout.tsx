@@ -9,6 +9,9 @@ import { MicrosoftClarity } from '@/components/microsoft-clarity'
 import { SITE_URL, SEO_TITLE, SEO_DESCRIPTION, buildJsonLd } from '@/lib/site'
 import { LITE_BOOT } from '@/lib/lite'
 import './globals.css'
+import './ux.css'
+import { Motion } from '@/components/motion'
+import { Lightbox } from '@/components/lightbox'
 
 // Clash Display y Satoshi (Fontshare) se sirven desde /public/fonts; JetBrains Mono con @fontsource.
 
@@ -24,7 +27,7 @@ export const metadata: Metadata = {
   authors: [{ name: content.site.fullName, url: SITE_URL }],
   creator: content.site.fullName,
   keywords: [
-    'Emerson Sontay', 'Emerson Gerardo Sontay Rodríguez', 'Emerson Sontay Rodríguez', 'desarrollador junior',
+    'Emerson Sontay', 'Emerson Gerardo Sontay Rodríguez', 'Emerson Sontay Rodríguez', 'desarrollador',
     'programador', 'Chimaltenango', 'Guatemala', 'backend', 'Node.js', 'React', 'portafolio',
   ],
   alternates: { canonical: '/' },
@@ -69,6 +72,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()).replace(/</g, '\\u003c') }}
         />
         {children}
+        <Motion />
+        <Lightbox />
         {process.env.NODE_ENV === 'production' && (
           <>
             <Analytics />

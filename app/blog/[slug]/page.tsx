@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { BackLink } from '@/components/back-link'
 import { notFound } from 'next/navigation'
 import { POSTS, findPost, postPath, formatDate, readingMinutes, type Post } from '@/lib/blog'
 import { SITE_URL } from '@/lib/site'
@@ -81,12 +82,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') }} />
       <Nav current="blog" />
-      <main className="ppage blog">
+      <main id="contenido" className="ppage blog">
         <div className="pp-amb" aria-hidden="true" />
         <div className="wrap">
-          <nav className="crumbs" aria-label="Ruta de navegación">
-            <ol><li><Link href="/">Inicio</Link></li><li><Link href="/blog">Blog</Link></li><li aria-current="page">{p.title}</li></ol>
-          </nav>
+          <div className="subnav">
+            <BackLink href="/blog" label="Volver al blog" />
+            <nav className="crumbs" aria-label="Ruta de navegación">
+              <ol><li><Link href="/">Inicio</Link></li><li><Link href="/blog">Blog</Link></li><li aria-current="page">{p.title}</li></ol>
+            </nav>
+          </div>
           <article className="post">
             <header>
               <div className="bl-meta mono">
@@ -107,7 +111,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </div>
             <footer className="post-by">
               <img src="/me/me-chip-160.webp" alt="" width={48} height={48} loading="lazy" decoding="async" />
-              <div><b>{site.fullName}</b><span>Desarrollador junior · {site.location}</span></div>
+              <div><b>{site.fullName}</b><span>Desarrollador backend · {site.location}</span></div>
               <Link className="pp-all" href="/#contacto">Contacto</Link>
             </footer>
           </article>

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { BackLink } from '@/components/back-link'
 import { POSTS, postPath, formatDate, readingMinutes } from '@/lib/blog'
 import { SITE_URL } from '@/lib/site'
 import { site } from '@/lib/portfolio'
 import { Nav, Footer } from '@/components/sections'
 
-const description = `Notas de ${site.name}, desarrollador junior de Chimaltenango, Guatemala: backend con Node.js y Express, hackathons, soporte TI y lo que voy aprendiendo.`
+const description = `Notas de ${site.name}, desarrollador de Chimaltenango, Guatemala: backend con Node.js y Express, hackathons, soporte TI y lo que voy aprendiendo.`
 
 export const metadata: Metadata = {
   title: 'Blog',
@@ -45,15 +46,18 @@ export default function BlogIndex() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, '\\u003c') }} />
       <Nav current="blog" />
-      <main className="ppage blog">
+      <main id="contenido" className="ppage blog">
         <div className="pp-amb" aria-hidden="true" />
         <div className="wrap">
-          <nav className="crumbs" aria-label="Ruta de navegación">
-            <ol><li><Link href="/">Inicio</Link></li><li aria-current="page">Blog</li></ol>
-          </nav>
+          <div className="subnav">
+            <BackLink href="/" label="Volver al inicio" />
+            <nav className="crumbs" aria-label="Ruta de navegación">
+              <ol><li><Link href="/">Inicio</Link></li><li aria-current="page">Blog</li></ol>
+            </nav>
+          </div>
           <header className="head bl-head">
             <div><div className="eyebrow">// blog</div><h1 className="pp-h">Blog</h1></div>
-            <p>Notas cortas sobre backend, proyectos y lo que voy aprendiendo como desarrollador junior.</p>
+            <p>Notas cortas sobre backend, proyectos y lo que voy aprendiendo como desarrollador.</p>
           </header>
           <div className="bl-list">
             {POSTS.map((p, i) => (

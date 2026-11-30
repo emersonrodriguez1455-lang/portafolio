@@ -23,11 +23,11 @@ const POSTS_ALL: Post[] = [
     slug: 'quien-soy-y-por-que-me-gusta-el-backend',
     title: 'Quién soy y por qué me gusta el backend',
     description:
-      'Soy Emerson Sontay, desarrollador junior de Chimaltenango, Guatemala. Cuento de dónde vengo, qué estoy estudiando y por qué elegí enfocarme en el backend.',
+      'Soy Emerson Sontay, desarrollador de Chimaltenango, Guatemala. Cuento de dónde vengo, qué estoy estudiando y por qué elegí enfocarme en el backend.',
     date: '2026-11-30',
     tags: ['Sobre mí', 'Backend', 'Carrera'],
     body: [
-      { t: 'p', text: 'Me llamo Emerson Gerardo Sontay Rodríguez, tengo 18 años y soy de Chimaltenango, Guatemala. Soy desarrollador junior y quiero enfocarme en el backend: la parte de un sistema que no se ve, pero que guarda los datos, aplica las reglas y responde cada vez que alguien hace clic.' },
+      { t: 'p', text: 'Me llamo Emerson Gerardo Sontay Rodríguez, tengo 18 años y soy de Chimaltenango, Guatemala. Soy desarrollador y quiero enfocarme en el backend: la parte de un sistema que no se ve, pero que guarda los datos, aplica las reglas y responde cada vez que alguien hace clic.' },
       { t: 'h2', text: 'De dónde vengo' },
       { t: 'p', text: 'Estudié el Bachillerato Industrial y Perito en Computación en el Liceo Cristiano Hispanoamericano, en Chimaltenango, y soy de la promoción 2026. En 2027 empiezo Ingeniería en Sistemas en la Universidad Mariano Gálvez de Guatemala.' },
       { t: 'p', text: 'Mientras tanto sigo aprendiendo por mi cuenta: estoy cursando el Certificado Profesional de Soporte de TI de Microsoft en Coursera y cursos de Cisco Networking Academy. Me gusta entender cómo funciona todo, desde una red hasta una base de datos.' },
@@ -43,7 +43,7 @@ const POSTS_ALL: Post[] = [
       { t: 'h2', text: 'Qué estoy aprendiendo ahora' },
       { t: 'p', text: 'Estoy profundizando en Node.js, Express, SQL y APIs REST, y practicando con bases de datos como PostgreSQL, MySQL y SQLite: crear tablas y llaves foráneas, relaciones, consultas con INNER JOIN e índices. Todavía estoy en un nivel inicial y lo digo con honestidad; lo importante para mí es avanzar todos los días.' },
       { t: 'p', text: 'Uso la IA como herramienta de apoyo para aprender: le pido que me explique, me corrija y me enseñe buenas prácticas, pero reviso y pruebo todo lo que entrego.' },
-      { t: 'p', text: 'Si buscan a alguien junior con ganas de aprender backend, pueden ver mis proyectos en este portafolio o escribirme a emersonrodriguez1455@gmail.com.' },
+      { t: 'p', text: 'Si buscan a alguien con ganas de aprender backend, pueden ver mis proyectos en este portafolio o escribirme a emersonrodriguez1455@gmail.com.' },
     ],
   },
   {
@@ -54,7 +54,7 @@ const POSTS_ALL: Post[] = [
     date: '2026-11-30',
     tags: ['Backend', 'Node.js', 'Express', 'API REST'],
     body: [
-      { t: 'p', text: 'Estoy aprendiendo backend y una de las cosas que más practico es diseñar APIs REST. Aquí cuento cómo las pienso hoy, paso a paso. No es una guía definitiva: es lo que he ido entendiendo como desarrollador junior, y seguro lo voy a mejorar con el tiempo.' },
+      { t: 'p', text: 'Estoy aprendiendo backend y una de las cosas que más practico es diseñar APIs REST. Aquí cuento cómo las pienso hoy, paso a paso. No es una guía definitiva: es lo que he ido entendiendo como desarrollador, y seguro lo voy a mejorar con el tiempo.' },
       { t: 'h2', text: '1. Primero los recursos, después el código' },
       { t: 'p', text: 'Antes de abrir el editor me pregunto: ¿qué "cosas" maneja el sistema? En una mesa de ayuda, por ejemplo, serían usuarios, tickets y comentarios. Cada una se vuelve un recurso con su propia ruta, siempre en plural y con sustantivos, no con verbos.' },
       { t: 'ul', items: [

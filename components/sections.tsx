@@ -15,9 +15,8 @@ export function Hero() {
           <div className="kicker"><i>~/emerson</i> <span>$ whoami</span></div>
           <div className="h1w">
             <h1><span className="l1">Emerson</span><span className="l2"><span className="nm">Sontay</span></span></h1>
-            <span className="me-chip"><img src="/me/me-chip-160.webp" srcSet="/me/me-chip-160.webp 160w, /me/me-chip.webp 240w" sizes="70px" alt="Emerson Sontay" width={120} height={120} decoding="async" fetchPriority="high" /></span>
           </div>
-          <div className="role">Desarrollador Junior<span>·</span>Backend</div>
+          <div className="role">Desarrollador Backend<span>·</span>Node.js</div>
           <p className="intro">{content.hero.summary}</p>
           <div className="cta">
             <a className="btn primary" href={site.cvUrl} download>{Glyph.download}Descargar CV</a>
@@ -28,7 +27,7 @@ export function Hero() {
             <div className="facts" aria-label="Datos rápidos">
               <div><b>{PROJECTS.length}</b><span>proyectos</span></div>
               <div><b>GT</b><span>{site.location.split(',')[0]}</span></div>
-              <div><b>Jr</b><span>Backend</span></div>
+              <div><b>API</b><span>REST · Node</span></div>
             </div>
           </div>
         </div>

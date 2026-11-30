@@ -241,7 +241,7 @@ export function Projects() {
               onPointerMove={(e) => { if (tap.current.x !== null) tap.current.moved = e.clientX - tap.current.x }}
               onClick={() => { if (Math.abs(tap.current.moved) < 8) open(p.id) }}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(p.id) } }}
-              style={{ ['--img' as string]: `url("${imgOf(p)}")`, ...(p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : {}) }}
+              style={{ ['--img' as string]: `url("${imgOf(p)}")`, ['--img-s' as string]: `url("${imgOf(p).replace(/\.webp$/, '-720.webp')}")`, ...(p.tone === 'dim' ? { ['--b' as string]: 0.74, ['--sat' as string]: 0.78 } : {}) }}
             >
               <Toggle p={p} mode={modeOf(p)} set={setMode(p.id)} />
             </div>

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { preload } from 'react-dom'
 import type { ProjectView } from '@/lib/portfolio'
 import { PROJECTS, projectPath } from '@/lib/portfolio'
 import { Chip, Glyph } from '@/components/icons'
@@ -7,7 +8,10 @@ import { flowSVG } from '@/components/blueprints'
 const REG =
   '<svg class="reg" viewBox="0 0 420 420" aria-hidden="true"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="84" stroke-dasharray="4 6"/><circle cx="300" cy="300" r="48"/><path d="M300 150v300M150 300h300"/><rect x="60" y="60" width="150" height="100"/><rect x="85" y="85" width="100" height="50"/><path d="M60 190h150M60 205h110" stroke-dasharray="2 5"/></svg>'
 
-function Shots({ p, eager = false }: { p: ProjectView; eager?: boolean }) {
+const small = (u: string) => u.replace(/\.webp$/, '-720.webp')
+const posterOf = (u: string) => u.replace(/\.jpg$/, '.webp')
+
+function Shots({ p, eager = false, sizes }: { p: ProjectView; eager?: boolean; sizes: string }) {
   const imgs: [string, string, React.ReactNode][] = p.img.dark
     ? [['Día', p.img.light, Glyph.sun], ['Noche', p.img.dark, Glyph.moon]]
     : [['Captura', p.img.light, null]]
@@ -15,7 +19,7 @@ function Shots({ p, eager = false }: { p: ProjectView; eager?: boolean }) {
     <div className={`shots2${imgs.length === 1 ? ' one' : ''}`}>
       {imgs.map(([n, u, ic]) => (
         <figure key={n} className="shot pp-shot">
-          <img src={u} alt={`${p.img.alt} (${n.toLowerCase()})`} width={1440} height={900} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchPriority: 'high' as const } : {})} />
+          <img src={u} srcSet={`${small(u)} 720w, ${u} 1440w`} sizes={sizes} alt={`${p.img.alt} (${n.toLowerCase()})`} width={1440} height={900} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchPriority: 'high' as const } : {})} />
           <figcaption className="cap">{ic}{n}</figcaption>
         </figure>
       ))}
@@ -29,6 +33,9 @@ export function ProjectPage({ p }: { p: ProjectView }) {
   const prev = PROJECTS[index - 1]
   const next = PROJECTS[index + 1]
   const stack = p.technologies.length ? p.technologies : null
+  // Lo primero que se ve (póster del video o la captura) se pide de inmediato para un LCP rápido.
+  if (p.video) preload(posterOf(p.video.poster), { as: 'image', fetchPriority: 'high' })
+  else preload(p.img.light, { as: 'image', fetchPriority: 'high', imageSrcSet: `${small(p.img.light)} 720w, ${p.img.light} 1440w`, imageSizes: '(max-width:820px) 92vw, 620px' })
   return (
     <main className="ppage" style={{ ['--amb' as string]: p.amb.light }}>
       <div className="pp-amb" aria-hidden="true" />
@@ -56,11 +63,11 @@ export function ProjectPage({ p }: { p: ProjectView }) {
             <div className="sh-row">
               <figure className="frame">
                 {p.video ? (
-                  <video className="vidreal" controls muted playsInline preload="none" poster={p.video.poster} aria-label={`Video demo de ${p.title}`}>
+                  <video className="vidreal" controls muted playsInline preload="none" poster={posterOf(p.video.poster)} aria-label={`Video demo de ${p.title}`}>
                     <source src={p.video.src} type="video/mp4" />
                   </video>
                 ) : (
-                  <div className="vid shotsv"><Shots p={p} eager /></div>
+                  <div className="vid shotsv"><Shots p={p} eager sizes={p.img.dark ? '(max-width:820px) 46vw, 310px' : '(max-width:820px) 92vw, 620px'} /></div>
                 )}
                 {p.video?.description && <figcaption className="vcap">{p.video.description}</figcaption>}
               </figure>
@@ -84,7 +91,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
                 {p.demoUrl && <div className="sh-note">Demo con datos ficticios · se abre en otra pestaña</div>}
               </div>
               {p.video && (
-                <div className="sh-right"><div className="lbl">{p.img.dark ? 'Día / noche' : 'Captura'}</div><Shots p={p} /></div>
+                <div className="sh-right"><div className="lbl">{p.img.dark ? 'Día / noche' : 'Captura'}</div><Shots p={p} sizes={p.img.dark ? '(max-width:820px) 46vw, 200px' : '(max-width:820px) 92vw, 400px'} /></div>
               )}
             </div>
 

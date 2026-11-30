@@ -1217,3 +1217,6 @@ html.lite .term,html.lite .ai,html.lite .sheet{box-shadow:0 8px 24px rgba(0,0,0,
 }
 html.lite .pp-amb{display:none}
 html.lite .pp-sheet{background:linear-gradient(145deg,#1a1a1f,#0e0e11)}
+
+/* Celular: capturas del carrusel plano en 720 px (menos datos; se ven igual en pantallas pequeñas) */
+@media (max-width:820px){.fshot{background-image:var(--img-s,var(--img))}}

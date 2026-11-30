@@ -23,9 +23,17 @@ Cada proyecto tiene su propia página con descripción, stack, video o capturas 
 - [AgroAlerta AI](https://emersonsontay.me/proyectos/agroalerta-ai) (Hackathon Build and Pitch 2026, Universidad del Valle de Guatemala): MVP experimental para clasificar enfermedades de la hoja de café a partir de una foto. Su rol: propuso usar un modelo de IA especializado y afinó la idea con el equipo. / Experimental MVP to classify coffee-leaf diseases from a photo. His role: proposed using a specialized AI model and refined the idea with the team.
 - [Rastro](https://emersonsontay.me/proyectos/rastro) (Hackathon NextCraft 2026): mapa de retos en lugares reales. Su rol: investigación, ideas y diseño junto al compañero de frontend; no aportó código. / A map of real-world challenges. His role: research, ideas, and design with the frontend teammate; he did not contribute code.
 
+## Blog
+
+- [Quién soy y por qué me gusta el backend](https://emersonsontay.me/blog/quien-soy-y-por-que-me-gusta-el-backend)
+- [Cómo pienso una API REST con Node y Express](https://emersonsontay.me/blog/como-pienso-una-api-rest-con-node-y-express)
+- [Lo que aprendí en NextCraft 2026 y Build and Pitch](https://emersonsontay.me/blog/lo-que-aprendi-en-nextcraft-2026-y-build-and-pitch)
+- [Mi práctica de soporte TI en Legumex: lo que aprendí](https://emersonsontay.me/blog/mi-practica-de-soporte-ti-en-legumex)
+
 ## Enlaces / Links
 
 - Portafolio / Portfolio: https://emersonsontay.me/
+- Blog: https://emersonsontay.me/blog
 - GitHub: https://github.com/emersonrodriguez1455-lang
 - LinkedIn: https://www.linkedin.com/in/emerson-sontay-rodriguez-253090334/
 - CV (PDF): https://emersonsontay.me/cv/emerson-sontay-cv.pdf

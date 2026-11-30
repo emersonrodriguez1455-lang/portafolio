@@ -3,13 +3,22 @@ import type { NextRequest } from 'next/server'
 
 const CANONICAL_ORIGIN = 'https://emersonsontay.me'
 
+/** Google Search Console HTML verification files must keep serving on the vercel.app host. */
+function isGoogleHtmlVerification(pathname: string) {
+  return /^\/google[0-9a-f]+\.html$/i.test(pathname)
+}
+
 /**
- * Redirect from *.vercel.app to the custom domain.
- * Kept off until DNS for emersonsontay.me is live: set
- * REDIRECT_VERCEL_APP_TO_DOMAIN=true in Vercel, then redeploy.
+ * Redirect from *.vercel.app to the custom domain when
+ * REDIRECT_VERCEL_APP_TO_DOMAIN=true (production).
  */
 export function proxy(request: NextRequest) {
   if (process.env.REDIRECT_VERCEL_APP_TO_DOMAIN !== 'true') {
+    return NextResponse.next()
+  }
+
+  const { pathname, search } = request.nextUrl
+  if (isGoogleHtmlVerification(pathname)) {
     return NextResponse.next()
   }
 
@@ -18,7 +27,6 @@ export function proxy(request: NextRequest) {
     return NextResponse.next()
   }
 
-  const { pathname, search } = request.nextUrl
   return NextResponse.redirect(new URL(`${pathname}${search}`, CANONICAL_ORIGIN), 308)
 }
 

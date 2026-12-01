@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { content, site } from '@/lib/portfolio'
 import { Glyph } from '@/components/icons'
+import { Brand } from '@/components/brand'
 
 const LINKS = [{ label: 'Inicio', href: '#top' }, ...content.nav]
 const IDS = LINKS.map((l) => l.href.slice(1))
@@ -23,21 +24,6 @@ const TAB_ICON: Record<string, React.ReactNode> = {
 }
 // Barra móvil: 4 secciones + "Más" (Inicio, Blog, CV y redes) para que no se amontone.
 const TABS = content.nav.map((n) => ({ ...n, id: n.href.slice(1) }))
-
-/** Marca inventada: monograma "E" de líneas tipo código en una baldosa de vidrio, con cursor ámbar. */
-function Mark() {
-  return (
-    <span className="mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32">
-        <path className="mk-e" d="M20 9h-8v14h8M12 16h6" />
-        <rect className="mk-cur" x="22.6" y="20.2" width="3.2" height="2.8" rx=".7" />
-      </svg>
-    </span>
-  )
-}
-function Brand() {
-  return <><Mark /><span className="bt">Emerson<i>.</i><b>dev</b></span></>
-}
 
 type NavProps = {
   /** En páginas internas (proyectos, blog) los enlaces apuntan a "/#seccion" y no hay scroll-spy. */

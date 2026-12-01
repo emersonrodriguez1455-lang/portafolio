@@ -12,7 +12,7 @@ import { usePathname } from 'next/navigation'
  * - Al tocar un enlace del nav, el encabezado de la sección destino hace un pequeño "llegó".
  */
 const SEL = [
-  '.sec .head', '.contact .ccw', '.bento > .tile', '.also', '.ab-card', '.gw', '.lead', '.ai', '.fcard',
+  '.sec .head', '.contact .ccw', '.bento > .tile', '.also', '.ab-card', '.gw', '.lead', '.ai',
   '.edu .lbl2', '.stage3d', '.flat3d', '.pp-sheet .sh-row', '.case .cs', '.pp-more', '.bl-card', '.prose > *',
   '.post-by', '.bl-more .pp-nx',
 ].join(',')

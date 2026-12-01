@@ -1,5 +1,6 @@
 import { content, site, PROJECTS } from '@/lib/portfolio'
 import { Glyph } from '@/components/icons'
+import { Brand } from '@/components/brand'
 import { Heatmap } from '@/components/heatmap'
 import { AlsoSkills } from '@/components/also-skills'
 export { Nav } from '@/components/nav'
@@ -12,6 +13,7 @@ export function Hero() {
       <div className="glow a" /><div className="glow b" />
       <div className="wrap hero-grid">
         <div>
+          <a className="mbrand" href="#top" aria-label="Emerson.dev, inicio"><Brand /></a>
           <div className="kicker"><i>~/emerson</i> <span>$ whoami</span></div>
           <div className="h1w">
             <h1><span className="l1">Emerson</span><span className="l2"><span className="nm">Sontay</span></span></h1>

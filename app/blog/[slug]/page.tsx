@@ -110,7 +110,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               })}
             </div>
             <footer className="post-by">
-              <img src="/me/me-chip-160.webp" alt="" width={48} height={48} loading="lazy" decoding="async" />
               <div><b>{site.fullName}</b><span>Desarrollador backend · {site.location}</span></div>
               <Link className="pp-all" href="/#contacto">Contacto</Link>
             </footer>

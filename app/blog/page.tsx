@@ -60,7 +60,6 @@ export default function BlogIndex() {
             <div className="bl-intro">
               <p>Notas cortas sobre backend, proyectos y lo que voy aprendiendo como desarrollador.</p>
               <div className="bl-author">
-                <img src="/me/me-chip-160.webp" alt="" width={28} height={28} loading="lazy" decoding="async" />
                 <span>Escrito por <b>{site.name}</b></span>
               </div>
             </div>

@@ -57,7 +57,13 @@ export default function BlogIndex() {
           </div>
           <header className="head bl-head">
             <div><div className="eyebrow">// blog</div><h1 className="pp-h">Blog</h1></div>
-            <p>Notas cortas sobre backend, proyectos y lo que voy aprendiendo como desarrollador.</p>
+            <div className="bl-intro">
+              <p>Notas cortas sobre backend, proyectos y lo que voy aprendiendo como desarrollador.</p>
+              <div className="bl-author">
+                <img src="/me/me-chip-160.webp" alt="" width={28} height={28} loading="lazy" decoding="async" />
+                <span>Escrito por <b>{site.name}</b></span>
+              </div>
+            </div>
           </header>
           <div className="bl-list">
             {POSTS.map((p, i) => (

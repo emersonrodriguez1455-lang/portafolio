@@ -229,3 +229,9 @@ h1,h2,h3,.pp-h{text-wrap:balance}
 p,li{text-wrap:pretty}
 ::selection{background:rgba(169,210,255,.32);color:#fff}
 @media (max-width:900px){nav.topnav .logo{display:none}}
+/* blog: única aparición discreta de la foto (autor, en la lista) */
+.bl-intro{display:flex;flex-direction:column;gap:12px;max-width:42ch}
+.bl-intro p{max-width:none}
+.bl-author{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
+.bl-author img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#1a1a1f;opacity:.9}
+.bl-author b{color:#b4b4bc;font-weight:600}

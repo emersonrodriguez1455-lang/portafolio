@@ -24,6 +24,21 @@ const TAB_ICON: Record<string, React.ReactNode> = {
 // Barra móvil: 4 secciones + "Más" (Inicio, Blog, CV y redes) para que no se amontone.
 const TABS = content.nav.map((n) => ({ ...n, id: n.href.slice(1) }))
 
+/** Marca inventada: monograma "E" de líneas tipo código en una baldosa de vidrio, con cursor ámbar. */
+function Mark() {
+  return (
+    <span className="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <path className="mk-e" d="M20 9h-8v14h8M12 16h6" />
+        <rect className="mk-cur" x="22.6" y="20.2" width="3.2" height="2.8" rx=".7" />
+      </svg>
+    </span>
+  )
+}
+function Brand() {
+  return <><Mark /><span className="bt">Emerson<i>.</i><b>dev</b></span></>
+}
+
 type NavProps = {
   /** En páginas internas (proyectos, blog) los enlaces apuntan a "/#seccion" y no hay scroll-spy. */
   current?: string
@@ -117,18 +132,18 @@ export function Nav({ current }: NavProps = {}) {
     <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
       <nav className="topnav" aria-label="Principal">
-        <a className="logo" href={sub ? '/' : '#top'} onClick={() => jump('top')} aria-label="Emerson.dev, ir al inicio">Emerson<b>.</b>dev</a>
+        <a className="logo" href={sub ? '/' : '#top'} onClick={() => jump('top')} aria-label="Emerson.dev, ir al inicio"><Brand /></a>
         <div className="links" ref={linksRef}>
           <span className="nav-pill" aria-hidden="true" style={pill ? { opacity: 1, width: pill.w, transform: `translateX(${pill.x}px)` } : undefined} />
           {LINKS.map((n) => {
             const id = n.href.slice(1)
             const on = id === active
             const href = sub && n.href === '#top' ? '/' : base + n.href
-            return <a key={n.href} href={href} onClick={() => jump(id)} aria-current={on ? (sub ? 'page' : 'location') : undefined} className={on ? 'on' : ''}>{n.label}</a>
+            return <a key={n.href} href={href} onClick={() => jump(id)} aria-current={on ? (sub ? 'page' : 'location') : undefined} className={on ? 'on' : ''}><i className="ni">{TAB_ICON[id]}</i><span>{n.label}</span></a>
           })}
           {PAGES.map((n) => {
             const on = n.id === active
-            return <a key={n.href} href={n.href} aria-current={on ? 'page' : undefined} className={on ? 'on' : ''}>{n.label}</a>
+            return <a key={n.href} href={n.href} aria-current={on ? 'page' : undefined} className={on ? 'on' : ''}><i className="ni">{TAB_ICON[n.id]}</i><span>{n.label}</span></a>
           })}
         </div>
         <a className="cv" href={site.cvUrl} download aria-label="Descargar CV (PDF)">{Glyph.download}<span>Descargar&nbsp;</span><span className="cvt">CV</span></a>
@@ -153,6 +168,7 @@ export function Nav({ current }: NavProps = {}) {
       </nav>
       <div className={`more-scrim${more ? ' on' : ''}`} aria-hidden="true" />
       <div id="mas-menu" ref={sheetRef} className={`more-sheet${more ? ' on' : ''}`} role="dialog" aria-modal="true" aria-label="Más opciones" inert={!more}>
+        <div className="ms-brand" aria-hidden="true"><Brand /><small>Desarrollador backend</small></div>
         <div className="ms-grp">
           <a href={sub ? '/' : '#top'} onClick={() => { jump('top'); setMore(false) }} aria-current={active === 'top' && !sub ? 'location' : undefined}><i className="ti">{TAB_ICON.top}</i>Inicio</a>
           <a href="/blog" aria-current={active === 'blog' ? 'page' : undefined}><i className="ti">{TAB_ICON.blog}</i>Blog</a>

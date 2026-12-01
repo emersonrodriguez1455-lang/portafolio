@@ -235,3 +235,58 @@ p,li{text-wrap:pretty}
 .bl-author{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
 .bl-author img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#1a1a1f;opacity:.9}
 .bl-author b{color:#b4b4bc;font-weight:600}
+
+/* =====================================================================
+   NAV con íconos + marca "Emerson.dev" (rama nav-iconos)
+   ===================================================================== */
+/* íconos del nav superior: 16 px, trazo 1.8 (mismo estilo de la barra móvil) */
+nav.topnav .links a{gap:7px}
+nav.topnav .links .ni{display:grid;place-items:center;width:16px;height:16px;flex:none;opacity:.72;transition:opacity var(--d-short) var(--ease-std),transform var(--d-med) var(--spring)}
+nav.topnav .links .ni svg{width:16px;height:16px}
+nav.topnav .links a:hover .ni,nav.topnav .links a.on .ni{opacity:1}
+nav.topnav .links a.on .ni{color:#cfe5ff}
+nav.topnav .links a:hover .ni{transform:translateY(-1px)}
+nav.topnav .links a::after{display:none}
+
+/* marca */
+.mark{position:relative;display:inline-grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;
+  background:linear-gradient(145deg,rgba(169,210,255,.28),rgba(183,166,255,.14) 55%,rgba(255,255,255,.04));
+  box-shadow:inset 0 0 0 1px rgba(169,210,255,.35),inset 0 1px 0 rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.35);
+  transition:transform var(--d-med) var(--spring),box-shadow var(--d-med) var(--ease-std)}
+.mark svg{width:30px;height:30px}
+.mark .mk-tile{fill:none}
+.mark .mk-e{fill:none;stroke:#f4f4f5;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mark .mk-cur{fill:var(--amber,#F2B66B)}
+.bt{font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:-.01em;color:#f4f4f5;white-space:nowrap}
+.bt b{font-family:var(--mono);font-weight:500;font-size:.8em;letter-spacing:0;margin-left:1px;
+  background:linear-gradient(90deg,#A9D2FF,#B7A6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.topnav .logo{gap:10px;margin-left:-10px;padding:0 6px 0 4px;border-radius:var(--r-pill)}
+nav.topnav .logo b{color:transparent}
+nav.topnav .logo:hover .mark{transform:rotate(-8deg) scale(1.06);box-shadow:inset 0 0 0 1px rgba(169,210,255,.6),inset 0 1px 0 rgba(255,255,255,.3),0 6px 18px rgba(120,160,255,.25)}
+@keyframes mk-blink{50%{opacity:.25}}
+nav.topnav .logo:hover .mk-cur{animation:mk-blink 1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.mark,nav.topnav .links .ni{transition:none}nav.topnav .logo:hover .mark{transform:none}nav.topnav .logo:hover .mk-cur{animation:none}}
+
+/* tablet/laptop chico: el texto del logo se oculta antes que los labels del nav */
+@media (max-width:1180px){nav.topnav .logo .bt{display:none}nav.topnav .logo{margin-left:-12px;margin-right:4px}}
+@media (max-width:1020px){nav.topnav .links a{padding:0 11px}nav.topnav .cv span:not(.cvt){display:none}}
+@media (max-width:900px){nav.topnav .logo{display:inline-flex}nav.topnav .links .ni{display:none}}
+
+/* hoja "Más": cabecera con la marca */
+.ms-brand{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ms-brand small{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:#8c8c96}
+.ms-brand .mark{width:28px;height:28px;border-radius:8px}
+.ms-brand .mark svg{width:28px;height:28px}
+/* ronda 2 marca/nav */
+.mark{background:linear-gradient(150deg,#33496b 0%,#2c2850 58%,#1b1b24 100%);
+  box-shadow:inset 0 0 0 1px rgba(169,210,255,.42),inset 0 1px 0 rgba(255,255,255,.28),0 4px 14px rgba(70,90,160,.28)}
+.mark::after{content:"";position:absolute;inset:1px 1px 50% 1px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent);pointer-events:none}
+.mark .mk-e{stroke-width:2.5}
+.bt i{font-style:normal;color:var(--amber,#F2B66B)}
+.bt b{font-family:var(--display);font-weight:600;font-size:1em;margin-left:0;letter-spacing:-.01em}
+.ms-brand .mark::after{border-radius:7px 7px 4px 4px}
+@media (max-width:900px){
+  nav.topnav .links .ni{display:grid;width:15px;height:15px}
+  nav.topnav .links .ni svg{width:15px;height:15px}
+  nav.topnav .links a{gap:5px;padding:0 7px!important;font-size:13px}
+}

@@ -185,3 +185,11 @@ export function readingMinutes(p: Post) {
 export function formatDate(d: string) {
   return new Date(d + 'T12:00:00Z').toLocaleDateString('es-GT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
+
+const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
+
+/** Fecha corta de pliego: 30 NOV 2026. */
+export function formatDateCorta(d: string) {
+  const dt = new Date(d + 'T12:00:00Z')
+  return `${dt.getUTCDate()} ${MESES[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`
+}

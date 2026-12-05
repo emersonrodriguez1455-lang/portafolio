@@ -31,7 +31,11 @@ export function Motion() {
         if (v > max) { max = v; best = k }
         if (v >= 0.5 && v >= maxStrict) { maxStrict = v; strict = k }
       })
-      const id = strict || best
+      let id = strict || best
+      if (id === 'proyectos') {
+        const n = document.querySelector<HTMLElement>('.car-slide.activa')?.dataset.n
+        if (n) id = n
+      }
       if (!id) return
       for (const a of links) {
         const on = a.dataset.indice === id

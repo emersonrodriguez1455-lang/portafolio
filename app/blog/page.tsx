@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BackLink } from '@/components/back-link'
-import { POSTS, postPath, formatDate, readingMinutes } from '@/lib/blog'
+import { POSTS, postPath, formatDateCorta, readingMinutes } from '@/lib/blog'
 import { SITE_URL } from '@/lib/site'
 import { site } from '@/lib/portfolio'
 import { Nav } from '@/components/nav'
@@ -64,8 +64,9 @@ export default function BlogIndex() {
           <div className="lista-escritos">
             {POSTS.map((p) => (
               <Link key={p.slug} href={postPath(p.slug)} className="fila-escrito">
-                <time className="mono" dateTime={p.date}>{formatDate(p.date)}</time>
+                <time className="mono" dateTime={p.date}>{formatDateCorta(p.date)}</time>
                 <span className="titulo">{p.title} <span className="flecha" aria-hidden="true">→</span></span>
+                <span className="escrito-desc">{p.description}</span>
                 <span className="mono mins">{readingMinutes(p)} min</span>
               </Link>
             ))}

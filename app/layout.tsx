@@ -59,7 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: LITE_BOOT }} />
         {/* En el celular el texto es el LCP: la foto no se precarga con prioridad alta para no retrasar la fuente. En escritorio la foto sí. */}
-        <link rel="preload" as="image" href="/me/me-bust.webp" fetchPriority="high" media="(min-width: 1100px)" />
+        <link rel="preload" as="image" href="/me/emerson-hero-900.webp" fetchPriority="high" media="(min-width: 1100px)" />
       </head>
       <body suppressHydrationWarning>
         <script

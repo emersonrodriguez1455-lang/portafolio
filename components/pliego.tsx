@@ -52,6 +52,7 @@ export function Pliego({
   labelledBy,
   banda = false,
   reticula = false,
+  tema,
   className = '',
   children,
 }: {
@@ -61,18 +62,24 @@ export function Pliego({
   labelledBy: string
   banda?: boolean
   reticula?: boolean
+  tema?: 'claro' | 'acento'
   className?: string
   children: ReactNode
 }) {
   return (
     <section
       id={id}
-      className={`pliego${banda ? ' banda' : ''}${reticula ? ' reticula' : ''}${className ? ' ' + className : ''}`}
+      className={`pliego${banda ? ' banda' : ''}${reticula ? ' reticula' : ''}${tema === 'claro' ? ' tema-claro' : ''}${tema === 'acento' ? ' pliego-acento' : ''}${className ? ' ' + className : ''}`}
       {...(n ? { 'data-pliego': n } : {})}
       aria-labelledby={labelledBy}
     >
       <Marcas />
-      {etiqueta && <p className="pliego-n mono" aria-hidden="true">{etiqueta}</p>}
+      {(etiqueta || n) && (
+        <div className="pliego-cabeza">
+          {etiqueta && <p className="pliego-n mono" aria-hidden="true">{etiqueta}</p>}
+          {n && <p className="mini-cajetin mono" aria-hidden="true">{`HOJA ${n}/09 · ESCALA 1:1`}</p>}
+        </div>
+      )}
       <div className="pliego-rule" aria-hidden="true" />
       {children}
     </section>
@@ -94,6 +101,7 @@ export function Titulo({
     <h2 id={id} className={`sube ${clase}`} data-reveal>
       <span className="linea"><span className="linea-in">{children}</span></span>
       {em && <span className="linea"><span className="linea-in serif">{em}</span></span>}
+      <span className="barra-titulo" aria-hidden="true" />
     </h2>
   )
 }

@@ -2,6 +2,10 @@
 
 Decisiones simples donde el plan no cerraba un detalle, y lo que no se pudo cumplir al pie de la letra.
 
+## Paleta
+
+Se queda la de la ronda 1, la del commit `e586396`: grafito `#121211`, crema `#EDE8DE` y bermellón `#FF5B2E`. Los tokens extra de la ronda 2 (`--grafito-3`, `--papel-2`, `--tiza-80`, `--acento-texto`) apuntan a esos mismos colores. El bloque del hero y el contacto usan `var(--acento)`. No hay hex en los componentes; `theme-color` repite `#121211` porque la etiqueta meta no lee variables CSS. El favicon es un archivo estático con los mismos tres colores.
+
 ## Lighthouse móvil (`pnpm start`, simulación 4G)
 
 Medido el 5 dic 2026 con Lighthouse 12.8.2 sobre `http://localhost:3456`.
@@ -19,7 +23,7 @@ El LCP de laboratorio es el párrafo del hero (2,7 s). El brief pide LCP < 2,0 s
 
 ## Desviaciones
 
-1. **Foto.** No venía `emerson-hero-900.webp`. Se usa `public/me/me-bust.webp` (520×614, con alfa) y las versiones ya existentes de 300 y 220. No se recortó ni se recoloró la cara. Pendiente: reemplazar por `emerson-hero-900.webp` y generar `emerson-hero-600.webp` solo con un resize a 600 px, webp calidad 76.
+1. **Foto.** El hero usa `emerson-hero-900.webp` y `emerson-hero-600.webp`, solo escaladas, sobre un bloque `var(--acento)`. El sello queda en la esquina inferior del bloque, no sobre la cara. Se omitió la nota «de ahí viene mi gusto por los planos»: no es un hecho.
 2. **`fetchpriority` de la foto.** El plan lo pide en la imagen. En móvil eso precargaba la foto por delante de Instrument Sans y el párrafo (el LCP real) pasaba de 2,7 s a 3,5 s, y Rendimiento bajaba a 91. La precarga con prioridad alta quedó solo para escritorio (`media="(min-width: 1100px)"`). En el celular la foto se pide con la prioridad normal del navegador.
 3. **JavaScript de la portada.** Unos 187 KB gzip. React 19 y el runtime de Next 16 ocupan casi todo; el código propio (movimiento, pausa, índice, copiar) es una fracción. No baja de 100 KB sin quitar el framework.
 4. **Modo liviano.** El plan dice añadir `calma` también con pocos núcleos, poca memoria o ahorro de datos, y a la vez dejar E1 en versión corta. `calma` apaga todo el CSS de movimiento. Por eso el modo liviano usa la clase `liviano` (apaga E2, E4 y E6; E1 solo opacidad, 300 ms; E3 se ve sin animar). `calma` queda para `prefers-reduced-motion` y para «Pausar movimiento».

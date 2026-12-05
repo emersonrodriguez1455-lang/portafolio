@@ -424,9 +424,13 @@
         "cat": "HERRAMIENTAS",
         "items": "Git · GitHub · Vercel · Render",
         "level": "Las uso en mis proyectos"
+      },
+      {
+        "cat": "TAMBIÉN",
+        "items": "Soporte técnico · Windows · Redes básicas · Hardware · Microsoft 365",
+        "level": "De mi práctica y de mis estudios"
       }
-    ],
-    "support": "También: soporte técnico — Windows, redes básicas, hardware, Microsoft 365"
+    ]
   },
   "contact": {
     "kicker": "PLIEGO 09",
@@ -434,7 +438,7 @@
     "line": "¿Tienes una vacante o un proyecto? Escríbeme y te respondo lo antes posible.",
     "copy": "Copiar",
     "copied": "Copiado",
-    "note": "RESPONDO EN ESPAÑOL",
+    "note": "Respondo desde Chimaltenango, en español.",
     "links": [
       {
         "label": "WhatsApp",

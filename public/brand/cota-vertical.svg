@@ -1,0 +1,7 @@
+<!-- Línea de cota vertical (plano técnico). Se estira con preserveAspectRatio="none"; el trazo usa vector-effect para no deformarse. Animable con stroke-dashoffset. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 400" preserveAspectRatio="none" width="24" height="400" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
+    <path d="M12 0V400" pathLength="1"/>
+    <path d="M4 0H20M4 400H20" pathLength="1"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ES, monograma de Emerson Sontay">
+  <title>Emerson Sontay</title>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M13 17h14M13 17v30h14M13 32h11" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/>
+  <path d="M51 17H41.5a7.5 7.5 0 0 0 0 15h2a7.5 7.5 0 0 1 0 15H34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="53" y="53" width="5" height="5" fill="#FF5B2E"/>
+</svg>

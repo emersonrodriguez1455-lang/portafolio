@@ -1,0 +1,4 @@
+<!-- Marca de registro / esquina de pliego. Va en las 4 esquinas de cada hoja (rotada 90° cada una). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+  <path d="M0 .5H10M.5 0V10" fill="none" stroke="currentColor" stroke-width="1"/>
+</svg>

@@ -17,9 +17,9 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Blog · ${esc(site.name)}</title>
+    <title>Escritos · ${esc(site.name)}</title>
     <link>${SITE_URL}/blog</link>
-    <description>Notas de ${esc(site.name)} sobre backend, proyectos y aprendizaje.</description>
+    <description>Notas cortas sobre lo que voy aprendiendo.</description>
     <language>es</language>
 ${items}
   </channel>

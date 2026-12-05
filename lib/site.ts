@@ -5,10 +5,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://emersonson
 
 const { site } = content
 
-export const SEO_TITLE = `${site.name} · ${site.role} en Chimaltenango, Guatemala`
+export const SEO_TITLE = 'Emerson Sontay — Desarrollador Backend en Chimaltenango, Guatemala'
 export const SEO_DESCRIPTION =
-  `${site.fullName} (${site.name}) es desarrollador de Chimaltenango, Guatemala, con enfoque en backend ` +
-  '(Node.js, Express, SQL, APIs REST) y experiencia en frontend con React en sistemas internos de LEGUMEX. Portafolio, proyectos y contacto.'
+  'Soy Emerson Sontay, desarrollador backend de Chimaltenango, Guatemala. Trabajo con Node.js, Express, SQL y APIs REST. Aquí están mis proyectos, cómo trabajo y cómo contactarme.'
 
 /** Datos estructurados schema.org (JSON-LD). Solo datos que ya aparecen en el portafolio. */
 export function buildJsonLd() {
@@ -28,11 +27,8 @@ export function buildJsonLd() {
         alternateName: ['Emerson Sontay', 'Emerson Rodríguez'],
         givenName: 'Emerson Gerardo',
         familyName: 'Sontay Rodríguez',
-        jobTitle: 'Desarrollador backend',
-        description:
-          'Desarrollador con enfoque en backend (Node.js, Express, SQL, APIs REST) y experiencia en frontend con React. ' +
-          'Hizo su práctica profesional en LEGUMEX (El Tejar, Chimaltenango), donde colaboró en el frontend de dos sistemas internos. ' +
-          'Ingeniería en Sistemas en la Universidad Mariano Gálvez de Guatemala, con inicio previsto en 2027.',
+        jobTitle: 'Desarrollador Backend',
+        description: SEO_DESCRIPTION,
         url: `${SITE_URL}/`,
         email: `mailto:${site.email}`,
         image: `${SITE_URL}/og-image-v3.png`,
@@ -67,7 +63,7 @@ export function buildJsonLd() {
         knowsAbout: [
           'JavaScript', 'SQL', 'HTML5', 'CSS3', 'React', 'Tailwind CSS', 'Vite', 'Node.js', 'Express',
           'APIs REST', 'PostgreSQL', 'MySQL', 'SQLite', 'Desarrollo web', 'Backend',
-          'Soporte TI', 'Inventario de equipos',
+          'Soporte TI', 'Windows', 'Microsoft 365', 'Inventario de equipos',
         ],
         knowsLanguage: { '@type': 'Language', name: 'Español', alternateName: 'es' },
         sameAs,

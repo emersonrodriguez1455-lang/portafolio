@@ -1,20 +1,21 @@
-import { Projects } from '@/components/projects'
-import { About, Contact, Footer, Hero, Nav, Skills } from '@/components/sections'
-import { RuntimeOpt } from '@/components/runtime-opt'
+import { Nav } from '@/components/nav'
+import { Pie } from '@/components/pie'
+import { Api, Contacto, Escritos, Hero, Metodo, Proyectos, Sobre } from '@/components/portada'
 
 export default function Home() {
   return (
     <>
-      <RuntimeOpt />
-      <Nav />
+      <Nav home />
       <main id="contenido" tabIndex={-1}>
         <Hero />
-        <Projects />
-        <About />
-        <Skills />
-        <Contact />
+        <Proyectos />
+        <Sobre />
+        <Metodo />
+        <Escritos />
+        <Api />
+        <Contacto />
       </main>
-      <Footer />
+      <Pie />
     </>
   )
 }

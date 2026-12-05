@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PROJECTS, projectPath, site, type ProjectView } from '@/lib/portfolio'
 import { SITE_URL } from '@/lib/site'
-import { Nav, Footer } from '@/components/sections'
+import { Nav } from '@/components/nav'
+import { Pie } from '@/components/pie'
 import { ProjectPage } from '@/components/project-page'
 
 export const dynamicParams = false
@@ -86,9 +87,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') }} />
-      <Nav current="proyectos" />
+      <Nav />
       <ProjectPage p={p} />
-      <Footer />
+      <Pie />
     </>
   )
 }

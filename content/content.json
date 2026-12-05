@@ -21,8 +21,8 @@
       "href": "#sobre-mi"
     },
     {
-      "label": "Habilidades",
-      "href": "#habilidades"
+      "label": "Escritos",
+      "href": "#escritos"
     },
     {
       "label": "Contacto",
@@ -30,22 +30,37 @@
     }
   ],
   "hero": {
-    "greeting": "Hola, soy Emerson Gerardo Sontay Rodríguez",
-    "title": "Desarrollador Backend",
-    "focus": [
-      "Node.js",
-      "Backend",
-      "Asistido con IA"
+    "kicker": "PLIEGO 00 · CHIMALTENANGO, GUATEMALA",
+    "lines": [
+      "Emerson",
+      "Sontay"
     ],
-    "summary": "Soy desarrollador con enfoque en backend: tengo buena lógica de programación y estoy profundizando en Node.js, Express, SQL y APIs REST. También he trabajado en frontend con React en sistemas reales de LEGUMEX. Uso la IA como herramienta de apoyo y reviso y pruebo lo que entrego."
+    "phrase": "Construyo la parte que no se ve.",
+    "role": "Desarrollador Backend",
+    "stack": "NODE.JS · EXPRESS · SQL · APIS REST",
+    "paragraph": "El backend es la parte de un sistema que guarda los datos, aplica las reglas y responde cada vez que alguien hace clic. Es lo que más disfruto construir. En mi práctica profesional hice el frontend de dos sistemas internos, y ahí entendí que un buen sistema empieza por la persona que lo usa.",
+    "cta": "Ver proyectos",
+    "cv": "Descargar CV",
+    "photoAlt": "Emerson Sontay, de pie y con los brazos cruzados, con chaleco gris y camisa negra.",
+    "cajetin": [
+      "HOJA 00/09",
+      "DIBUJÓ: E. SONTAY",
+      "FECHA: 2026",
+      "ESCALA 1:1"
+    ]
   },
-  "projectsIntro": "Desarrollador con enfoque en backend y experiencia en React, con la IA como herramienta de apoyo.",
+  "projectsIntro": {
+    "kicker": "PLIEGOS 01–04",
+    "title": "Proyectos",
+    "text": "Dos sistemas internos que se usan en una empresa real y dos ideas que nacieron en hackatones. Para cada uno cuento el problema, qué hice yo y con qué se construyó.",
+    "note": "Las interfaces de Tickets TIC, Formatos TIC y AgroAlerta AI las construí con ayuda de IA. Yo definí qué se necesitaba y cómo debía verse, revisé el código y probé cada cambio antes de entregarlo."
+  },
   "projects": [
     {
       "id": "tickets-tic",
       "image": {
         "src": "/projects/tickets-tic.webp",
-        "alt": "Bandeja de tickets del sistema: tarjetas por prioridad y estado"
+        "alt": "Bandeja del sistema de tickets, con tarjetas ordenadas por prioridad y estado. Datos ficticios."
       },
       "title": "Sistema de Tickets TIC",
       "summary": "Canal para que los colaboradores reporten fallas técnicas y el área de TIC les dé seguimiento.",
@@ -100,13 +115,34 @@
       ],
       "demoUrl": "https://tickets-tic-demo.vercel.app",
       "siteUrl": null,
-      "repoUrl": "https://github.com/emersonrodriguez1455-lang/legumex_tickets_frontend"
+      "repoUrl": "https://github.com/emersonrodriguez1455-lang/legumex_tickets_frontend",
+      "sheet": {
+        "n": "01",
+        "kicker": "2026 · PRÁCTICA PROFESIONAL · AGROINDUSTRIA LEGUMEX",
+        "status": "PRESENTADO AL ÁREA DE TIC",
+        "problem": "Áreas como finanzas, exportaciones y contabilidad no tenían un canal claro para reportar fallas a informática (errores del sistema de la empresa, problemas con equipos o dudas de uso) ni un registro del seguimiento de cada caso. La alternativa era pagar un sistema de tickets externo.",
+        "didLabel": "Qué hice",
+        "did": "Diseñé y construí la interfaz en React, conectada a la API REST que hizo el ingeniero del área de programación; trabajamos juntos. Cada ticket tiene prioridad, categoría, chat con imágenes, adjuntos y respuestas guardadas. Hay dos roles (usuario y administrador) y métricas. En las pruebas descubrí que la actualización automática borraba lo que la persona estaba escribiendo, y lo corregí. También armé un recorrido guiado para que cualquiera lo entienda sin capacitación.",
+        "stackLabel": "Stack",
+        "stack": "React · Vite · Tailwind CSS · consumo de API REST · Playwright para pruebas",
+        "aporte": null,
+        "cajetin": [
+          "PROYECTO: TICKETS TIC",
+          "HOJA 01/09",
+          "FECHA: SEP 2026",
+          "ROL: FRONTEND",
+          "ESTADO: PRESENTADO"
+        ],
+        "alt": "Bandeja del sistema de tickets, con tarjetas ordenadas por prioridad y estado. Datos ficticios.",
+        "w": 883,
+        "h": 552
+      }
     },
     {
       "id": "formatos-tic",
       "image": {
         "src": "/projects/formatos-tic.webp",
-        "alt": "Pantalla Nueva Acta del sistema de formatos, con entrega y devolución de equipo"
+        "alt": "Pantalla \"Nueva acta\" del sistema de formatos, con entrega y devolución de equipo. Datos ficticios."
       },
       "title": "Sistema de Formatos TIC",
       "summary": "Sistema completo de gestión de equipos y usuarios: entregas y devoluciones, estado de cada equipo, áreas y marcas, con actas en PDF.",
@@ -160,13 +196,34 @@
       ],
       "demoUrl": "https://formatos-tic-demo.vercel.app",
       "siteUrl": null,
-      "repoUrl": "https://github.com/emersonrodriguez1455-lang/formatos-tic-demo"
+      "repoUrl": "https://github.com/emersonrodriguez1455-lang/formatos-tic-demo",
+      "sheet": {
+        "n": "02",
+        "kicker": "2026 · PRÁCTICA PROFESIONAL · AGROINDUSTRIA LEGUMEX",
+        "status": "EN USO EN EL ÁREA DE TIC",
+        "problem": "La entrega y la devolución de equipos se controlaban con seis formatos de papel, con información repetida, un historial difícil de encontrar y riesgo de perder hojas.",
+        "didLabel": "Qué hice",
+        "did": "Construí el frontend en pareja con una practicante de backend que trabajó en Laravel. Participé en el levantamiento de requisitos con las áreas que usaban los formatos y aporté ideas al inicio del modelado de datos sobre qué tablas hacían falta. Entre todos unificamos los seis formatos en dos: entrega y devolución. Diseñé el PDF de las actas, con firma digital, y corregí con el equipo un error que impedía mostrar las firmas. El sistema incluye catálogos, historial con filtros, búsqueda por serie y marca, y exportación a CSV.",
+        "stackLabel": "Stack",
+        "stack": "React · Vite · Tailwind CSS · API en Laravel (hecha por mi compañera)",
+        "aporte": null,
+        "cajetin": [
+          "PROYECTO: FORMATOS TIC",
+          "HOJA 02/09",
+          "FECHA: SEP 2026",
+          "ROL: FRONTEND",
+          "ESTADO: EN USO"
+        ],
+        "alt": "Pantalla \"Nueva acta\" del sistema de formatos, con entrega y devolución de equipo. Datos ficticios.",
+        "w": 1279,
+        "h": 800
+      }
     },
     {
       "id": "agroalerta-ai",
       "image": {
         "src": "/projects/agroalerta-ai.webp",
-        "alt": "Pantalla Nuevo diagnóstico de AgroAlerta AI: carga de una foto de hoja de café y estado del proceso de análisis"
+        "alt": "Pantalla \"Nuevo diagnóstico\" de AgroAlerta AI: carga de una foto de hoja de café."
       },
       "title": "AgroAlerta AI (Hackathon Build and Pitch)",
       "summary": "Herramienta web que lleva un modelo de IA publicado a los productores de café: foto de la hoja, clasificación preliminar e inspecciones por finca.",
@@ -211,13 +268,34 @@
       ],
       "demoUrl": null,
       "siteUrl": null,
-      "repoUrl": "https://github.com/emersonrodriguez1455-lang/buildAndPitch"
+      "repoUrl": "https://github.com/emersonrodriguez1455-lang/buildAndPitch",
+      "sheet": {
+        "n": "03",
+        "kicker": "2026 · HACKATHON BUILD AND PITCH · UVG",
+        "status": "EN DESARROLLO",
+        "problem": "Las enfermedades de la hoja de café dañan la economía de los productores, de las fincas y del país, y a un pequeño productor no siempre le llega a tiempo una orientación técnica.",
+        "didLabel": "Qué hice",
+        "did": "En el hackathon Build and Pitch 2026 (12 horas, en la Universidad del Valle de Guatemala, track \"Deep Tech: del paper al producto\") propuse tomar un modelo de IA ya publicado y especializado en enfermedades de la hoja de café (ConvNeXt-Small) y convertirlo en una herramienta para productores. Con el equipo definimos un flujo simple: tomar la foto de la hoja, recibir una orientación preliminar y guardar la inspección por finca. Después del hackathon lo sigo desarrollando para que funcione en el teléfono, también sin señal. No sustituye a un técnico, y todavía no está listo para producción.",
+        "stackLabel": "Stack",
+        "stack": "Next.js · TypeScript · FastAPI · PyTorch (ConvNeXt)",
+        "aporte": null,
+        "cajetin": [
+          "PROYECTO: AGROALERTA AI",
+          "HOJA 03/09",
+          "FECHA: 2026",
+          "ROL: IDEA Y PRODUCTO",
+          "ESTADO: EN DESARROLLO"
+        ],
+        "alt": "Pantalla \"Nuevo diagnóstico\" de AgroAlerta AI: carga de una foto de hoja de café.",
+        "w": 1280,
+        "h": 800
+      }
     },
     {
       "id": "rastro",
       "image": {
         "src": "/projects/rastro.webp",
-        "alt": "Rastro: mapa de la ciudad con retos de foto marcados en lugares reales"
+        "alt": "Mapa de Rastro, con retos de foto marcados en lugares de la ciudad."
       },
       "title": "Rastro (Hackathon NextCraft)",
       "summary": "Mapa para recorrer la ciudad a pie, con retos de foto, audios y recompensas dejados en lugares reales.",
@@ -251,167 +329,175 @@
       "technologies": [],
       "demoUrl": null,
       "siteUrl": null,
-      "repoUrl": null
+      "repoUrl": null,
+      "sheet": {
+        "n": "04",
+        "kicker": "2026 · HACKATHON NEXTCRAFT · EQUIPO DE 4",
+        "status": "IDEA DE HACKATHON",
+        "problem": "El track era \"Out of the box\" (fuera de lo común): proponer algo que no existiera en la forma de siempre.",
+        "didLabel": "Qué hicimos",
+        "did": "Rastro nació como una idea al estilo de Pokémon: en vez de cazar criaturas, se cazan retos en lugares reales. Es un mapa para recorrer la ciudad a pie, con retos de foto, audios y recompensas en puntos reales; cuando te acercas, el teléfono te avisa. La ubicación solo se usa con permiso.",
+        "stackLabel": "Mi aporte",
+        "stack": null,
+        "aporte": [
+          "Investigación e ideas, como el formato de los retos.",
+          "Diseño, junto al compañero que hizo el frontend.",
+          "Investigué una idea anterior para creadores de contenido, que se descartó porque LinkedIn, X e Instagram no aceptan esas automatizaciones y su API tiene costo.",
+          "Networking con programadores guatemaltecos durante el evento.",
+          "En este proyecto no escribí código."
+        ],
+        "cajetin": [
+          "PROYECTO: RASTRO",
+          "HOJA 04/09",
+          "FECHA: 2026",
+          "ROL: IDEAS Y DISEÑO",
+          "ESTADO: IDEA"
+        ],
+        "alt": "Mapa de Rastro, con retos de foto marcados en lugares de la ciudad.",
+        "w": 1280,
+        "h": 800
+      }
     }
   ],
   "about": {
-    "title": "Sobre mí",
+    "kicker": "PLIEGO 05",
+    "title": "Sobre mí,",
+    "titleEm": "sin plantilla.",
     "paragraphs": [
-      "Soy desarrollador con enfoque en backend: estoy profundizando en Node.js, Express, APIs REST y bases de datos (PostgreSQL, MySQL y SQLite). También tengo experiencia en frontend con React en sistemas reales. Uso la inteligencia artificial como herramienta de apoyo y reviso y pruebo lo que entrego.",
-      "Me gusta entender un problema de principio a fin: hablar con las personas que lo viven, diseñar la solución, probarla en uso real y mejorarla. Me apoyo en la resolución de problemas, el pensamiento crítico y el trabajo en equipo.",
-      "En mi práctica profesional en LEGUMEX, empresa agroindustrial en El Tejar, Chimaltenango (agosto a septiembre de 2026), desarrollé el frontend de dos sistemas internos, en pareja con una compañera de backend y con apoyo de los ingenieros del área TIC. Registré actas de entrega con usuarios de 13 áreas.",
-      "Ahora enfoco mi energía en el backend, que estoy estudiando, para poder construir sistemas completos."
+      "Soy de Chimaltenango, Guatemala, y tengo 18 años. Antes de programar sistemas, de 2021 a 2025 ayudé en el negocio de comida de mi familia: atendía a los clientes, despachaba y cobraba, muchas veces con fila y con prisa. Ahí aprendí a escuchar lo que la persona necesita y a resolver rápido sin perder la calma.",
+      "En 2026 terminé el Bachillerato Industrial y Perito en Computación. De agosto a septiembre hice mi práctica profesional en el área de TIC de Agroindustria Legumex, en El Tejar, Chimaltenango: construí el frontend de dos sistemas internos con una compañera de backend y el apoyo de los ingenieros del área. Ese mismo año participé en dos hackatones, NextCraft y Build and Pitch, donde aprendí a convertir una idea en algo que se pueda presentar en pocas horas.",
+      "Trabajar en el frontend me enseñó mucho, pero lo que más me llamaba la atención era lo que pasaba del otro lado: de dónde vienen los datos, por qué falla una petición y quién puede ver qué. El backend me resulta más intuitivo, y por eso es donde quiero crecer."
     ],
-    "photo": null,
-    "education": "Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Ingeniería en Sistemas, Universidad Mariano Gálvez (inicio previsto 2027)."
-  },
-  "ai": {
-    "title": "Cómo trabajo con IA",
-    "text": "Uso la IA como herramienta de apoyo y yo dirijo las decisiones: me ayuda a avanzar más rápido en las interfaces y a revisar, depurar y aprender en el backend. Trabajo en ciclos: pruebo, ajusto y vuelvo a probar, y reviso cada cambio antes de aceptarlo. También aprendo con ella: es como tener a mi lado a un programador con mucha experiencia que me explica, me corrige y me enseña buenas prácticas, y así mejoro mi forma de programar cada día."
+    "sign": "— Emerson",
+    "timeline": [
+      {
+        "year": "2021–2025",
+        "text": "Negocio de comida familiar: atención al cliente, despacho y cobro."
+      },
+      {
+        "year": "2026",
+        "text": "Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano."
+      },
+      {
+        "year": "AGO–SEP 2026",
+        "text": "Práctica profesional en el área de TIC de Agroindustria Legumex."
+      },
+      {
+        "year": "2026",
+        "text": "Hackatones NextCraft y Build and Pitch."
+      },
+      {
+        "year": "2027",
+        "text": "Empiezo Ingeniería en Sistemas en la Universidad Mariano Gálvez."
+      }
+    ],
+    "today": "Estoy profundizando en Node.js, Express, SQL y APIs REST, y practicando con PostgreSQL, MySQL y SQLite: tablas, llaves foráneas, relaciones, consultas con INNER JOIN e índices. Todavía estoy en un nivel inicial y lo digo así; lo importante para mí es avanzar todos los días.",
+    "slot": {
+      "etiqueta": "EN PREPARACIÓN",
+      "titulo": "Fuera del código",
+      "texto": "Esta parte la estoy armando yo: fotos, lo que me gusta y lo que estoy aprendiendo. Pronto va a estar aquí.",
+      "items": [
+        "Fotos",
+        "Lo que me gusta",
+        "Lo que estoy aprendiendo"
+      ]
+    }
   },
   "skills": {
-    "title": "Habilidades",
-    "groups": [
+    "rows": [
       {
-        "title": "Lenguajes",
-        "items": [
-          "JavaScript",
-          "HTML5",
-          "CSS3",
-          "SQL"
-        ]
+        "cat": "BACKEND",
+        "items": "Node.js · Express · APIs REST y JSON · Postman",
+        "level": "En estudio, nivel inicial"
       },
       {
-        "title": "Frameworks y frontend",
-        "items": [
-          "React",
-          "Tailwind CSS",
-          "Vite",
-          "Diseño responsive"
-        ]
+        "cat": "BASES DE DATOS",
+        "items": "SQL · PostgreSQL · MySQL · SQLite · Supabase",
+        "level": "Básico: tablas, llaves foráneas y conexión desde el backend"
       },
       {
-        "title": "Backend (en estudio, nivel inicial)",
-        "items": [
-          "Node.js",
-          "Express",
-          "Postman",
-          "API REST y JSON"
-        ]
+        "cat": "FRONTEND",
+        "items": "React · Vite · Tailwind CSS · JavaScript · HTML · CSS",
+        "level": "Lo usé en dos sistemas reales"
       },
       {
-        "title": "Bases de datos (nivel básico)",
-        "items": [
-          "PostgreSQL",
-          "MySQL",
-          "SQLite",
-          "Supabase",
-          "phpMyAdmin (XAMPP)"
-        ],
-        "note": "Creo tablas y llaves foráneas, levanto una base de datos y la conecto desde el backend. Estoy practicando relaciones, consultas con INNER JOIN e índices."
+        "cat": "HERRAMIENTAS",
+        "items": "Git · GitHub · Vercel · Render",
+        "level": "Las uso en mis proyectos"
+      }
+    ],
+    "support": "También: soporte técnico — Windows, redes básicas, hardware, Microsoft 365"
+  },
+  "contact": {
+    "kicker": "PLIEGO 09",
+    "title": "Hablemos.",
+    "line": "¿Tienes una vacante o un proyecto? Escríbeme y te respondo lo antes posible.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "note": "RESPONDO EN ESPAÑOL",
+    "links": [
+      {
+        "label": "WhatsApp",
+        "key": "whatsappUrl"
       },
       {
-        "title": "Herramientas",
-        "items": [
-          "Git",
-          "GitHub",
-          "PowerShell (comandos básicos)",
-          "Playwright (scripts generados por IA)"
-        ]
+        "label": "LinkedIn",
+        "key": "linkedinUrl"
       },
       {
-        "title": "Despliegue (lo he usado yo)",
-        "items": [
-          "Vercel",
-          "Render"
-        ]
+        "label": "GitHub",
+        "key": "githubUrl"
       },
       {
-        "title": "Visto en la práctica",
-        "items": [
-          "Docker",
-          "GitHub Actions",
-          "Ubuntu Server"
-        ],
-        "note": "Lo hizo el equipo; entendí una parte."
-      },
-      {
-        "title": "Trabajo con IA",
-        "items": [
-          "Desarrollo asistido con IA",
-          "Revisión y depuración del código",
-          "Pruebas de cada cambio",
-          "Aprendizaje con IA y buenas prácticas"
-        ]
-      },
-      {
-        "title": "Soporte TI",
-        "items": [
-          "Inventario de equipos",
-          "Actas de entrega",
-          "Trato con usuarios",
-          "Resolución de problemas",
-          "Limpieza preventiva"
-        ]
+        "label": "Descargar CV",
+        "key": "cvUrl"
       }
     ]
   },
-  "icons": {
-    "React": "devicon:react/react-original",
-    "Vite": "devicon:vitejs/vitejs-original",
-    "Tailwind CSS": "devicon:tailwindcss/tailwindcss-original",
-    "JavaScript": "devicon:javascript/javascript-original",
-    "HTML5": "devicon:html5/html5-original",
-    "CSS3": "devicon:css3/css3-original",
-    "Node.js": "devicon:nodejs/nodejs-original",
-    "Express": "devicon:express/express-original",
-    "Postman": "devicon:postman/postman-original",
-    "API REST y JSON": "devicon:json/json-original",
-    "Consumo de API REST": "devicon:json/json-original",
-    "PostgreSQL": "devicon:postgresql/postgresql-original",
-    "SQL": "lucide:database",
-    "Git": "devicon:git/git-original",
-    "GitHub": "devicon:github/github-original",
-    "PowerShell": "devicon:powershell/powershell-original",
-    "Playwright": "devicon:playwright/playwright-original",
-    "Docker": "devicon:docker/docker-original",
-    "GitHub Actions": "devicon:githubactions/githubactions-original",
-    "Ubuntu Server": "devicon:ubuntu/ubuntu-original",
-    "API Laravel": "devicon:laravel/laravel-original",
-    "Resolución de problemas": "lucide:puzzle",
-    "Pensamiento crítico": "lucide:brain",
-    "Trabajo en equipo": "lucide:users",
-    "Atención al detalle": "lucide:search",
-    "Diseño responsive": "lucide:blocks",
-    "Desarrollo asistido con IA": "lucide:workflow",
-    "Revisión y depuración del código": "lucide:search",
-    "Pruebas de cada cambio": "lucide:check",
-    "Aprendizaje con IA y buenas prácticas": "lucide:book",
-    "Atención a usuarios": "lucide:users",
-    "Tickets e incidencias": "lucide:list",
-    "Priorización y escalamiento": "lucide:workflow",
-    "Inventario de equipos": "lucide:database",
-    "Actas de entrega": "lucide:check",
-    "Documentación de procesos": "lucide:book",
-    "PowerShell (comandos básicos)": "devicon:powershell/powershell-original",
-    "Playwright (scripts generados por IA)": "devicon:playwright/playwright-original",
-    "Vercel": "devicon:vercel/vercel-original",
-    "Render": "lucide:cloud",
-    "Trato con usuarios": "lucide:users",
-    "Limpieza preventiva": "lucide:check",
-    "MySQL": "devicon:mysql/mysql-original",
-    "SQLite": "devicon:sqlite/sqlite-original",
-    "Supabase": "devicon:supabase/supabase-original",
-    "phpMyAdmin (XAMPP)": "lucide:database",
-    "TypeScript": "devicon:typescript/typescript-original",
-    "Python": "devicon:python/python-original",
-    "FastAPI": "devicon:fastapi/fastapi-original",
-    "PyTorch": "devicon:pytorch/pytorch-original"
+  "meta": {
+    "title": "Emerson Sontay — Desarrollador Backend en Chimaltenango, Guatemala",
+    "description": "Soy Emerson Sontay, desarrollador backend de Chimaltenango, Guatemala. Trabajo con Node.js, Express, SQL y APIs REST. Aquí están mis proyectos, cómo trabajo y cómo contactarme."
   },
-  "contact": {
-    "title": "Contacto",
-    "message": "Escríbeme y te respondo lo antes posible.",
-    "language": "Español",
-    "availability": "Cualquier horario"
+  "metodo": {
+    "kicker": "PLIEGO 06",
+    "title": "Cómo trabajo",
+    "steps": [
+      {
+        "title": "Entender el problema con quien lo vive.",
+        "text": "Antes de diseñar hablo con las personas que van a usar el sistema. Así unificamos seis formatos de papel en dos."
+      },
+      {
+        "title": "Construir en ciclos cortos.",
+        "text": "Hago una parte, la pruebo, la ajusto y vuelvo a probar."
+      },
+      {
+        "title": "Probar en uso real.",
+        "text": "Las mejores correcciones salieron de ver a la gente usar el sistema, no del escritorio."
+      }
+    ]
+  },
+  "escritos": {
+    "kicker": "PLIEGO 07",
+    "title": "Escritos",
+    "intro": "Notas cortas sobre lo que voy aprendiendo.",
+    "more": "Ver todos los escritos"
+  },
+  "api": {
+    "kicker": "PLIEGO 08 · EN CONSTRUCCIÓN",
+    "title": "Mi API",
+    "titleEm": "en obra.",
+    "text": "Estoy construyendo una API propia. Cuando esté lista, la vas a poder probar desde aquí.",
+    "etiqueta": "PRÓXIMAMENTE"
+  },
+  "footer": [
+    "EMERSON SONTAY · DESARROLLADOR BACKEND",
+    "CHIMALTENANGO, GUATEMALA",
+    "HECHO CON NEXT.JS",
+    "© 2026"
+  ],
+  "notFound": {
+    "title": "Esta hoja no está en el plano.",
+    "text": "La página que buscas no existe o cambió de lugar.",
+    "cta": "Volver al inicio"
   }
 }

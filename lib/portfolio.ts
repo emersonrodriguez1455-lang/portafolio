@@ -53,7 +53,7 @@ const EXTRA: Record<string, Extra> = {
     status: 'Presentado · previsto para toda la empresa',
     live: false,
     chips: ['React', 'Vite', 'Tailwind CSS', 'API REST'],
-    img: { light: '/projects/tickets-light.webp', dark: '/projects/tickets-dark.webp', alt: 'Bandeja de tickets del sistema, con datos ficticios' },
+    img: { light: '/projects/tickets-light.webp', dark: '/projects/tickets-dark.webp', alt: 'Bandeja del sistema de tickets, con tarjetas ordenadas por prioridad y estado. Datos ficticios' },
     amb: { light: '#7fb2d9', dark: '#c79a3a' },
     flow: [
       ['Ticket', 'prioridad y adjuntos'],
@@ -66,7 +66,7 @@ const EXTRA: Record<string, Extra> = {
     status: 'En uso en el área de TIC',
     live: true,
     chips: ['React', 'Vite', 'Tailwind CSS', 'API Laravel'],
-    img: { light: '/projects/formatos-light.webp', dark: '/projects/formatos-dark.webp', alt: 'Pantalla Nueva Acta del sistema de formatos, con datos ficticios' },
+    img: { light: '/projects/formatos-light.webp', dark: '/projects/formatos-dark.webp', alt: 'Pantalla "Nueva acta" del sistema de formatos, con entrega y devolución de equipo. Datos ficticios' },
     amb: { light: '#8fb4d6', dark: '#5d7a70' },
     flow: [
       ['Acta', 'entrega o devolución'],
@@ -79,7 +79,7 @@ const EXTRA: Record<string, Extra> = {
     status: 'Hackathon Build and Pitch · 2026',
     live: false,
     chips: ['React', 'TypeScript', 'Tailwind', 'FastAPI', 'PyTorch', 'SQLite'],
-    img: { light: '/projects/agroalerta-ai.webp', alt: 'Pantalla Nuevo diagnóstico de AgroAlerta AI' },
+    img: { light: '/projects/agroalerta-ai.webp', alt: 'Pantalla "Nuevo diagnóstico" de AgroAlerta AI: carga de una foto de hoja de café' },
     amb: { light: '#8fa2c4' },
     flow: [
       ['Foto', 'hoja de café'],
@@ -92,7 +92,7 @@ const EXTRA: Record<string, Extra> = {
     status: 'Hackathon NextCraft · 2026',
     live: false,
     chips: ['@users:Equipo de 4', '@idea:Ideación', '@pin:Mapa'],
-    img: { light: '/projects/rastro.webp', alt: 'Rastro: mapa de la ciudad con retos de foto' },
+    img: { light: '/projects/rastro.webp', alt: 'Mapa de Rastro, con retos de foto marcados en lugares de la ciudad' },
     amb: { light: '#d99a62' },
     tone: 'dim',
     flow: [

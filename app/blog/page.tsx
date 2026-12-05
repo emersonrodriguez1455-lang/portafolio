@@ -4,15 +4,16 @@ import { BackLink } from '@/components/back-link'
 import { POSTS, postPath, formatDate, readingMinutes } from '@/lib/blog'
 import { SITE_URL } from '@/lib/site'
 import { site } from '@/lib/portfolio'
-import { Nav, Footer } from '@/components/sections'
+import { Nav } from '@/components/nav'
+import { Pie } from '@/components/pie'
 
-const description = `Notas de ${site.name}, desarrollador de Chimaltenango, Guatemala: backend con Node.js y Express, hackathons, soporte TI y lo que voy aprendiendo.`
+const description = 'Notas cortas sobre lo que voy aprendiendo.'
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: 'Escritos',
   description,
   alternates: { canonical: '/blog', types: { 'application/rss+xml': '/blog/rss.xml' } },
-  openGraph: { title: `Blog · ${site.name}`, description, url: '/blog', type: 'website', siteName: `${site.name} · Portafolio`, locale: 'es_GT', images: [{ url: '/og-image-v3.png', width: 1200, height: 630 }] },
+  openGraph: { title: `Escritos · ${site.name}`, description, url: '/blog', type: 'website', siteName: `${site.name} · Portafolio`, locale: 'es_GT', images: [{ url: '/og-image-v3.png', width: 1200, height: 630 }] },
 }
 
 function jsonLd() {
@@ -23,7 +24,7 @@ function jsonLd() {
         '@type': 'Blog',
         '@id': `${SITE_URL}/blog#blog`,
         url: `${SITE_URL}/blog`,
-        name: `Blog · ${site.name}`,
+        name: `Escritos · ${site.name}`,
         description,
         inLanguage: 'es',
         author: { '@id': `${SITE_URL}/#persona` },
@@ -34,7 +35,7 @@ function jsonLd() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+          { '@type': 'ListItem', position: 2, name: 'Escritos', item: `${SITE_URL}/blog` },
         ],
       },
     ],
@@ -45,39 +46,33 @@ export default function BlogIndex() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, '\\u003c') }} />
-      <Nav current="blog" />
-      <main id="contenido" tabIndex={-1} className="ppage blog">
-        <div className="pp-amb" aria-hidden="true" />
-        <div className="wrap">
+      <Nav />
+      <main id="contenido" tabIndex={-1} className="pagina banda">
+        <div className="contenedor pagina-in">
           <div className="subnav">
             <BackLink href="/" label="Volver al inicio" />
-            <nav className="crumbs" aria-label="Ruta de navegación">
-              <ol><li><Link href="/">Inicio</Link></li><li aria-current="page">Blog</li></ol>
+            <nav className="migas" aria-label="Ruta de navegación">
+              <ol><li><Link href="/">Inicio</Link></li><li aria-current="page">Escritos</li></ol>
             </nav>
           </div>
-          <header className="head bl-head">
-            <div><div className="eyebrow">// blog</div><h1 className="pp-h">Blog</h1></div>
-            <div className="bl-intro">
-              <p>Notas cortas sobre backend, proyectos y lo que voy aprendiendo como desarrollador.</p>
-              <div className="bl-author">
-                <span>Escrito por <b>{site.name}</b></span>
-              </div>
-            </div>
+          <header className="pagina-head">
+            <p className="mono">Pliego 07</p>
+            <h1 className="h2">Escritos</h1>
+            <p className="lead medida">{description}</p>
+            <p className="firma-autor">Escrito por <b>{site.name}</b></p>
           </header>
-          <div className="bl-list">
-            {POSTS.map((p, i) => (
-              <Link key={p.slug} href={postPath(p.slug)} className="bl-card">
-                <span className="bl-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <div className="bl-meta mono"><time dateTime={p.date}>{formatDate(p.date)}</time><span>·</span><span>{readingMinutes(p)} min de lectura</span></div>
-                <h2>{p.title}</h2>
-                <p>{p.description}</p>
-                <div className="bl-tags">{p.tags.map((t) => <span key={t} className="pill">{t}</span>)}</div>
+          <div className="lista-escritos">
+            {POSTS.map((p) => (
+              <Link key={p.slug} href={postPath(p.slug)} className="fila-escrito">
+                <time className="mono" dateTime={p.date}>{formatDate(p.date)}</time>
+                <span className="titulo">{p.title} <span className="flecha" aria-hidden="true">→</span></span>
+                <span className="mono mins">{readingMinutes(p)} min</span>
               </Link>
             ))}
           </div>
         </div>
       </main>
-      <Footer />
+      <Pie />
     </>
   )
 }

@@ -1170,3 +1170,96 @@ body, main {
 /* Botón Vista 3D fuera de la captura: en la línea de las flechas */
 .showcase .lite-toggle { top: auto !important; bottom: 6px; right: max(var(--gutter), calc(50% - var(--cw, 100%) / 2)) !important; transform: none !important; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
 @media (max-width: 639px) { .showcase .lite-toggle { right: var(--gutter) !important; bottom: 10px; } }
+
+
+/* ---------- Logos Reales ---------- */
+.brand-logo img {
+  filter: grayscale(1) opacity(0.62);
+  transition: filter 180ms ease;
+}
+
+/* Activo */
+.is-active .brand-logo img,
+[aria-current=page] .brand-logo img,
+a:hover .brand-logo img,
+a:focus-visible .brand-logo img {
+  filter: grayscale(0) opacity(1);
+}
+
+/* Modo oscuro */
+.theme-dark .brand-logo[data-logo="legumex"] img {
+  filter: grayscale(1) brightness(2.4) opacity(0.7);
+}
+.theme-dark .is-active .brand-logo[data-logo="legumex"] img,
+.theme-dark [aria-current="page"] .brand-logo[data-logo="legumex"] img,
+.theme-dark a:hover .brand-logo[data-logo="legumex"] img,
+.theme-dark a:focus-visible .brand-logo[data-logo="legumex"] img {
+  filter: brightness(1.9);
+}
+
+.theme-dark .brand-logo[data-logo="openmeld"] img {
+  filter: grayscale(1) invert(1) opacity(0.7);
+}
+.theme-dark .is-active .brand-logo[data-logo="openmeld"] img,
+.theme-dark [aria-current="page"] .brand-logo[data-logo="openmeld"] img,
+.theme-dark a:hover .brand-logo[data-logo="openmeld"] img,
+.theme-dark a:focus-visible .brand-logo[data-logo="openmeld"] img {
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.theme-light) .brand-logo[data-logo="legumex"] img {
+    filter: grayscale(1) brightness(2.4) opacity(0.7);
+  }
+  :root:not(.theme-light) .is-active .brand-logo[data-logo="legumex"] img,
+  :root:not(.theme-light) [aria-current="page"] .brand-logo[data-logo="legumex"] img,
+  :root:not(.theme-light) a:hover .brand-logo[data-logo="legumex"] img,
+  :root:not(.theme-light) a:focus-visible .brand-logo[data-logo="legumex"] img {
+    filter: brightness(1.9);
+  }
+
+  :root:not(.theme-light) .brand-logo[data-logo="openmeld"] img {
+    filter: grayscale(1) invert(1) opacity(0.7);
+  }
+  :root:not(.theme-light) .is-active .brand-logo[data-logo="openmeld"] img,
+  :root:not(.theme-light) [aria-current="page"] .brand-logo[data-logo="openmeld"] img,
+  :root:not(.theme-light) a:hover .brand-logo[data-logo="openmeld"] img,
+  :root:not(.theme-light) a:focus-visible .brand-logo[data-logo="openmeld"] img {
+    filter: invert(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .pill {
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ===== QA pasada 4 (manual) ===== */
+.row .swatch-icon:has(.brand-logo) { width: 30px; height: 20px; filter: none; opacity: 1; }
+.row:is(:hover, :focus-visible) .brand-logo img { filter: grayscale(0) opacity(1); }
+.theme-dark .row:is(:hover, :focus-visible, .is-active) .brand-logo[data-logo="legumex"] img { filter: brightness(1.9); }
+.theme-dark .row:is(:hover, :focus-visible, .is-active) .brand-logo[data-logo="openmeld"] img { filter: invert(1); }
+.dock .glyph:has(.brand-logo) { filter: none; }
+/* Logo del encabezado de proyecto: siempre a color (es su página) */
+.project-hero-logo .brand-logo img { filter: none !important; }
+.theme-dark .project-hero-logo .brand-logo[data-logo="legumex"] img { filter: brightness(1.9) !important; }
+.theme-dark .project-hero-logo .brand-logo[data-logo="openmeld"] img { filter: invert(1) !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not(.theme-light) .project-hero-logo .brand-logo[data-logo="legumex"] img { filter: brightness(1.9) !important; }
+  :root:not(.theme-light) .project-hero-logo .brand-logo[data-logo="openmeld"] img { filter: invert(1) !important; }
+}
+@media (max-width: 639px) {
+  .project-hero-title { flex-direction: column; align-items: flex-start !important; gap: 10px !important; }
+}
+/* Menos aire vacío al final de la página */
+main { padding-bottom: 0; }
+.page-column { padding-bottom: 112px; }
+.dock .brand-logo { width: 24px !important; height: 16px !important; }
+.dock .project-glyph { width: 24px; margin-right: 2px; }
+.row .swatch-icon { width: 30px; display: inline-flex; justify-content: center; align-items: center; flex: none; }
+#trayectoria .row .swatch-icon { width: 22px; }
+#trayectoria .brand-logo { width: 22px !important; height: 15px !important; }

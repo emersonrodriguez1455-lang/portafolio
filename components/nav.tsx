@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ProjectIcons, BRAND } from './project-icons'
+import { ProjectLogo, BRAND } from './project-icons'
 
 type NavProps = {
   current?: string
@@ -119,7 +119,7 @@ export function Nav({ current }: NavProps = {}) {
                     style={isActive ? { color: 'var(--text)' } : {}}
                   >
                     <span className="glyph project-glyph" style={{ color: isActive ? BRAND[p.id] : undefined }}>
-                      {ProjectIcons[p.id]}
+                      <ProjectLogo id={p.id} />
                     </span>
                     <span className="label">{p.label}</span>
                   </Link>

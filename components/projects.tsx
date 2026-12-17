@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, KeyboardEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { PROJECTS } from '@/lib/portfolio'
-import { ProjectIcons } from '@/components/project-icons'
+import { ProjectLogo } from '@/components/project-icons'
 
 export function Projects() {
   const router = useRouter()
@@ -178,7 +178,7 @@ export function Projects() {
                 style={{ ['--brand' as string]: p.swatch }}
               >
                 <span className="swatch-icon" aria-hidden="true">
-                  {ProjectIcons[p.id] || <span className="swatch" />}
+                  <ProjectLogo id={p.id} />
                 </span>
                 <span className="company">{p.title}</span>
                 <span className="role">{p.shortRole}</span>

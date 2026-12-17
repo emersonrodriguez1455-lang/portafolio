@@ -39,7 +39,7 @@
       "contribution": "Diseñé y construí la interfaz web conectada a los endpoints del backend, con chat, filtros de prioridad, estados y métricas de resolución.",
       "summary": "Canal para que los colaboradores reporten fallas técnicas y el área de TIC les dé seguimiento.",
       "tags": ["React", "Tailwind CSS", "API REST"],
-      "status": "Presentado · previsto para toda la empresa",
+      "status": "Sistema interno · LEGUMEX",
       "year": "2026",
       "swatch": "#4a7f2c",
       "video": {
@@ -157,12 +157,12 @@
         "alt": "Plataforma OpenMeld: ensamblado de software open source a partir de especificaciones"
       },
       "title": "OpenMeld",
-      "shortRole": "Proyecto en equipo · Deskathon 2026",
+      "shortRole": "En equipo · Deskathon 2026",
       "problem": "Crear prototipos funcionales rápidos a partir de lenguaje natural sin reinventar la rueda, integrando software de código abierto ya disponible en GitHub.",
       "contribution": "Proyecto en equipo · Deskathon 2026. // TODO Emerson: confirmar tu aporte",
       "summary": "Describe tu idea y agentes reutilizan software open source de GitHub para entregar una app funcional.",
       "tags": ["Next.js", "TypeScript", "AI Agents", "Hackathon"],
-      "status": "Proyecto en equipo · Deskathon 2026",
+      "status": "En equipo · Deskathon 2026",
       "year": "2026",
       "swatch": "#525252",
       "video": {
@@ -214,7 +214,7 @@
         "ConvNeXt",
         "Backend"
       ],
-      "status": "Hackathon Build and Pitch · Evolución como producto",
+      "status": "Build and Pitch 2026",
       "year": "2026",
       "swatch": "#2f6b3a",
       "video": {

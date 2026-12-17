@@ -67,7 +67,7 @@ export function Stack() {
 }
 
 /** 4. Trayectoria + Sobre mí (#trayectoria) */
-import { TrajectoryIcons } from '@/components/project-icons'
+import { TrajectoryIcons, ProjectLogo } from '@/components/project-icons'
 
 export function Trajectory() {
   const traj = content.about.trajectory ?? []
@@ -95,7 +95,11 @@ export function Trajectory() {
               className="swatch-icon"
               aria-hidden="true"
             >
-              {TrajectoryIcons[item.company] || <span className="swatch" />}
+              {item.company === 'Agroindustria LEGUMEX' ? (
+                <ProjectLogo id="Agroindustria LEGUMEX" />
+              ) : (
+                TrajectoryIcons[item.company] || <span className="swatch" />
+              )}
             </span>
             <span className="company">{item.company}</span>
             <span className="role">{item.role}</span>

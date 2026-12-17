@@ -3,7 +3,8 @@ import type { ProjectView } from '@/lib/portfolio'
 import { PROJECTS, projectPath } from '@/lib/portfolio'
 import { Footer } from '@/components/sections'
 import { ProjectClose } from '@/components/project-close'
-import { BRAND } from '@/components/project-icons'
+import { BRAND, ProjectLogo } from '@/components/project-icons'
+import { ProjectVideo } from '@/components/project-video'
 
 export function ProjectPage({ p }: { p: ProjectView }) {
   const index = PROJECTS.findIndex((x) => x.id === p.id)
@@ -31,9 +32,12 @@ export function ProjectPage({ p }: { p: ProjectView }) {
               {p.year}
             </span>
           </div>
-          <h1 style={{ fontSize: '1.85rem', fontWeight: 600, lineHeight: 1.25, color: 'var(--text)', marginBottom: 12 }}>
-            {p.title}
-          </h1>
+          <div className="project-hero-title" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+            <span className="project-hero-logo"><ProjectLogo id={p.id} size={26} /></span>
+            <h1 style={{ fontSize: '1.85rem', fontWeight: 600, lineHeight: 1.25, color: 'var(--text)', margin: 0 }}>
+              {p.title}
+            </h1>
+          </div>
           <p style={{ fontSize: '16px', color: 'var(--secondary)', lineHeight: 1.6, maxWidth: 640 }}>
             {p.summary}
           </p>
@@ -42,17 +46,12 @@ export function ProjectPage({ p }: { p: ProjectView }) {
         {/* Ventana visual del proyecto */}
         <div className="window hairline" style={{ marginBottom: 32 }}>
           {p.video ? (
-            <video
-              controls
+            <ProjectVideo
+              src={p.video.src}
+              poster={p.video.poster}
               muted
               playsInline
-              preload="metadata"
-              poster={p.video.poster}
-              aria-label={`Video demo de ${p.title}`}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            >
-              <source src={p.video.src} type="video/mp4" />
-            </video>
+            />
           ) : (
             <img
               src={p.img.light}

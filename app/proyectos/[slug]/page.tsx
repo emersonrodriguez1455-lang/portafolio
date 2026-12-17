@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PROJECTS, projectPath, site, type ProjectView } from '@/lib/portfolio'
 import { SITE_URL } from '@/lib/site'
-import { Nav, Footer } from '@/components/sections'
+import { Nav } from '@/components/sections'
 import { ProjectPage } from '@/components/project-page'
 
 export const dynamicParams = false
@@ -14,7 +14,7 @@ export function generateStaticParams() {
 const find = (slug: string) => PROJECTS.find((p) => p.id === slug)
 
 function describe(p: ProjectView) {
-  const role = p.sections.find((s) => s.title === 'Mi rol')?.text ?? ''
+  const role = p.sections.find((s) => s.title === 'Mi rol' || s.title === 'Mi rol y desarrollo')?.text ?? ''
   const short = role.length > 150 ? role.slice(0, role.lastIndexOf(' ', 150)) + '…' : role
   return `${p.summary} ${short ? 'Rol de Emerson Sontay: ' + short : ''}`.trim()
 }
@@ -63,7 +63,6 @@ function jsonLd(p: ProjectView) {
         ...(p.technologies.length ? { keywords: p.technologies.join(', ') } : {}),
         ...(p.demoUrl ? { sameAs: [p.demoUrl] } : {}),
         ...(p.repoUrl ? { codeRepository: p.repoUrl } : {}),
-        // Trabajo en equipo: Emerson figura como colaborador, no como autor único.
         contributor: { '@id': `${SITE_URL}/#persona` },
         isPartOf: { '@id': `${SITE_URL}/#sitio` },
       },
@@ -88,7 +87,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') }} />
       <Nav current="proyectos" />
       <ProjectPage p={p} />
-      <Footer />
     </>
   )
 }

@@ -2,44 +2,51 @@
   "site": {
     "name": "Emerson Sontay",
     "fullName": "Emerson Gerardo Sontay Rodríguez",
-    "role": "Programador Entry Level",
-    "headline": "Programador Entry Level | Backend (Node.js, Express, SQL) y Frontend, asistido con IA",
+    "role": "Desarrollador Backend",
+    "headline": "Desarrollador Backend | Node.js, Express, SQL, APIs REST · También React",
     "location": "Chimaltenango, Guatemala",
     "email": "emersonrodriguez1455@gmail.com",
     "whatsappUrl": "https://wa.me/50254394463",
-    "githubUrl": null,
+    "githubUrl": "https://github.com/emersonrodriguez1455-lang",
+    "linkedinUrl": "https://www.linkedin.com/in/emerson-sontay-rodriguez-253090334/",
     "cvUrl": "/cv/emerson-sontay-cv.pdf"
   },
   "nav": [
+    { "label": "Inicio", "href": "#inicio" },
     { "label": "Proyectos", "href": "#proyectos" },
-    { "label": "Sobre mí",       "href": "#sobre-mi"
-    },
-    {
-      "label": "Habilidades",
-      "href": "#habilidades"
-    },
+    { "label": "Stack", "href": "#stack" },
+    { "label": "Trayectoria", "href": "#trayectoria" },
+    { "label": "Blog", "href": "#blog" },
     { "label": "Contacto", "href": "#contacto" }
   ],
   "hero": {
-    "greeting": "Hola, soy Emerson Sontay",
-    "title": "Programador Entry Level",
-    "focus": ["Backend", "Frontend", "Asistido con IA"],
-    "summary": "Mi base es el backend: Node.js, Express y SQL, donde tengo conocimientos propios. Uso la inteligencia artificial en los dos lados: en el frontend para construir interfaces más rápido y en el backend para revisar, depurar y aprender, entendiendo y validando cada línea que entrego."
+    "greeting": "Emerson Sontay",
+    "title": "Desarrollador Backend",
+    "focus": ["Node.js", "Express", "SQL"],
+    "summary": "Construyo APIs, bases de datos y sistemas web con Node.js, Express y SQL. Chimaltenango, Guatemala."
   },
-  "projectsIntro": "Programador Entry Level: backend con base propia y frontend, asistido con inteligencia artificial.",
+  "projectsIntro": "Proyectos reales y participaciones en hackathons, con foco en backend, arquitectura web y resolución de problemas.",
   "projects": [
     {
       "id": "tickets-tic",
-      "image": { "src": "/projects/tickets-tic.webp", "alt": "Bandeja de tickets del sistema: tarjetas por prioridad y estado" },
+      "image": {
+        "src": "/projects/tickets-tic-app.webp",
+        "alt": "Bandeja de tickets del sistema: tarjetas por prioridad y estado"
+      },
       "title": "Sistema de Tickets TIC",
+      "shortRole": "Gestión de incidencias y soporte técnico interno",
+      "problem": "Áreas como finanzas, exportaciones y contabilidad necesitaban un canal directo con informática para reportar errores del sistema ERP, fallas de equipos y dar seguimiento formal a cada caso.",
+      "contribution": "Diseñé y construí la interfaz web conectada a los endpoints del backend, con chat, filtros de prioridad, estados y métricas de resolución.",
       "summary": "Canal para que los colaboradores reporten fallas técnicas y el área de TIC les dé seguimiento.",
       "tags": ["React", "Tailwind CSS", "API REST"],
-      "status": "Presentado, previsto para toda la empresa",
+      "status": "Presentado · previsto para toda la empresa",
+      "year": "2026",
+      "swatch": "#4a7f2c",
       "video": {
         "show": true,
         "src": "/videos/tickets-tic.mp4",
         "poster": "/videos/tickets-tic-poster.jpg",
-        "description": "Recorrido por las funciones principales del sistema, con datos ficticios."
+        "description": "Recorrido de 1 minuto: crear un ticket, filtrar, dar seguimiento y ver métricas. Datos ficticios."
       },
       "sections": [
         {
@@ -68,25 +75,40 @@
         },
         {
           "title": "Estado",
-          "text": "Presentado al jefe de TIC el 25 de septiembre de 2026 y previsto para uso de toda la empresa."
+          "text": "Presentado al jefe de TIC el 25 de septiembre de 2026, para toda la empresa."
         }
       ],
-      "technologies": ["React", "Vite", "Tailwind CSS", "Consumo de API REST", "Playwright"],
-      "demoUrl": null,
-      "siteUrl": null
+      "technologies": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Consumo de API REST",
+        "Playwright"
+      ],
+      "demoUrl": "https://tickets-tic-demo.vercel.app",
+      "siteUrl": null,
+      "repoUrl": "https://github.com/emersonrodriguez1455-lang/legumex_tickets_frontend"
     },
     {
       "id": "formatos-tic",
-      "image": { "src": "/projects/formatos-tic.webp", "alt": "Pantalla Nueva Acta del sistema de formatos, con entrega y devolución de equipo" },
+      "image": {
+        "src": "/projects/formatos-tic-app.webp",
+        "alt": "Pantalla Nueva Acta del sistema de formatos, con entrega y devolución de equipo"
+      },
       "title": "Sistema de Formatos TIC",
-      "summary": "Inventario de equipos y personas, con acta de entrega en PDF. Seis formatos de papel pasaron a dos.",
-      "tags": ["React", "Tailwind CSS", "Docker"],
+      "shortRole": "Control de activos y actas digitales de entrega",
+      "problem": "El control de equipo se llevaba en seis formatos de papel físico con información repetida, historial disperso y riesgo constante de pérdida de documentos.",
+      "contribution": "Desarrollé el frontend del sistema, unificando los formatos en dos tipos de actas con firma digital en pantalla, filtros de búsqueda y generación de PDF.",
+      "summary": "Sistema de gestión de equipos y usuarios: entregas y devoluciones, estado de cada equipo, áreas y marcas, con actas en PDF.",
+      "tags": ["React", "Tailwind CSS", "API Laravel"],
       "status": "En uso en el área de TIC",
+      "year": "2026",
+      "swatch": "#4a7f2c",
       "video": {
         "show": true,
         "src": "/videos/formatos-tic.mp4",
         "poster": "/videos/formatos-tic-poster.jpg",
-        "description": "Recorrido por el inventario y la creación de un acta, con datos ficticios."
+        "description": "Recorrido de 1 minuto: crear un acta de entrega, firmarla en pantalla, generar el PDF y revisar el historial. Datos ficticios."
       },
       "sections": [
         {
@@ -95,15 +117,15 @@
         },
         {
           "title": "Solución",
-          "text": "Los seis formatos se unificaron en dos (entrega y devolución). Incluye catálogos de marcas, departamentos, equipos y empleados, estados del equipo, registro de extravíos, actas con firma digital, historial con filtros, búsqueda por serie y marca, exportación a CSV y actas de hasta 10 equipos."
+          "text": "Un sistema completo para gestionar equipos y usuarios: entregas y devoluciones, el estado de cada equipo (nuevo o usado), áreas y marcas. Los seis formatos de papel se unificaron en dos (entrega y devolución). Incluye catálogos de marcas, departamentos, equipos y empleados, estados del equipo, registro de extravíos, actas con firma digital, historial con filtros, búsqueda por serie y marca, exportación a CSV y actas de hasta 10 equipos."
         },
         {
           "title": "Resolución de problemas",
-          "text": "Unificamos seis formatos de papel en dos tras hablar con las áreas que los usaban, y corregimos con el equipo un error que impedía mostrar las firmas en el PDF. Las mejoras salieron del uso real en 13 áreas."
+          "text": "Unificamos seis formatos de papel en dos tras hablar con las áreas que los usaban, y corregimos con el equipo un error que impedía mostrar las firmas en el PDF. Las mejoras salieron del uso real."
         },
         {
           "title": "Mi rol",
-          "text": "Frontend con asistencia de IA, en pareja con una practicante de backend (Laravel). Participé en el levantamiento de requisitos y en el modelado de datos, diseñé el PDF de actas y apoyé el despliegue."
+          "text": "Frontend con asistencia de IA, en pareja con una practicante de backend (Laravel). Participé en el levantamiento de requisitos y al inicio del modelado de datos, con ideas sobre qué tablas se necesitaban. Diseñé el PDF de actas. Vi el despliegue que hizo el equipo y entendí una parte."
         },
         {
           "title": "Calidad",
@@ -115,21 +137,144 @@
         },
         {
           "title": "Estado",
-          "text": "Entregado el 11 de septiembre de 2026 y en uso como herramienta del área de TIC. Desplegado en Ubuntu Server, en un servidor local de la empresa, con Docker y GitHub Actions (con apoyo del equipo)."
+          "text": "Entregado el 11 de septiembre de 2026 y en uso en el área de TIC. Desplegado en Ubuntu Server, en un servidor local de la empresa."
         }
       ],
-      "technologies": ["React", "Vite", "Tailwind CSS", "API Laravel", "Docker", "GitHub Actions", "Ubuntu Server"],
+      "technologies": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "API Laravel"
+      ],
+      "demoUrl": "https://formatos-tic-demo.vercel.app",
+      "siteUrl": null,
+      "repoUrl": "https://github.com/emersonrodriguez1455-lang/formatos-tic-demo"
+    },
+    {
+      "id": "openmeld",
+      "image": {
+        "src": "/projects/openmeld.webp",
+        "alt": "Plataforma OpenMeld: ensamblado de software open source a partir de especificaciones"
+      },
+      "title": "OpenMeld",
+      "shortRole": "Proyecto en equipo · Deskathon 2026",
+      "problem": "Crear prototipos funcionales rápidos a partir de lenguaje natural sin reinventar la rueda, integrando software de código abierto ya disponible en GitHub.",
+      "contribution": "Proyecto en equipo · Deskathon 2026. // TODO Emerson: confirmar tu aporte",
+      "summary": "Describe tu idea y agentes reutilizan software open source de GitHub para entregar una app funcional.",
+      "tags": ["Next.js", "TypeScript", "AI Agents", "Hackathon"],
+      "status": "Proyecto en equipo · Deskathon 2026",
+      "year": "2026",
+      "swatch": "#525252",
+      "video": {
+        "show": false
+      },
+      "sections": [
+        {
+          "title": "Resumen",
+          "text": "Proyecto desarrollado en equipo durante el hackathon Deskathon 2026. La plataforma permite a los desarrolladores y creadores describir una idea para que agentes inteligentes reutilicen librerías y componentes open source de GitHub, entregando una aplicación funcional."
+        },
+        {
+          "title": "Problema",
+          "text": "Desarrollar prototipos desde cero requiere tiempo repetitivo en tareas ya resueltas por el ecosistema de código abierto. OpenMeld busca acelerar ese ciclo automatizando la selección y ensamblaje de software comprobado."
+        },
+        {
+          "title": "Mi rol",
+          "text": "Proyecto en equipo · Deskathon 2026. // TODO Emerson: confirmar tu aporte"
+        },
+        {
+          "title": "Estado",
+          "text": "Prototipo funcional con demo desplegada en Render y repositorio colaborativo en GitHub."
+        }
+      ],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "AI Agents",
+        "Render"
+      ],
+      "demoUrl": "https://openforge-web-rl1g.onrender.com",
+      "siteUrl": null,
+      "repoUrl": "https://github.com/felipevillamil200/openmeld"
+    },
+    {
+      "id": "agroalerta-ai",
+      "image": {
+        "src": "/projects/agroalerta-ai.webp",
+        "alt": "Hero de la landing de producción de AgroAlerta AI"
+      },
+      "title": "AgroAlerta AI",
+      "shortRole": "Detección de roya de café para productores",
+      "problem": "Pequeños y medianos caficultores de Guatemala que no pueden pagar un agrónomo necesitan una herramienta preventiva contra la roya y otras enfermedades de la hoja.",
+      "contribution": "Definí la idea y las decisiones de producto (origen en hackathon y posterior evolución: landing informativa, app mobile-first PWA offline con modelo local ConvNeXt y segunda opinión en backend). Se construyó con ayuda de IA.",
+      "summary": "AgroAlerta AI empezó en el hackathon Build and Pitch y siguió como producto: una landing informativa sobre detección preventiva de roya del café en Guatemala y una app mobile-first que funciona sin señal, con inferencia en el teléfono (ConvNeXt) y una segunda opinión en el backend cuando hay conexión. Definí la idea y las decisiones de producto; se construyó con ayuda de IA.",
+      "tags": [
+        "Next.js",
+        "PWA/offline",
+        "ConvNeXt",
+        "Backend"
+      ],
+      "status": "Hackathon Build and Pitch · Evolución como producto",
+      "year": "2026",
+      "swatch": "#2f6b3a",
+      "video": {
+        "show": false
+      },
+      "sections": [
+        {
+          "title": "Origen (hackathon Build and Pitch)",
+          "text": "El reto era \"Deep Tech: del paper al producto\". Propuse partir de un modelo publicado de aprendizaje profundo especializado en enfermedades de la hoja de café (ConvNeXt-Small) y llevarlo a una herramienta útil para la caficultura de Guatemala, puliendo la idea con el equipo."
+        },
+        {
+          "title": "Landing informativa",
+          "text": "Landing en Next.js sobre detección preventiva de roya del café (y enfermedades como ojo de pardo y minador) en Guatemala, pensada para pequeños productores que no pueden pagar un agrónomo. Deja claro que es una herramienta de prevención, no una cura ni un reemplazo del técnico. Usa fotos reales de finca con licencia."
+        },
+        {
+          "title": "App mobile-first y offline-first (PWA)",
+          "text": "Escaneo de la hoja, resultado con nivel de certeza, recomendaciones prácticas de manejo y registro organizado por finca y parcela. Funciona en el campo sin señal de internet."
+        },
+        {
+          "title": "Arquitectura de inferencia",
+          "text": "Inferencia en el dispositivo con ConvNeXt (modelo completo comprimido de ~50 MB para teléfonos con 6 GB+ de RAM, o modelo liviano de ~4–5 MB destilado para teléfonos con menos recursos, seleccionado al instalar) y segunda opinión en el backend cuando se detecta conexión."
+        },
+        {
+          "title": "Mi rol y desarrollo",
+          "text": "Definí la idea y las decisiones de producto; se construyó con ayuda de IA a partir de especificaciones detalladas, revisando y probando cada comportamiento antes de integrarlo."
+        }
+      ],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "PWA/offline",
+        "ConvNeXt (ONNX)",
+        "Backend"
+      ],
       "demoUrl": null,
-      "siteUrl": null
+      "siteUrl": null,
+      "repoUrl": "https://github.com/emersonrodriguez1455-lang/buildAndPitch"
     },
     {
       "id": "rastro",
-      "image": { "src": "/projects/rastro.webp", "alt": "Rastro: mapa de la ciudad con retos de foto marcados en lugares reales" },
+      "image": {
+        "src": "/projects/rastro.webp",
+        "alt": "Rastro: mapa de la ciudad con retos de foto marcados en lugares reales"
+      },
       "title": "Rastro (Hackathon NextCraft)",
+      "shortRole": "Mapa interactivo de exploración urbana a pie",
+      "problem": "Crear una experiencia lúdica y comunitaria que motive a explorar la ciudad y sus espacios reales a pie.",
+      "contribution": "Ideación, investigación y diseño del formato de retos en el track 'Out of the box', en equipo de 4.",
       "summary": "Mapa para recorrer la ciudad a pie, con retos de foto, audios y recompensas dejados en lugares reales.",
-      "tags": ["Hackathon", "Equipo de 4", "Ideación"],
+      "tags": [
+        "Hackathon",
+        "Equipo de 4",
+        "Ideación"
+      ],
       "status": "Participación 2026",
-      "video": { "show": false },
+      "year": "2026",
+      "swatch": "#d99a62",
+      "video": {
+        "show": false
+      },
       "sections": [
         {
           "title": "Resumen",
@@ -145,96 +290,92 @@
         },
         {
           "title": "Mi rol",
-          "text": "Fui quien pensó en el track. Ayudé a desenredar la idea y aporté propuestas que subieron el interés del equipo en ese proyecto para no inclinarnos hacia otro. Hice networking con programadores guatemaltecos durante el evento, que se realizó en TEC, zona 4. No aporté código: mi aporte fue la ideación."
+          "text": "Aporté investigación e ideas, como el formato de retos, y el diseño junto al compañero que hizo el frontend. Investigué una idea anterior para creadores de contenido, que se descartó porque LinkedIn, X e Instagram no aceptan automatizaciones y su API tiene costo. Hice networking con programadores guatemaltecos durante el evento, en TEC, zona 4. No aporté código."
         }
       ],
-      "technologies": [],
+      "technologies": [
+        "Ideación",
+        "Diseño",
+        "Investigación"
+      ],
       "demoUrl": null,
-      "siteUrl": "https://hakaton-cf0f7.web.app/"
+      "siteUrl": null,
+      "repoUrl": null
     }
   ],
   "about": {
-    "title": "Sobre mí",
+    "title": "Trayectoria y Sobre mí",
     "paragraphs": [
-      "Soy programador con conocimientos de nivel inicial en backend (Node.js, Express, API REST y SQL) y experiencia desarrollando interfaces de sistemas reales. Con la inteligencia artificial como herramienta potencio lo que sé y busco entregar código de calidad, que reviso y pruebo.",
-      "Me gusta entender un problema de principio a fin: hablar con las personas que lo viven, diseñar la solución, probarla en uso real y mejorarla. Me apoyo en la resolución de problemas, el pensamiento crítico y el trabajo en equipo.",
-      "En mi práctica profesional en LEGUMEX, empresa agroindustrial en El Tejar, Chimaltenango (agosto a septiembre de 2026), desarrollé el frontend de dos sistemas internos, en pareja con una compañera de backend y con apoyo de los ingenieros del área TIC. Trabajé directamente con usuarios de 13 áreas.",
-      "Ahora enfoco mi energía en el backend para poder diseñar y construir sistemas completos por mi cuenta."
+      "Soy desarrollador enfocado en backend: diseño y construyo APIs REST, modelos de datos y aplicaciones web con Node.js, Express y bases de datos relacionales (PostgreSQL, MySQL). Tengo práctica real en frontend con React y en soporte de TI (práctica profesional en LEGUMEX), y abordo cada proyecto entendiendo el problema de principio a fin."
     ],
-    "facts": [
-      { "value": "2", "label": "Sistemas internos" },
-      { "value": "13", "label": "Áreas de usuarios" },
-      { "value": "LEGUMEX", "label": "El Tejar, Chimaltenango" },
-      { "value": "Ago–sep", "label": "2026, práctica profesional" }
-    ],
-    "education": "Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026."
-  },
-  "ai": {
-    "title": "Cómo trabajo con IA",
-    "text": "Uso la IA como herramienta y yo dirijo las decisiones. Mi forma de trabajar incluye orquestar agentes y subagentes, ciclos de iteración y pulido, skills reutilizables, y reglas y convenciones para mantener un stack y un diseño consistentes y cuidar la seguridad. Reviso y pruebo cada cambio antes de aceptarlo. También aprendo con ella: es como tener a mi lado a un programador con mucha experiencia que me explica, me corrige y me enseña buenas prácticas, y así mejoro mi forma de programar cada día."
-  },
-  "skills": {
-    "title": "Habilidades",
-    "groups": [
-      { "title": "Interfaces", "items": ["React", "Vite", "Tailwind CSS", "JavaScript", "HTML5", "CSS3"] },
-      { "title": "Backend (nivel inicial, potenciado con IA)", "items": ["Node.js", "Express", "Postman", "API REST y JSON"] },
-      { "title": "Datos (ampliando conocimientos)", "items": ["PostgreSQL", "SQL"] },
-      { "title": "Herramientas", "items": ["Git", "GitHub", "PowerShell", "Playwright"] },
-      { "title": "Despliegue (con apoyo del equipo)", "items": ["Docker", "GitHub Actions", "Ubuntu Server"] },
+    "aiLine": "Uso IA como apoyo y reviso y pruebo todo lo que entrego.",
+    "trajectory": [
       {
-        "title": "Trabajo con IA",
-        "items": [
-          "Orquestación de agentes y subagentes",
-          "Iteración y pulido",
-          "Skills reutilizables",
-          "Reglas y convenciones",
-          "Revisión y pruebas de cada cambio",
-          "Aprendizaje continuo y buenas prácticas"
-        ]
+        "role": "Práctica profesional TIC",
+        "company": "Agroindustria LEGUMEX",
+        "detail": "Frontend de dos sistemas internos (Tickets y Formatos), soporte a usuarios de 13 áreas e inventario técnico.",
+        "years": "2026",
+        "swatch": "#4a7f2c"
       },
       {
-        "title": "Cómo trabajo",
-        "items": ["Resolución de problemas", "Pensamiento crítico", "Trabajo en equipo", "Atención al detalle"]
+        "role": "Bachillerato Industrial y Perito en Computación",
+        "company": "Liceo Cristiano Hispanoamericano",
+        "detail": "Chimaltenango. Promoción 2026.",
+        "years": "2026",
+        "swatch": "#2f6b3a"
+      },
+      {
+        "role": "Ingeniería en Sistemas",
+        "company": "Universidad Mariano Gálvez",
+        "detail": "Inicio previsto en 2027.",
+        "years": "2027",
+        "swatch": "#2f6b3a"
+      }
+    ],
+    "education": "Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Ingeniería en Sistemas, Universidad Mariano Gálvez (inicio previsto 2027)."
+  },
+  "stack": [
+    {
+      "category": "Backend",
+      "items": "Node.js, Express, APIs REST"
+    },
+    {
+      "category": "Bases de datos",
+      "items": "SQL (PostgreSQL, MySQL), Supabase"
+    },
+    {
+      "category": "Frontend de apoyo",
+      "items": "React, Next.js, HTML, CSS, JavaScript"
+    },
+    {
+      "category": "Herramientas",
+      "items": "Git, GitHub, Linux, Vercel, Render"
+    }
+  ],
+  "skills": {
+    "title": "Stack y herramientas",
+    "groups": [
+      {
+        "title": "Backend",
+        "items": ["Node.js", "Express", "APIs REST"]
+      },
+      {
+        "title": "Bases de datos",
+        "items": ["PostgreSQL", "MySQL", "SQL", "Supabase"]
+      },
+      {
+        "title": "Frontend de apoyo",
+        "items": ["React", "Next.js", "HTML", "CSS", "JavaScript"]
+      },
+      {
+        "title": "Herramientas",
+        "items": ["Git", "GitHub", "Linux", "Vercel", "Render"]
       }
     ]
   },
-  "icons": {
-    "React": "devicon:react/react-original",
-    "Vite": "devicon:vitejs/vitejs-original",
-    "Tailwind CSS": "devicon:tailwindcss/tailwindcss-original",
-    "JavaScript": "devicon:javascript/javascript-original",
-    "HTML5": "devicon:html5/html5-original",
-    "CSS3": "devicon:css3/css3-original",
-    "Node.js": "devicon:nodejs/nodejs-original",
-    "Express": "devicon:express/express-original",
-    "Postman": "devicon:postman/postman-original",
-    "API REST y JSON": "devicon:json/json-original",
-    "Consumo de API REST": "devicon:json/json-original",
-    "PostgreSQL": "devicon:postgresql/postgresql-original",
-    "SQL": "lucide:database",
-    "Git": "devicon:git/git-original",
-    "GitHub": "devicon:github/github-original",
-    "PowerShell": "devicon:powershell/powershell-original",
-    "Playwright": "devicon:playwright/playwright-original",
-    "Docker": "devicon:docker/docker-original",
-    "GitHub Actions": "devicon:githubactions/githubactions-original",
-    "Ubuntu Server": "devicon:ubuntu/ubuntu-original",
-    "API Laravel": "devicon:laravel/laravel-original",
-    "Orquestación de agentes y subagentes": "lucide:workflow",
-    "Iteración y pulido": "lucide:refresh",
-    "Skills reutilizables": "lucide:blocks",
-    "Reglas y convenciones": "lucide:list",
-    "Revisión y pruebas de cada cambio": "lucide:check",
-    "Aprendizaje continuo y buenas prácticas": "lucide:book",
-    "Resolución de problemas": "lucide:puzzle",
-    "Pensamiento crítico": "lucide:brain",
-    "Trabajo en equipo": "lucide:users",
-    "Atención al detalle": "lucide:search"
-  },
   "contact": {
-    "title": "Contacto",
+    "title": "¿Hablamos?",
     "message": "Escríbeme y te respondo lo antes posible.",
-    "language": "Español",
-    "availability": "Cualquier horario"
+    "availability": "Cualquier horario · Español"
   }
 }

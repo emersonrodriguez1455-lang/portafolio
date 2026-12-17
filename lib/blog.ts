@@ -14,6 +14,7 @@ export type Post = {
   description: string
   date: string // AAAA-MM-DD
   tags: string[]
+  thumb?: string
   draft?: boolean
   body: Block[]
 }
@@ -26,6 +27,7 @@ const POSTS_ALL: Post[] = [
       'Soy Emerson Sontay, desarrollador de Chimaltenango, Guatemala. Cuento de dónde vengo, qué estoy estudiando y por qué elegí enfocarme en el backend.',
     date: '2026-11-30',
     tags: ['Sobre mí', 'Backend', 'Carrera'],
+    thumb: '/me/me-bust-220.webp',
     body: [
       { t: 'p', text: 'Me llamo Emerson Gerardo Sontay Rodríguez, tengo 18 años y soy de Chimaltenango, Guatemala. Soy desarrollador y quiero enfocarme en el backend: la parte de un sistema que no se ve, pero que guarda los datos, aplica las reglas y responde cada vez que alguien hace clic.' },
       { t: 'h2', text: 'De dónde vengo' },
@@ -53,6 +55,7 @@ const POSTS_ALL: Post[] = [
       'Los pasos que sigo para diseñar una API REST sencilla con Node.js y Express: recursos, rutas, códigos de estado, validación y orden del código. Con un ejemplo de datos ficticios.',
     date: '2026-11-30',
     tags: ['Backend', 'Node.js', 'Express', 'API REST'],
+    thumb: '/projects/tickets-tic-app-720.webp',
     body: [
       { t: 'p', text: 'Estoy aprendiendo backend y una de las cosas que más practico es diseñar APIs REST. Aquí cuento cómo las pienso hoy, paso a paso. No es una guía definitiva: es lo que he ido entendiendo como desarrollador, y seguro lo voy a mejorar con el tiempo.' },
       { t: 'h2', text: '1. Primero los recursos, después el código' },
@@ -121,6 +124,7 @@ app.listen(3000, () => console.log('API en http://localhost:3000'))` },
       'Dos hackathons en 2026: NextCraft, con el proyecto Rastro, y Build and Pitch, con AgroAlerta AI. Qué hice en cada uno y qué me llevé.',
     date: '2026-11-30',
     tags: ['Hackathons', 'Trabajo en equipo', 'Aprendizaje'],
+    thumb: '/projects/rastro-720.webp',
     body: [
       { t: 'p', text: 'En 2026 participé en dos hackathons: NextCraft y Build and Pitch. En ninguno de los dos fui el que más código escribió, y lo cuento tal cual, porque lo que más aprendí no fue técnico: fue a trabajar en equipo bajo presión y a convertir una idea en algo que se pueda explicar en pocos minutos.' },
       { t: 'h2', text: 'NextCraft: Rastro' },
@@ -147,6 +151,7 @@ app.listen(3000, () => console.log('API en http://localhost:3000'))` },
       'Lo que aprendí en mi práctica profesional en el área de TIC de Agroindustria Legumex (agosto–septiembre de 2026): soporte, inventario de equipos, trato con usuarios y desarrollo de sistemas internos.',
     date: '2026-11-30',
     tags: ['Soporte TI', 'Práctica profesional', 'Experiencia'],
+    thumb: '/projects/formatos-tic-app-720.webp',
     body: [
       { t: 'p', text: 'De agosto a septiembre de 2026 hice mi práctica profesional supervisada en el área de TIC de Agroindustria Legumex, en El Tejar, Chimaltenango. Fueron cinco semanas que me enseñaron cómo funciona el soporte de TI en una empresa real. Aquí cuento lo que aprendí, sin datos internos de la empresa.' },
       { t: 'h2', text: 'Soporte y trato con usuarios' },

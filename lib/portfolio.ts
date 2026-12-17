@@ -14,6 +14,15 @@ export const TECH_ICONS: Record<string, [string, boolean]> = {
   FastAPI: ['fastapi', false],
   PyTorch: ['pytorch', false],
   SQLite: ['sqlite', false],
+  'Next.js': ['react', false],
+  'Node.js': ['nodejs', false],
+  Express: ['express', false],
+  PostgreSQL: ['postgresql', false],
+  MySQL: ['mysql', false],
+  Git: ['git', false],
+  GitHub: ['github', false],
+  Render: ['@cloud', true],
+  Vercel: ['vercel', false],
 }
 
 export type Flow = [string, string][]
@@ -25,6 +34,11 @@ export type ProjectView = {
   status: string
   live: boolean
   summary: string
+  shortRole: string
+  problem: string
+  contribution: string
+  year: string
+  swatch: string
   chips: string[]
   img: { light: string; dark?: string; alt: string }
   amb: { light: string; dark?: string }
@@ -44,55 +58,91 @@ export type ProjectView = {
 /** Ruta de la página propia de un proyecto. */
 export const projectPath = (id: string) => `/proyectos/${id}`
 
-type Extra = Omit<ProjectView, 'title' | 'summary' | 'demoUrl' | 'repoUrl' | 'video' | 'sections' | 'id' | 'fullTitle' | 'technologies' | 'og'> & { chips: string[] }
+type Extra = {
+  short: string
+  status: string
+  live: boolean
+  chips: string[]
+  img: { light: string; dark?: string; alt: string }
+  amb: { light: string; dark?: string }
+  tone?: 'dim'
+  flow: Flow
+  shortRole: string
+  swatch: string
+  year: string
+}
 
-// Datos visuales de cada proyecto. Los textos, enlaces y videos salen de content.json.
 const EXTRA: Record<string, Extra> = {
   'tickets-tic': {
-    short: 'Sistema de Tickets TIC',
-    status: 'Presentado · previsto para toda la empresa',
-    live: false,
+    short: 'Tickets TIC',
+    status: 'Presentado · LEGUMEX',
+    live: true,
     chips: ['React', 'Vite', 'Tailwind CSS', 'API REST'],
-    img: { light: '/projects/tickets-light.webp', dark: '/projects/tickets-dark.webp', alt: 'Bandeja de tickets del sistema, con datos ficticios' },
-    amb: { light: '#7fb2d9', dark: '#c79a3a' },
+    img: { light: '/projects/tickets-tic-app.webp', alt: 'Bandeja de tickets del sistema de incidencias TIC' },
+    amb: { light: '#4a7f2c' },
     flow: [
       ['Ticket', 'prioridad y adjuntos'],
       ['Técnico', 'chat y seguimiento'],
       ['Resuelto', 'métricas por área'],
     ],
+    shortRole: 'Gestión de incidencias y soporte técnico',
+    swatch: '#4a7f2c',
+    year: '2026',
   },
   'formatos-tic': {
-    short: 'Sistema de Formatos TIC',
+    short: 'Formatos TIC',
     status: 'En uso en el área de TIC',
     live: true,
     chips: ['React', 'Vite', 'Tailwind CSS', 'API Laravel'],
-    img: { light: '/projects/formatos-light.webp', dark: '/projects/formatos-dark.webp', alt: 'Pantalla Nueva Acta del sistema de formatos, con datos ficticios' },
-    amb: { light: '#8fb4d6', dark: '#5d7a70' },
+    img: { light: '/projects/formatos-tic-app.webp', alt: 'Pantalla del sistema de formatos y actas de equipo' },
+    amb: { light: '#4a7f2c' },
     flow: [
       ['Acta', 'entrega o devolución'],
-      ['Firma', 'firma en pantalla'],
-      ['PDF', 'historial y CSV'],
+      ['Firma', 'firma digital en pantalla'],
+      ['PDF', 'historial y exportación'],
     ],
+    shortRole: 'Control de activos y actas digitales de entrega',
+    swatch: '#4a7f2c',
+    year: '2026',
+  },
+  openmeld: {
+    short: 'OpenMeld',
+    status: 'Proyecto en equipo · Deskathon 2026',
+    live: true,
+    chips: ['Next.js', 'TypeScript', 'AI Agents', 'Render'],
+    img: { light: '/projects/openmeld.webp', alt: 'Plataforma OpenMeld para ensamble de software open source' },
+    amb: { light: '#525252' },
+    flow: [
+      ['Idea', 'especificación en lenguaje natural'],
+      ['Agentes', 'reutilización de código abierto'],
+      ['App', 'entrega de prototipo funcional'],
+    ],
+    shortRole: 'Agentes para reutilizar open source de GitHub',
+    swatch: '#525252',
+    year: '2026',
   },
   'agroalerta-ai': {
     short: 'AgroAlerta AI',
-    status: 'Hackathon Build and Pitch · 2026',
+    status: 'Build and Pitch · Evolución de producto',
     live: false,
-    chips: ['React', 'TypeScript', 'Tailwind', 'FastAPI', 'PyTorch', 'SQLite'],
-    img: { light: '/projects/agroalerta-ai.webp', alt: 'Pantalla Nuevo diagnóstico de AgroAlerta AI' },
-    amb: { light: '#8fa2c4' },
+    chips: ['Next.js', 'TypeScript', 'PWA/offline', 'ConvNeXt'],
+    img: { light: '/projects/agroalerta-ai.webp', alt: 'Landing de producción de AgroAlerta AI' },
+    amb: { light: '#2f6b3a' },
     flow: [
-      ['Foto', 'hoja de café'],
-      ['Clasificación', 'modelo publicado'],
-      ['Inspección', 'por finca y parcela'],
+      ['Escaneo', 'hoja de café en dispositivo'],
+      ['ConvNeXt', 'modelo local sin señal'],
+      ['Diagnóstico', 'segunda opinión en backend'],
     ],
+    shortRole: 'Detección preventiva de roya de café para productores',
+    swatch: '#2f6b3a',
+    year: '2026',
   },
   rastro: {
     short: 'Rastro',
     status: 'Hackathon NextCraft · 2026',
     live: false,
-    chips: ['@users:Equipo de 4', '@idea:Ideación', '@pin:Mapa'],
-    img: { light: '/projects/rastro.webp', alt: 'Rastro: mapa de la ciudad con retos de foto' },
+    chips: ['Ideación', 'Diseño', 'Investigación'],
+    img: { light: '/projects/rastro.webp', alt: 'Rastro: mapa de exploración urbana con retos de foto' },
     amb: { light: '#d99a62' },
     tone: 'dim',
     flow: [
@@ -100,20 +150,42 @@ const EXTRA: Record<string, Extra> = {
       ['Mapa', 'recorrido a pie'],
       ['Galería', 'lo que capturas'],
     ],
+    shortRole: 'Mapa interactivo de exploración urbana a pie',
+    swatch: '#d99a62',
+    year: '2026',
   },
 }
 
 export const PROJECTS: ProjectView[] = content.projects.map((p) => {
-  const e = EXTRA[p.id]
-  const v = p.video as { show: boolean; src?: string; poster?: string; description?: string }
+  const e = EXTRA[p.id] || {
+    short: p.title,
+    status: p.status,
+    live: !!p.demoUrl,
+    chips: p.tags,
+    img: { light: p.image.src, alt: p.image.alt },
+    amb: { light: '#2f6b3a' },
+    flow: [['Inicio', 'proceso'], ['Desarrollo', 'implementación'], ['Entrega', 'resultado']],
+    shortRole: (p as { shortRole?: string }).shortRole || p.summary,
+    swatch: (p as { swatch?: string }).swatch || '#2f6b3a',
+    year: (p as { year?: string }).year || '2026',
+  }
+  const v = (p as { video?: { show: boolean; src?: string; poster?: string; description?: string } }).video
+  const hasVideo = v && v.show && v.src
   return {
     ...e,
     id: p.id,
-    title: e.short,
+    title: p.title,
+    short: e.short,
+    status: p.status,
     summary: p.summary,
+    shortRole: (p as { shortRole?: string }).shortRole || e.shortRole,
+    problem: (p as { problem?: string }).problem || '',
+    contribution: (p as { contribution?: string }).contribution || '',
+    year: (p as { year?: string }).year || e.year,
+    swatch: (p as { swatch?: string }).swatch || e.swatch,
     demoUrl: p.demoUrl ?? null,
     repoUrl: p.repoUrl ?? null,
-    video: v.show && v.src ? { src: v.src, poster: v.poster ?? p.image.src, description: v.description } : null,
+    video: hasVideo ? { src: v.src!, poster: v.poster ?? p.image.src, description: v.description } : null,
     sections: p.sections as ProjectView['sections'],
     fullTitle: p.title,
     technologies: p.technologies ?? [],

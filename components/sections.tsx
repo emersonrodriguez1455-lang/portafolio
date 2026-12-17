@@ -1,154 +1,211 @@
-import { content, site, PROJECTS } from '@/lib/portfolio'
-import { Glyph } from '@/components/icons'
-import { Brand } from '@/components/brand'
-import { Heatmap } from '@/components/heatmap'
-import { AlsoSkills } from '@/components/also-skills'
+import Link from 'next/link'
+import { content, site } from '@/lib/portfolio'
+import { POSTS, postPath, formatDate } from '@/lib/blog'
 export { Nav } from '@/components/nav'
-export { About } from '@/components/about'
-import { BP_NODE, BP_PG, BP_SQL, BP_TI, TEX_LAYERS } from '@/components/blueprints'
 
+/** 1. Portada (#inicio) */
 export function Hero() {
   return (
-    <section className="hero" id="top">
-      <div className="glow a" /><div className="glow b" />
-      <div className="wrap hero-grid">
-        <div>
-          <a className="mbrand" href="#top" aria-label="Emerson.dev, inicio"><Brand /></a>
-          <div className="kicker"><i>~/emerson</i> <span>$ whoami</span></div>
-          <div className="h1w">
-            <h1><span className="l1">Emerson</span><span className="l2"><span className="nm">Sontay</span></span></h1>
-          </div>
-          <div className="role">Desarrollador Backend<span>·</span>Node.js</div>
-          <p className="intro">{content.hero.summary}</p>
-          <div className="cta">
-            <a className="btn primary" href={site.cvUrl} download>{Glyph.download}Descargar CV</a>
-            <a className="btn ghost" href="#proyectos">Ver proyectos&nbsp;↓</a>
-          </div>
-          <div className="factsw">
-            <i className="fg f1" aria-hidden="true" /><i className="fg f2" aria-hidden="true" />
-            <div className="facts" aria-label="Datos rápidos">
-              <div><b>{PROJECTS.length}</b><span>proyectos</span></div>
-              <div><b>GT</b><span>{site.location.split(',')[0]}</span></div>
-              <div><b>API</b><span>REST · Node</span></div>
-            </div>
+    <section className="section" id="inicio" style={{ paddingTop: 0 }}>
+      <header className="hero-header">
+        <div className="hero-bio">
+          <img
+            src="/me/me-chip-160.webp"
+            alt="Foto de Emerson Sontay"
+            width={60}
+            height={60}
+            className="hero-avatar"
+            loading="eager"
+            decoding="async"
+          />
+          <div>
+            <h1 className="hero-name">{site.name}</h1>
+            <p className="hero-role">{site.role}</p>
           </div>
         </div>
-        <div className="art">
-          <div className="term">
-            <div className="bar"><i /><i /><i /><span>server.js</span></div>
-            <pre>
-              <span className="ln">1</span><span className="k">import</span> <span className="f">express</span> <span className="k">from</span> <span className="s">&apos;express&apos;</span>;{'\n'}
-              <span className="ln">2</span><span className="k">const</span> <span className="f">app</span> = <span className="f">express</span>();{'\n'}
-              <span className="ln">3</span>{'\n'}
-              <span className="ln">4</span><span className="f">app</span>.<span className="f">get</span>(<span className="s">&apos;/tickets&apos;</span>, (<span className="f">req</span>, <span className="f">res</span>) =&gt; {'{'}{'\n'}
-              <span className="ln">5</span>  <span className="k">const</span> <span className="f">rows</span> = <span className="f">db</span>.<span className="f">tickets</span>();{'\n'}
-              <span className="ln">6</span>  <span className="f">res</span>.<span className="f">json</span>(<span className="f">rows</span>){'\n'}
-              <span className="ln">7</span>{'})'}
-            </pre>
-            <div className="prompt"><b>$</b> node server.js<span className="cursor" /></div>
-          </div>
-          <Heatmap />
+
+        <div className="contact-pill" role="group" aria-label="Enlaces rápidos">
+          <a className="pill" href={site.cvUrl} download>
+            CV
+          </a>
+          <span className="sep" aria-hidden="true" />
+          <a className="pill" href="#contacto">
+            Contacto
+          </a>
         </div>
-      </div>
+      </header>
+
+      <p className="hero-intro">
+        {content.hero.summary}
+      </p>
     </section>
   )
 }
 
-const tex = (svg = '') => ({ __html: svg ? TEX_LAYERS + svg : '' })
-export function Skills() {
-  // lo que ya es una tarjeta con ícono en el bento no se repite en la lista
-  // Todo lo que ya es tarjeta con icono en el bento (o está dicho en ella) no se repite abajo.
-  const SHOWN = new Set(['JavaScript', 'SQL', 'React', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'MySQL', 'Git', 'GitHub', 'Vercel', 'API REST y JSON'])
-  const extraGroups = content.skills.groups
-    .filter((g) => g.title !== 'Trabajo con IA' && g.title !== 'Soporte TI')
-    .map((g) => ({ ...g, items: g.items.filter((i) => !SHOWN.has(i)) }))
-    .filter((g) => g.items.length)
-    .reduce<typeof content.skills.groups>((acc, g) => {
-      // "Lenguajes" y "Frameworks y frontend" quedaron con 2 cosas cada uno: se juntan
-      if (g.title === 'Frameworks y frontend') {
-        const l = acc.find((x) => x.title === 'Lenguajes')
-        if (l) { l.title = 'Frontend'; l.items = [...l.items, ...g.items]; return acc }
-      }
-      acc.push({ ...g, items: [...g.items] })
-      return acc
-    }, [])
-  return (
-    <section className="sec" id="habilidades">
-      <div className="wrap">
-        <div className="head">
-          <div><div className="eyebrow">// 03 habilidades</div><h2>Habilidades</h2></div>
-          <p>Con lo que trabajo y con lo que estoy profundizando. Backend primero.</p>
-        </div>
-        <div className="bento">
-          <div className="tile big t-node">
-            <div className="tex big" dangerouslySetInnerHTML={tex(BP_NODE)} />
-            <img className="ico inv" decoding="async" src="/icons/nodejs.svg" alt="" width={96} height={96} />
-            <div className="name"><b>Node.js</b>Backend · Express · APIs REST<small>en estudio · nivel inicial</small></div>
-            <span className="ghostname">API</span>
-          </div>
-          <div className="tile t-js"><div className="tex" /><img className="ico" decoding="async" src="/icons/javascript.svg" alt="" width={42} height={42} /><div className="name">JavaScript</div></div>
-          <div className="tile t-ex"><div className="tex" /><img className="ico inv" decoding="async" src="/icons/express.svg" alt="" width={42} height={42} /><div className="name">Express</div></div>
-          <div className="tile sql"><div className="tex big" dangerouslySetInnerHTML={tex(BP_SQL)} /><div className="big-txt">SQL</div><code>SELECT * FROM skills;</code></div>
-          <div className="tile t-react"><div className="tex" /><img className="ico" decoding="async" src="/icons/react.svg" alt="" width={42} height={42} /><div className="name">React</div></div>
-          <div className="tile t-tw"><div className="tex" /><img className="ico" decoding="async" src="/icons/tailwindcss.svg" alt="" width={42} height={42} /><div className="name">Tailwind CSS</div></div>
-          <div className="tile t-pg"><div className="tex big" dangerouslySetInnerHTML={tex(BP_PG)} /><img className="ico" decoding="async" src="/icons/postgresql.svg" alt="" width={72} height={72} /><div className="name">PostgreSQL<small>base de datos · nivel básico</small></div><span className="ghostname">PG</span></div>
-          <div className="tile t-mysql"><div className="tex" /><img className="ico" decoding="async" src="/icons/mysql.svg" alt="" width={42} height={42} /><div className="name">MySQL</div></div>
-          <div className="tile t-git"><div className="tex" /><img className="ico" decoding="async" src="/icons/git.svg" alt="" width={42} height={42} /><div className="name">Git</div></div>
-          <div className="tile t-gh"><div className="tex" /><img className="ico inv" decoding="async" src="/icons/github.svg" alt="" width={42} height={42} /><div className="name">GitHub</div></div>
-          <div className="tile t-vc"><div className="tex" /><img className="ico inv" decoding="async" src="/icons/vercel.svg" alt="" width={42} height={42} /><div className="name">Vercel</div></div>
-          <div className="tile ti">
-            <div className="tex big" dangerouslySetInnerHTML={tex(BP_TI)} />
-            {Glyph.headset}
-            <div><div className="t1">Soporte TI</div><div className="t2">Inventario de equipos, actas de entrega, trato con usuarios, resolución de problemas y limpieza preventiva.</div></div>
-          </div>
-        </div>
-        <AlsoSkills groups={extraGroups} />
-      </div>
-    </section>
-  )
-}
-
-export function Contact() {
-  const soc: [string, string, string, boolean][] = [
-    ['WhatsApp', site.whatsappUrl, '/icons/whatsapp.svg', true],
-    ['LinkedIn', site.linkedinUrl, '/icons/linkedin.svg', true],
-    ['GitHub', site.githubUrl, '/icons/github.svg', true],
+/** 3. Stack y herramientas (#stack) */
+export function Stack() {
+  const stack = content.stack ?? [
+    { category: 'Backend', items: 'Node.js, Express, APIs REST' },
+    { category: 'Bases de datos', items: 'SQL (PostgreSQL, MySQL), Supabase' },
+    { category: 'Frontend de apoyo', items: 'React, Next.js, HTML, CSS, JavaScript' },
+    { category: 'Herramientas', items: 'Git, GitHub, Linux, Vercel, Render' },
   ]
+
   return (
-    <section className="contact" id="contacto">
-      <div className="glow" />
-      <div className="wrap">
-        <div className="ccw">
-        <span className="deco" aria-hidden="true">hola</span>
-        <i className="cg" aria-hidden="true" />
-        <div className="cc sk">
-          <div className="cc-l">
-            <div className="eyebrow">// 04 contacto</div>
-            <h2>¿Hablamos?</h2>
-            <a className="mail" href={`mailto:${site.email}`}>{site.email}</a>
-            <p className="sub">Escríbeme por correo, WhatsApp o LinkedIn, lo que te quede más cómodo. Te respondo lo antes posible.</p>
+    <section className="section" id="stack" aria-labelledby="heading-stack">
+      <h2 className="section-heading" id="heading-stack">Stack y herramientas</h2>
+      <div className="mathias-list">
+        {stack.map((s) => (
+          <div key={s.category} className="mathias-row">
+            <span className="label">{s.category}</span>
+            <span className="value">{s.items}</span>
           </div>
-          <div className="cc-r">
-            <a className="btn primary" href={`mailto:${site.email}`}>{Glyph.mail}Escribir correo</a>
-            <a className="btn ghost" href={site.cvUrl} download>{Glyph.download}Descargar CV</a>
-            <div className="socials" role="group" aria-label="Redes">
-              {soc.map(([n, u, i]) => (
-                <a key={n} className="soc" href={u} target="_blank" rel="noopener noreferrer"><img className="ico" src={i} alt="" width={22} height={22} /><span>{n}</span></a>
-              ))}
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** 4. Trayectoria + Sobre mí (#trayectoria) */
+export function Trajectory() {
+  const traj = content.about.trajectory ?? []
+  const [bio] = content.about.paragraphs
+
+  return (
+    <section className="section" id="trayectoria" aria-labelledby="heading-trayectoria">
+      <h2 className="section-heading" id="heading-trayectoria">Trayectoria y Sobre mí</h2>
+
+      <ul className="rows" aria-label="Historial formativo y profesional">
+        {traj.map((item, i) => (
+          <li
+            key={i}
+            className="row"
+            tabIndex={0}
+            style={{ cursor: 'default', ['--swatch' as string]: item.swatch || 'var(--accent)' }}
+          >
+            <span
+              className="swatch"
+              aria-hidden="true"
+            />
+            <span className="company">{item.company}</span>
+            <span className="role">{item.role}</span>
+            <span className="rule" aria-hidden="true" />
+            <span className="years">{item.years}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="trajectory-note">
+        <p>{bio}</p>
+        <p className="ai-line">{content.about.aiLine}</p>
+      </div>
+    </section>
+  )
+}
+
+/** 5. Blog (#blog) */
+export function BlogSection() {
+  return (
+    <section className="section" id="blog" aria-labelledby="heading-blog">
+      <h2 className="section-heading" id="heading-blog">Blog</h2>
+      <div>
+        {POSTS.map((p) => (
+          <Link key={p.slug} href={postPath(p.slug)} className="blog-entry">
+            {p.thumb && (
+              <img
+                src={p.thumb}
+                alt=""
+                width={72}
+                height={48}
+                className="blog-thumb"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <div className="blog-entry-content">
+              <span className="blog-title">{p.title}</span>
+              <span className="blog-meta">
+                <time dateTime={p.date}>{formatDate(p.date)}</time>
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** 6. Contacto (#contacto) */
+export function Contact() {
+  return (
+    <section className="section" id="contacto" aria-labelledby="heading-contacto">
+      <h2 className="section-heading" id="heading-contacto">Contacto</h2>
+
+      <div className="contact-block hairline">
+        <div className="contact-header">
+          <h3 className="contact-title">{content.contact.title}</h3>
+          <p className="contact-avail">{content.contact.message}</p>
+          <p className="contact-avail" style={{ color: 'var(--muted)', fontSize: '13px' }}>
+            {content.contact.availability}
+          </p>
+        </div>
+
+        <div className="contact-card">
+          <div className="contact-person">
+            <img
+              src="/me/me-chip-160.webp"
+              alt="Emerson Sontay"
+              width={48}
+              height={48}
+              className="contact-avatar"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <div className="contact-name">{site.name}</div>
+              <div className="contact-role">{site.role}</div>
             </div>
           </div>
+
+          <a className="btn-primary" href={`mailto:${site.email}`}>
+            Escribir correo
+          </a>
         </div>
+
+        <div className="contact-bottom-bar" role="navigation" aria-label="Enlaces de contacto directo">
+          <a
+            className="contact-bottom-col"
+            href={site.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a
+            className="contact-bottom-col"
+            href={site.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            className="contact-bottom-col"
+            href={`mailto:${site.email}`}
+          >
+            Correo
+          </a>
         </div>
       </div>
     </section>
   )
 }
 
+/** Footer */
 export function Footer() {
   return (
-    <footer>
-      <div className="wrap meta"><span>© 2026 {site.fullName}</span><span>{site.location}</span></div>
-      <div className="big" aria-hidden="true">Emerson Sontay</div>
+    <footer className="site-footer">
+      <span>© 2026 {site.fullName} · {site.location}</span>
     </footer>
   )
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BackLink } from '@/components/back-link'
 import { notFound } from 'next/navigation'
 import { POSTS, findPost, postPath, formatDate, readingMinutes, type Post } from '@/lib/blog'
 import { SITE_URL } from '@/lib/site'
@@ -76,54 +75,61 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const p = findPost(slug)
   if (!p) notFound()
-  const i = POSTS.findIndex((x) => x.slug === p.slug)
   const others = POSTS.filter((x) => x.slug !== p.slug).slice(0, 2)
+
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, '\\u003c') }}
+      />
       <Nav current="blog" />
-      <main id="contenido" tabIndex={-1} className="ppage blog">
-        <div className="pp-amb" aria-hidden="true" />
-        <div className="wrap">
-          <div className="subnav">
-            <BackLink href="/blog" label="Volver al blog" />
-            <nav className="crumbs" aria-label="Ruta de navegación">
-              <ol><li><Link href="/">Inicio</Link></li><li><Link href="/blog">Blog</Link></li><li aria-current="page">{p.title}</li></ol>
-            </nav>
-          </div>
-          <article className="post">
-            <header>
-              <div className="bl-meta mono">
-                <span>// nota {String(POSTS.length - i).padStart(2, '0')}</span><span>·</span>
-                <time dateTime={p.date}>{formatDate(p.date)}</time><span>·</span><span>{readingMinutes(p)} min</span>
-              </div>
-              <h1 className="pp-h">{p.title}</h1>
-              <p className="lede">{p.description}</p>
-              <div className="bl-tags">{p.tags.map((t) => <span key={t} className="pill">{t}</span>)}</div>
-            </header>
-            <div className="prose">
-              {p.body.map((b, k) => {
-                if (b.t === 'h2') return <h2 key={k}>{b.text}</h2>
-                if (b.t === 'ul') return <ul key={k}>{b.items.map((li) => <li key={li}>{li}</li>)}</ul>
-                if (b.t === 'code') return <pre key={k} className="code" data-lang={b.lang}><code>{b.code}</code></pre>
-                return <p key={k}>{b.text}</p>
-              })}
+      <div className="page-column">
+        <main id="contenido" tabIndex={-1} className="reading-column">
+          <header style={{ marginBottom: 32 }}>
+            <div style={{ marginBottom: 20 }}>
+              <Link href="/blog" className="pill">
+                ← Volver al blog
+              </Link>
             </div>
-            <footer className="post-by">
-              <div><b>{site.fullName}</b><span>Desarrollador backend · {site.location}</span></div>
-              <Link className="pp-all" href="/#contacto">Contacto</Link>
-            </footer>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: '13px', color: 'var(--muted)', marginBottom: 8 }}>
+              <time dateTime={p.date}>{formatDate(p.date)}</time> · {readingMinutes(p)} min de lectura
+            </div>
+            <h1 style={{ fontSize: '1.75rem', fontWeight: 600, lineHeight: 1.3, color: 'var(--text)', marginBottom: 12 }}>
+              {p.title}
+            </h1>
+            <p style={{ fontSize: '15.5px', color: 'var(--secondary)', lineHeight: 1.6 }}>
+              {p.description}
+            </p>
+          </header>
+
+          <article className="prose">
+            {p.body.map((b, k) => {
+              if (b.t === 'h2') return <h2 key={k}>{b.text}</h2>
+              if (b.t === 'ul') return <ul key={k}>{b.items.map((li) => <li key={li}>{li}</li>)}</ul>
+              if (b.t === 'code') return <pre key={k}><code>{b.code}</code></pre>
+              return <p key={k}>{b.text}</p>
+            })}
           </article>
+
           {others.length > 0 && (
-            <nav className="pp-more bl-more" aria-label="Más notas">
+            <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid var(--line)' }}>
+              <div style={{ fontSize: '13px', fontFamily: 'var(--font-medium)', fontWeight: 'var(--medium)', color: 'var(--muted)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                Otras notas
+              </div>
               {others.map((o) => (
-                <Link key={o.slug} className="pp-nx" href={postPath(o.slug)}><span className="k">Otra nota</span><b>{o.title}</b></Link>
+                <Link key={o.slug} href={postPath(o.slug)} className="blog-entry">
+                  <span className="blog-title">{o.title}</span>
+                  <span className="blog-meta">
+                    <time dateTime={o.date}>{formatDate(o.date)}</time>
+                  </span>
+                </Link>
               ))}
-            </nav>
+            </div>
           )}
-        </div>
-      </main>
-      <Footer />
+        </main>
+        <Footer />
+      </div>
     </>
   )
 }

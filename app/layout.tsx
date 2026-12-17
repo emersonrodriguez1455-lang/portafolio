@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
+import '@fontsource-variable/inter'
 import '@fontsource/jetbrains-mono/latin-400.css'
 import '@fontsource/jetbrains-mono/latin-500.css'
 import content from '@/content/content.json'
@@ -13,10 +14,7 @@ import './ux.css'
 import { Motion } from '@/components/motion'
 import { Lightbox } from '@/components/lightbox'
 
-// Clash Display y Satoshi (Fontshare) se sirven desde /public/fonts; JetBrains Mono con @fontsource.
-
 const title = SEO_TITLE
-// Código público de Google Search Console (no es secreto); se puede sobrescribir con la variable de entorno
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'AXpbmpidLvJcGK9OF0bNBxyYlLOZGdCn8hdok-L7Hxo'
 
 export const metadata: Metadata = {
@@ -28,7 +26,7 @@ export const metadata: Metadata = {
   creator: content.site.fullName,
   keywords: [
     'Emerson Sontay', 'Emerson Gerardo Sontay Rodríguez', 'Emerson Sontay Rodríguez', 'desarrollador',
-    'programador', 'Chimaltenango', 'Guatemala', 'backend', 'Node.js', 'React', 'portafolio',
+    'programador', 'Chimaltenango', 'Guatemala', 'backend', 'Node.js', 'Express', 'SQL', 'portafolio',
   ],
   alternates: { canonical: '/' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
@@ -49,26 +47,27 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0A0A0C',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fdfdfd' },
+    { media: '(prefers-color-scheme: dark)', color: '#161616' },
+  ],
   width: 'device-width',
   initialScale: 1,
-  // Permite usar env(safe-area-inset-*) para la barra de pestañas en iPhone
   viewportFit: 'cover',
 }
+
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.classList.add("theme-"+t);document.documentElement.style.colorScheme=t;}}catch(e){}})();`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es-GT" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: LITE_BOOT }} />
-        <link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <link rel="preload" href="/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      {/* Algunas extensiones del navegador agregan atributos al <body> antes de hidratar; se ignoran solo en este nodo */}
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"
-          // JSON-LD de schema.org (Person, WebSite y ProfilePage) para buscadores y asistentes de IA
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()).replace(/</g, '\\u003c') }}
         />
         {children}

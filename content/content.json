@@ -12,49 +12,36 @@
     "cvUrl": "/cv/emerson-sontay-cv.pdf"
   },
   "nav": [
-    {
-      "label": "Proyectos",
-      "href": "#proyectos"
-    },
-    {
-      "label": "Sobre mí",
-      "href": "#sobre-mi"
-    },
-    {
-      "label": "Habilidades",
-      "href": "#habilidades"
-    },
-    {
-      "label": "Contacto",
-      "href": "#contacto"
-    }
+    { "label": "Inicio", "href": "#inicio" },
+    { "label": "Proyectos", "href": "#proyectos" },
+    { "label": "Stack", "href": "#stack" },
+    { "label": "Trayectoria", "href": "#trayectoria" },
+    { "label": "Blog", "href": "#blog" },
+    { "label": "Contacto", "href": "#contacto" }
   ],
   "hero": {
-    "greeting": "Hola, soy Emerson Gerardo Sontay Rodríguez",
+    "greeting": "Emerson Sontay",
     "title": "Desarrollador Backend",
-    "focus": [
-      "Node.js",
-      "Backend",
-      "Asistido con IA"
-    ],
-    "summary": "Soy desarrollador con enfoque en backend: tengo buena lógica de programación y estoy profundizando en Node.js, Express, SQL y APIs REST. También he trabajado en frontend con React en sistemas reales de LEGUMEX. Uso la IA como herramienta de apoyo y reviso y pruebo lo que entrego."
+    "focus": ["Node.js", "Express", "SQL"],
+    "summary": "Construyo APIs, bases de datos y sistemas web con Node.js, Express y SQL. Chimaltenango, Guatemala."
   },
-  "projectsIntro": "Desarrollador con enfoque en backend y experiencia en React, con la IA como herramienta de apoyo.",
+  "projectsIntro": "Proyectos reales y participaciones en hackathons, con foco en backend, arquitectura web y resolución de problemas.",
   "projects": [
     {
       "id": "tickets-tic",
       "image": {
-        "src": "/projects/tickets-tic.webp",
+        "src": "/projects/tickets-tic-app.webp",
         "alt": "Bandeja de tickets del sistema: tarjetas por prioridad y estado"
       },
       "title": "Sistema de Tickets TIC",
+      "shortRole": "Gestión de incidencias y soporte técnico interno",
+      "problem": "Áreas como finanzas, exportaciones y contabilidad necesitaban un canal directo con informática para reportar errores del sistema ERP, fallas de equipos y dar seguimiento formal a cada caso.",
+      "contribution": "Diseñé y construí la interfaz web conectada a los endpoints del backend, con chat, filtros de prioridad, estados y métricas de resolución.",
       "summary": "Canal para que los colaboradores reporten fallas técnicas y el área de TIC les dé seguimiento.",
-      "tags": [
-        "React",
-        "Tailwind CSS",
-        "API REST"
-      ],
-      "status": "Presentado, previsto para toda la empresa",
+      "tags": ["React", "Tailwind CSS", "API REST"],
+      "status": "Presentado · previsto para toda la empresa",
+      "year": "2026",
+      "swatch": "#4a7f2c",
       "video": {
         "show": true,
         "src": "/videos/tickets-tic.mp4",
@@ -105,22 +92,23 @@
     {
       "id": "formatos-tic",
       "image": {
-        "src": "/projects/formatos-tic.webp",
+        "src": "/projects/formatos-tic-app.webp",
         "alt": "Pantalla Nueva Acta del sistema de formatos, con entrega y devolución de equipo"
       },
       "title": "Sistema de Formatos TIC",
-      "summary": "Sistema completo de gestión de equipos y usuarios: entregas y devoluciones, estado de cada equipo, áreas y marcas, con actas en PDF.",
-      "tags": [
-        "React",
-        "Tailwind CSS",
-        "API Laravel"
-      ],
+      "shortRole": "Control de activos y actas digitales de entrega",
+      "problem": "El control de equipo se llevaba en seis formatos de papel físico con información repetida, historial disperso y riesgo constante de pérdida de documentos.",
+      "contribution": "Desarrollé el frontend del sistema, unificando los formatos en dos tipos de actas con firma digital en pantalla, filtros de búsqueda y generación de PDF.",
+      "summary": "Sistema de gestión de equipos y usuarios: entregas y devoluciones, estado de cada equipo, áreas y marcas, con actas en PDF.",
+      "tags": ["React", "Tailwind CSS", "API Laravel"],
       "status": "En uso en el área de TIC",
+      "year": "2026",
+      "swatch": "#4a7f2c",
       "video": {
         "show": true,
         "src": "/videos/formatos-tic.mp4",
         "poster": "/videos/formatos-tic-poster.jpg",
-        "description": "Recorrido de 1 minuto: crear un acta de entrega, firmarla en pantalla, generar el PDF y revisar el historial. Datos ficticios. Música: Light And Shade: Hope (Piano) — AlesiaDavina, CC BY 4.0."
+        "description": "Recorrido de 1 minuto: crear un acta de entrega, firmarla en pantalla, generar el PDF y revisar el historial. Datos ficticios."
       },
       "sections": [
         {
@@ -142,14 +130,14 @@
         {
           "title": "Calidad",
           "list": [
-            "Mejoras surgidas del uso real.",
+            "Mejoras surgidas del uso real en 13 áreas de la empresa.",
             "Diseño responsive para celular, tablet, laptop y escritorio.",
             "Corrección, con el equipo, de un error que impedía mostrar las firmas en el PDF."
           ]
         },
         {
           "title": "Estado",
-          "text": "Entregado el 11 de septiembre de 2026 y en uso solo en el área de TIC. Desplegado en Ubuntu Server, en un servidor local de la empresa. El despliegue lo hizo el equipo."
+          "text": "Entregado el 11 de septiembre de 2026 y en uso en el área de TIC. Desplegado en Ubuntu Server, en un servidor local de la empresa."
         }
       ],
       "technologies": [
@@ -163,51 +151,103 @@
       "repoUrl": "https://github.com/emersonrodriguez1455-lang/formatos-tic-demo"
     },
     {
-      "id": "agroalerta-ai",
+      "id": "openmeld",
       "image": {
-        "src": "/projects/agroalerta-ai.webp",
-        "alt": "Pantalla Nuevo diagnóstico de AgroAlerta AI: carga de una foto de hoja de café y estado del proceso de análisis"
+        "src": "/projects/openmeld.webp",
+        "alt": "Plataforma OpenMeld: ensamblado de software open source a partir de especificaciones"
       },
-      "title": "AgroAlerta AI (Hackathon Build and Pitch)",
-      "summary": "Herramienta web que lleva un modelo de IA publicado a los productores de café: foto de la hoja, clasificación preliminar e inspecciones por finca.",
-      "tags": [
-        "Hackathon",
-        "IA aplicada",
-        "Ideación"
-      ],
-      "status": "Participación 2026",
+      "title": "OpenMeld",
+      "shortRole": "Proyecto en equipo · Deskathon 2026",
+      "problem": "Crear prototipos funcionales rápidos a partir de lenguaje natural sin reinventar la rueda, integrando software de código abierto ya disponible en GitHub.",
+      "contribution": "Proyecto en equipo · Deskathon 2026. // TODO Emerson: confirmar tu aporte",
+      "summary": "Describe tu idea y agentes reutilizan software open source de GitHub para entregar una app funcional.",
+      "tags": ["Next.js", "TypeScript", "AI Agents", "Hackathon"],
+      "status": "Proyecto en equipo · Deskathon 2026",
+      "year": "2026",
+      "swatch": "#525252",
       "video": {
         "show": false
       },
       "sections": [
         {
           "title": "Resumen",
-          "text": "Participación en el hackathon Build and Pitch 2026, en la Universidad del Valle de Guatemala (zona 15): 12 horas para construir un MVP en equipo y presentarlo en un pitch de 3 minutos."
+          "text": "Proyecto desarrollado en equipo durante el hackathon Deskathon 2026. La plataforma permite a los desarrolladores y creadores describir una idea para que agentes inteligentes reutilicen librerías y componentes open source de GitHub, entregando una aplicación funcional."
         },
         {
-          "title": "Reto",
-          "text": "El track era \"Deep Tech: del paper al producto\": tomar un avance científico y convertirlo en una herramienta útil."
-        },
-        {
-          "title": "Idea del equipo",
-          "text": "Partimos de un modelo de IA publicado y especializado en enfermedades de la hoja de café (ConvNeXt-Small) y lo convertimos en una herramienta para pequeños y medianos productores. El flujo es simple: subir la foto de una hoja, recibir una clasificación preliminar, guardar la inspección y organizarla por finca y parcela."
+          "title": "Problema",
+          "text": "Desarrollar prototipos desde cero requiere tiempo repetitivo en tareas ya resueltas por el ecosistema de código abierto. OpenMeld busca acelerar ese ciclo automatizando la selección y ensamblaje de software comprobado."
         },
         {
           "title": "Mi rol",
-          "text": "Propuse usar ese modelo especializado y llevarlo del paper a una herramienta para la industria cafetalera de Guatemala: un cafetal sano mejora la economía de los agricultores, de las fincas y del país, y hay estudios sobre el daño económico que han causado estas enfermedades. Pulí la idea con el equipo, pensando en que la app fuera intuitiva para los agricultores y en ponerla en línea."
+          "text": "Proyecto en equipo · Deskathon 2026. // TODO Emerson: confirmar tu aporte"
         },
         {
           "title": "Estado",
-          "text": "MVP experimental, con buena recepción de los mentores. Funciona en un solo entorno de usuario y todavía no está preparado para producción. El código está disponible en GitHub."
+          "text": "Prototipo funcional con demo desplegada en Render y repositorio colaborativo en GitHub."
         }
       ],
       "technologies": [
-        "React",
+        "Next.js",
         "TypeScript",
         "Tailwind CSS",
-        "FastAPI",
-        "PyTorch",
-        "SQLite"
+        "AI Agents",
+        "Render"
+      ],
+      "demoUrl": "https://openforge-web-rl1g.onrender.com",
+      "siteUrl": null,
+      "repoUrl": "https://github.com/felipevillamil200/openmeld"
+    },
+    {
+      "id": "agroalerta-ai",
+      "image": {
+        "src": "/projects/agroalerta-ai.webp",
+        "alt": "Hero de la landing de producción de AgroAlerta AI"
+      },
+      "title": "AgroAlerta AI",
+      "shortRole": "Detección de roya de café para productores",
+      "problem": "Pequeños y medianos caficultores de Guatemala que no pueden pagar un agrónomo necesitan una herramienta preventiva contra la roya y otras enfermedades de la hoja.",
+      "contribution": "Definí la idea y las decisiones de producto (origen en hackathon y posterior evolución: landing informativa, app mobile-first PWA offline con modelo local ConvNeXt y segunda opinión en backend). Se construyó con ayuda de IA.",
+      "summary": "AgroAlerta AI empezó en el hackathon Build and Pitch y siguió como producto: una landing informativa sobre detección preventiva de roya del café en Guatemala y una app mobile-first que funciona sin señal, con inferencia en el teléfono (ConvNeXt) y una segunda opinión en el backend cuando hay conexión. Definí la idea y las decisiones de producto; se construyó con ayuda de IA.",
+      "tags": [
+        "Next.js",
+        "PWA/offline",
+        "ConvNeXt",
+        "Backend"
+      ],
+      "status": "Hackathon Build and Pitch · Evolución como producto",
+      "year": "2026",
+      "swatch": "#2f6b3a",
+      "video": {
+        "show": false
+      },
+      "sections": [
+        {
+          "title": "Origen (hackathon Build and Pitch)",
+          "text": "El reto era \"Deep Tech: del paper al producto\". Propuse partir de un modelo publicado de aprendizaje profundo especializado en enfermedades de la hoja de café (ConvNeXt-Small) y llevarlo a una herramienta útil para la caficultura de Guatemala, puliendo la idea con el equipo."
+        },
+        {
+          "title": "Landing informativa",
+          "text": "Landing en Next.js sobre detección preventiva de roya del café (y enfermedades como ojo de pardo y minador) en Guatemala, pensada para pequeños productores que no pueden pagar un agrónomo. Deja claro que es una herramienta de prevención, no una cura ni un reemplazo del técnico. Usa fotos reales de finca con licencia."
+        },
+        {
+          "title": "App mobile-first y offline-first (PWA)",
+          "text": "Escaneo de la hoja, resultado con nivel de certeza, recomendaciones prácticas de manejo y registro organizado por finca y parcela. Funciona en el campo sin señal de internet."
+        },
+        {
+          "title": "Arquitectura de inferencia",
+          "text": "Inferencia en el dispositivo con ConvNeXt (modelo completo comprimido de ~50 MB para teléfonos con 6 GB+ de RAM, o modelo liviano de ~4–5 MB destilado para teléfonos con menos recursos, seleccionado al instalar) y segunda opinión en el backend cuando se detecta conexión."
+        },
+        {
+          "title": "Mi rol y desarrollo",
+          "text": "Definí la idea y las decisiones de producto; se construyó con ayuda de IA a partir de especificaciones detalladas, revisando y probando cada comportamiento antes de integrarlo."
+        }
+      ],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "PWA/offline",
+        "ConvNeXt (ONNX)",
+        "Backend"
       ],
       "demoUrl": null,
       "siteUrl": null,
@@ -220,6 +260,9 @@
         "alt": "Rastro: mapa de la ciudad con retos de foto marcados en lugares reales"
       },
       "title": "Rastro (Hackathon NextCraft)",
+      "shortRole": "Mapa interactivo de exploración urbana a pie",
+      "problem": "Crear una experiencia lúdica y comunitaria que motive a explorar la ciudad y sus espacios reales a pie.",
+      "contribution": "Ideación, investigación y diseño del formato de retos en el track 'Out of the box', en equipo de 4.",
       "summary": "Mapa para recorrer la ciudad a pie, con retos de foto, audios y recompensas dejados en lugares reales.",
       "tags": [
         "Hackathon",
@@ -227,6 +270,8 @@
         "Ideación"
       ],
       "status": "Participación 2026",
+      "year": "2026",
+      "swatch": "#d99a62",
       "video": {
         "show": false
       },
@@ -248,170 +293,89 @@
           "text": "Aporté investigación e ideas, como el formato de retos, y el diseño junto al compañero que hizo el frontend. Investigué una idea anterior para creadores de contenido, que se descartó porque LinkedIn, X e Instagram no aceptan automatizaciones y su API tiene costo. Hice networking con programadores guatemaltecos durante el evento, en TEC, zona 4. No aporté código."
         }
       ],
-      "technologies": [],
+      "technologies": [
+        "Ideación",
+        "Diseño",
+        "Investigación"
+      ],
       "demoUrl": null,
       "siteUrl": null,
       "repoUrl": null
     }
   ],
   "about": {
-    "title": "Sobre mí",
+    "title": "Trayectoria y Sobre mí",
     "paragraphs": [
-      "Soy desarrollador con enfoque en backend: estoy profundizando en Node.js, Express, APIs REST y bases de datos (PostgreSQL, MySQL y SQLite). También tengo experiencia en frontend con React en sistemas reales. Uso la inteligencia artificial como herramienta de apoyo y reviso y pruebo lo que entrego.",
-      "Me gusta entender un problema de principio a fin: hablar con las personas que lo viven, diseñar la solución, probarla en uso real y mejorarla. Me apoyo en la resolución de problemas, el pensamiento crítico y el trabajo en equipo.",
-      "En mi práctica profesional en LEGUMEX, empresa agroindustrial en El Tejar, Chimaltenango (agosto a septiembre de 2026), desarrollé el frontend de dos sistemas internos, en pareja con una compañera de backend y con apoyo de los ingenieros del área TIC. Registré actas de entrega con usuarios de 13 áreas.",
-      "Ahora enfoco mi energía en el backend, que estoy estudiando, para poder construir sistemas completos."
+      "Soy desarrollador enfocado en backend: diseño y construyo APIs REST, modelos de datos y aplicaciones web con Node.js, Express y bases de datos relacionales (PostgreSQL, MySQL). Tengo práctica real en frontend con React y en soporte de TI (práctica profesional en LEGUMEX), y abordo cada proyecto entendiendo el problema de principio a fin."
     ],
-    "photo": null,
+    "aiLine": "Uso IA como apoyo y reviso y pruebo todo lo que entrego.",
+    "trajectory": [
+      {
+        "role": "Práctica profesional TIC",
+        "company": "Agroindustria LEGUMEX",
+        "detail": "Frontend de dos sistemas internos (Tickets y Formatos), soporte a usuarios de 13 áreas e inventario técnico.",
+        "years": "2026",
+        "swatch": "#4a7f2c"
+      },
+      {
+        "role": "Bachillerato Industrial y Perito en Computación",
+        "company": "Liceo Cristiano Hispanoamericano",
+        "detail": "Chimaltenango. Promoción 2026.",
+        "years": "2026",
+        "swatch": "#2f6b3a"
+      },
+      {
+        "role": "Ingeniería en Sistemas",
+        "company": "Universidad Mariano Gálvez",
+        "detail": "Inicio previsto en 2027.",
+        "years": "2027",
+        "swatch": "#2f6b3a"
+      }
+    ],
     "education": "Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Ingeniería en Sistemas, Universidad Mariano Gálvez (inicio previsto 2027)."
   },
-  "ai": {
-    "title": "Cómo trabajo con IA",
-    "text": "Uso la IA como herramienta de apoyo y yo dirijo las decisiones: me ayuda a avanzar más rápido en las interfaces y a revisar, depurar y aprender en el backend. Trabajo en ciclos: pruebo, ajusto y vuelvo a probar, y reviso cada cambio antes de aceptarlo. También aprendo con ella: es como tener a mi lado a un programador con mucha experiencia que me explica, me corrige y me enseña buenas prácticas, y así mejoro mi forma de programar cada día."
-  },
+  "stack": [
+    {
+      "category": "Backend",
+      "items": "Node.js, Express, APIs REST"
+    },
+    {
+      "category": "Bases de datos",
+      "items": "SQL (PostgreSQL, MySQL), Supabase"
+    },
+    {
+      "category": "Frontend de apoyo",
+      "items": "React, Next.js, HTML, CSS, JavaScript"
+    },
+    {
+      "category": "Herramientas",
+      "items": "Git, GitHub, Linux, Vercel, Render"
+    }
+  ],
   "skills": {
-    "title": "Habilidades",
+    "title": "Stack y herramientas",
     "groups": [
       {
-        "title": "Lenguajes",
-        "items": [
-          "JavaScript",
-          "HTML5",
-          "CSS3",
-          "SQL"
-        ]
+        "title": "Backend",
+        "items": ["Node.js", "Express", "APIs REST"]
       },
       {
-        "title": "Frameworks y frontend",
-        "items": [
-          "React",
-          "Tailwind CSS",
-          "Vite",
-          "Diseño responsive"
-        ]
+        "title": "Bases de datos",
+        "items": ["PostgreSQL", "MySQL", "SQL", "Supabase"]
       },
       {
-        "title": "Backend (en estudio, nivel inicial)",
-        "items": [
-          "Node.js",
-          "Express",
-          "Postman",
-          "API REST y JSON"
-        ]
-      },
-      {
-        "title": "Bases de datos (nivel básico)",
-        "items": [
-          "PostgreSQL",
-          "MySQL",
-          "SQLite",
-          "Supabase",
-          "phpMyAdmin (XAMPP)"
-        ],
-        "note": "Creo tablas y llaves foráneas, levanto una base de datos y la conecto desde el backend. Estoy practicando relaciones, consultas con INNER JOIN e índices."
+        "title": "Frontend de apoyo",
+        "items": ["React", "Next.js", "HTML", "CSS", "JavaScript"]
       },
       {
         "title": "Herramientas",
-        "items": [
-          "Git",
-          "GitHub",
-          "PowerShell (comandos básicos)",
-          "Playwright (scripts generados por IA)"
-        ]
-      },
-      {
-        "title": "Despliegue (lo he usado yo)",
-        "items": [
-          "Vercel",
-          "Render"
-        ]
-      },
-      {
-        "title": "Visto en la práctica",
-        "items": [
-          "Docker",
-          "GitHub Actions",
-          "Ubuntu Server"
-        ],
-        "note": "Lo hizo el equipo; entendí una parte."
-      },
-      {
-        "title": "Trabajo con IA",
-        "items": [
-          "Desarrollo asistido con IA",
-          "Revisión y depuración del código",
-          "Pruebas de cada cambio",
-          "Aprendizaje con IA y buenas prácticas"
-        ]
-      },
-      {
-        "title": "Soporte TI",
-        "items": [
-          "Inventario de equipos",
-          "Actas de entrega",
-          "Trato con usuarios",
-          "Resolución de problemas",
-          "Limpieza preventiva"
-        ]
+        "items": ["Git", "GitHub", "Linux", "Vercel", "Render"]
       }
     ]
   },
-  "icons": {
-    "React": "devicon:react/react-original",
-    "Vite": "devicon:vitejs/vitejs-original",
-    "Tailwind CSS": "devicon:tailwindcss/tailwindcss-original",
-    "JavaScript": "devicon:javascript/javascript-original",
-    "HTML5": "devicon:html5/html5-original",
-    "CSS3": "devicon:css3/css3-original",
-    "Node.js": "devicon:nodejs/nodejs-original",
-    "Express": "devicon:express/express-original",
-    "Postman": "devicon:postman/postman-original",
-    "API REST y JSON": "devicon:json/json-original",
-    "Consumo de API REST": "devicon:json/json-original",
-    "PostgreSQL": "devicon:postgresql/postgresql-original",
-    "SQL": "lucide:database",
-    "Git": "devicon:git/git-original",
-    "GitHub": "devicon:github/github-original",
-    "PowerShell": "devicon:powershell/powershell-original",
-    "Playwright": "devicon:playwright/playwright-original",
-    "Docker": "devicon:docker/docker-original",
-    "GitHub Actions": "devicon:githubactions/githubactions-original",
-    "Ubuntu Server": "devicon:ubuntu/ubuntu-original",
-    "API Laravel": "devicon:laravel/laravel-original",
-    "Resolución de problemas": "lucide:puzzle",
-    "Pensamiento crítico": "lucide:brain",
-    "Trabajo en equipo": "lucide:users",
-    "Atención al detalle": "lucide:search",
-    "Diseño responsive": "lucide:blocks",
-    "Desarrollo asistido con IA": "lucide:workflow",
-    "Revisión y depuración del código": "lucide:search",
-    "Pruebas de cada cambio": "lucide:check",
-    "Aprendizaje con IA y buenas prácticas": "lucide:book",
-    "Atención a usuarios": "lucide:users",
-    "Tickets e incidencias": "lucide:list",
-    "Priorización y escalamiento": "lucide:workflow",
-    "Inventario de equipos": "lucide:database",
-    "Actas de entrega": "lucide:check",
-    "Documentación de procesos": "lucide:book",
-    "PowerShell (comandos básicos)": "devicon:powershell/powershell-original",
-    "Playwright (scripts generados por IA)": "devicon:playwright/playwright-original",
-    "Vercel": "devicon:vercel/vercel-original",
-    "Render": "lucide:cloud",
-    "Trato con usuarios": "lucide:users",
-    "Limpieza preventiva": "lucide:check",
-    "MySQL": "devicon:mysql/mysql-original",
-    "SQLite": "devicon:sqlite/sqlite-original",
-    "Supabase": "devicon:supabase/supabase-original",
-    "phpMyAdmin (XAMPP)": "lucide:database",
-    "TypeScript": "devicon:typescript/typescript-original",
-    "Python": "devicon:python/python-original",
-    "FastAPI": "devicon:fastapi/fastapi-original",
-    "PyTorch": "devicon:pytorch/pytorch-original"
-  },
   "contact": {
-    "title": "Contacto",
+    "title": "¿Hablamos?",
     "message": "Escríbeme y te respondo lo antes posible.",
-    "language": "Español",
-    "availability": "Cualquier horario"
+    "availability": "Cualquier horario · Español"
   }
 }

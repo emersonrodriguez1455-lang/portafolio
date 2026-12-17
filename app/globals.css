@@ -1041,3 +1041,132 @@ body, main {
 @media (max-width: 639px) {
   .showcase .lite-toggle { top: 16px; right: calc(var(--gutter) + 8px); transform: none; }
 }
+
+/* ====== PROJECT DOCK ====== */
+.dock-projects {
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  gap: 4px;
+}
+.dock-projects .project-strip {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  gap: 4px;
+  min-width: 0;
+}
+.dock-projects .project-strip::-webkit-scrollbar {
+  display: none;
+}
+.dock-projects .project-strip a.project-link {
+  scroll-snap-align: center;
+}
+.dock-projects .project-strip a.project-link[aria-current="page"] {
+  background: var(--fill-selected);
+  box-shadow: var(--contact);
+}
+.dock-projects .project-strip a:not([aria-current="page"]) .project-glyph {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+.dock-projects .project-strip a:not([aria-current="page"]) .label {
+  color: var(--muted);
+}
+.dock-projects .project-strip a:is(:hover, :focus-visible):not([aria-current="page"]) .project-glyph {
+  filter: none;
+  opacity: 1;
+}
+@media (max-width: 639px) {
+  .dock-projects .icon-only-mobile {
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+  }
+  .dock-projects .hidden-mobile {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .dock-projects .project-strip a.project-link {
+    width: auto;
+    padding: 6px 10px;
+    justify-content: flex-start;
+  }
+  .dock-projects .project-strip a.project-link .label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    display: inline-block;
+  }
+}
+
+/* ====== PROJECT CLOSE BUTTON ====== */
+.project-close-btn {
+  position: fixed;
+  top: 16px;
+  right: max(16px, calc(50vw - 360px - 56px));
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  color: var(--text);
+  cursor: pointer;
+}
+@media (max-width: 639px) {
+  .project-close-btn {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* ====== MOBILE PADDING FIXES ====== */
+@media (max-width: 639px) {
+  .page-column {
+    padding-top: 48px;
+  }
+  .section {
+    padding-top: 24px;
+  }
+  .section-heading {
+    margin-bottom: 12px;
+  }
+  #inicio {
+    padding-top: 40px !important;
+  }
+  #proyectos .section-heading {
+    margin-bottom: 8px !important;
+  }
+}
+
+/* ===== QA pasada 3 (manual) ===== */
+@media (min-width: 640px) {
+  .page-column { padding-top: 56px; }
+  #proyectos.section { padding-top: 36px; }
+  .showcase { --cw: min(100% - 2 * var(--gutter), 600px); }
+  .showcase .carousel-nav { margin-top: 8px; }
+  .showcase .carousel-nav button { width: 32px; height: 32px; }
+}
+/* Página de proyecto: aire para el botón ✕ */
+.project-column { padding-top: 88px; }
+@media (max-width: 639px) { .project-column { padding-top: 68px; } }
+/* Tira de proyectos del dock: desvanecido en los bordes al deslizar (sin blur) */
+@media (max-width: 639px) {
+  .dock-projects .project-strip {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+    padding-inline: 6px;
+  }
+}
+.lite-toggle { font-family: var(--font) !important; font-variant-numeric: normal; }
+
+/* Botón Vista 3D fuera de la captura: en la línea de las flechas */
+.showcase .lite-toggle { top: auto !important; bottom: 6px; right: max(var(--gutter), calc(50% - var(--cw, 100%) / 2)) !important; transform: none !important; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+@media (max-width: 639px) { .showcase .lite-toggle { right: var(--gutter) !important; bottom: 10px; } }

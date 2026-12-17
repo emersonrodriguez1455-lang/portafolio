@@ -1,8 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { ProjectIcons, BRAND } from './project-icons'
 
 type NavProps = {
   current?: string
@@ -24,11 +25,23 @@ function ContactIcon() { return <IconBase><rect width="20" height="16" x="2" y="
 function SunIcon() { return <IconBase><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></IconBase> }
 function MoonIcon() { return <IconBase><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></IconBase> }
 
+const PROJECTS = [
+  { id: 'tickets-tic', label: 'Tickets' },
+  { id: 'formatos-tic', label: 'Formatos' },
+  { id: 'openmeld', label: 'OpenMeld' },
+  { id: 'agroalerta-ai', label: 'AgroAlerta' },
+  { id: 'rastro', label: 'Rastro' }
+]
+
 export function Nav({ current }: NavProps = {}) {
   const pathname = usePathname()
   const isHome = pathname === '/'
+  const isProjectPage = pathname.startsWith('/proyectos/')
+  const activeProjectId = isProjectPage ? pathname.replace('/proyectos/', '') : null
+
   const [active, setActive] = useState<string>(current ?? 'inicio')
   const [isDark, setIsDark] = useState<boolean>(false)
+  const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const root = document.documentElement
@@ -50,7 +63,7 @@ export function Nav({ current }: NavProps = {}) {
   }, [isDark])
 
   useEffect(() => {
-    if (!isHome || current) return
+    if (!isHome || current || isProjectPage) return
     const sections = ['inicio', 'proyectos', 'trayectoria', 'blog', 'contacto']
 
     const observer = new IntersectionObserver(
@@ -70,51 +83,100 @@ export function Nav({ current }: NavProps = {}) {
     })
 
     return () => observer.disconnect()
-  }, [isHome, current])
+  }, [isHome, current, isProjectPage])
+
+  useEffect(() => {
+    if (isProjectPage && scrollRef.current) {
+      const activeEl = scrollRef.current.querySelector('[aria-current="page"]')
+      if (activeEl) {
+        activeEl.scrollIntoView({ inline: 'center', block: 'nearest' })
+      }
+    }
+  }, [isProjectPage, activeProjectId])
 
   return (
     <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      <nav className="dock hairline" aria-label="Navegación principal">
-        {/* Grupo 1 */}
-        <div className="dock-group">
-          <Link href={isHome ? '#inicio' : '/#inicio'} aria-current={active === 'inicio' ? 'page' : undefined} onClick={() => isHome && setActive('inicio')}>
-            <span className="glyph"><HomeIcon /></span>
-            <span className="label">Inicio</span>
-          </Link>
-          <Link href={isHome ? '#proyectos' : '/#proyectos'} aria-current={active === 'proyectos' ? 'page' : undefined} onClick={() => isHome && setActive('proyectos')}>
-            <span className="glyph"><ProjIcon /></span>
-            <span className="label">Proyectos</span>
-          </Link>
-          <Link href={isHome ? '#trayectoria' : '/#trayectoria'} aria-current={active === 'trayectoria' ? 'page' : undefined} onClick={() => isHome && setActive('trayectoria')}>
-            <span className="glyph"><TrajIcon /></span>
-            <span className="label">Trayectoria</span>
-          </Link>
-        </div>
+      <nav className={`dock hairline ${isProjectPage ? 'dock-projects' : ''}`} aria-label="Navegación principal">
+        {isProjectPage ? (
+          <>
+            <div className="dock-group">
+              <Link href="/#proyectos" className="icon-only-mobile">
+                <span className="glyph"><HomeIcon /></span>
+                <span className="label hidden-mobile">Inicio</span>
+              </Link>
+            </div>
+            <div className="dock-divider" aria-hidden="true" />
+            <div className="dock-group project-strip" ref={scrollRef}>
+              {PROJECTS.map(p => {
+                const isActive = activeProjectId === p.id
+                return (
+                  <Link 
+                    key={p.id} 
+                    href={`/proyectos/${p.id}`} 
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`project-link ${isActive ? 'active' : ''}`}
+                    style={isActive ? { color: 'var(--text)' } : {}}
+                  >
+                    <span className="glyph project-glyph" style={{ color: isActive ? BRAND[p.id] : undefined }}>
+                      {ProjectIcons[p.id]}
+                    </span>
+                    <span className="label">{p.label}</span>
+                  </Link>
+                )
+              })}
+            </div>
+            <div className="dock-divider" aria-hidden="true" />
+            <div className="dock-group">
+              <button type="button" onClick={toggleTheme} className="icon-only-mobile" aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'} title={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}>
+                <span className="glyph">{isDark ? <SunIcon /> : <MoonIcon />}</span>
+                <span className="label hidden-mobile">{isDark ? 'Claro' : 'Oscuro'}</span>
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Grupo 1 */}
+            <div className="dock-group">
+              <Link href={isHome ? '#inicio' : '/#inicio'} aria-current={active === 'inicio' ? 'page' : undefined} onClick={() => isHome && setActive('inicio')}>
+                <span className="glyph"><HomeIcon /></span>
+                <span className="label">Inicio</span>
+              </Link>
+              <Link href={isHome ? '#proyectos' : '/#proyectos'} aria-current={active === 'proyectos' ? 'page' : undefined} onClick={() => isHome && setActive('proyectos')}>
+                <span className="glyph"><ProjIcon /></span>
+                <span className="label">Proyectos</span>
+              </Link>
+              <Link href={isHome ? '#trayectoria' : '/#trayectoria'} aria-current={active === 'trayectoria' ? 'page' : undefined} onClick={() => isHome && setActive('trayectoria')}>
+                <span className="glyph"><TrajIcon /></span>
+                <span className="label">Trayectoria</span>
+              </Link>
+            </div>
 
-        <div className="dock-divider" aria-hidden="true" />
+            <div className="dock-divider" aria-hidden="true" />
 
-        {/* Grupo 2 */}
-        <div className="dock-group">
-          <Link href="/blog" aria-current={pathname.startsWith('/blog') ? 'page' : undefined} onClick={() => setActive('blog')}>
-            <span className="glyph"><BlogIcon /></span>
-            <span className="label">Blog</span>
-          </Link>
-          <Link href={isHome ? '#contacto' : '/#contacto'} aria-current={active === 'contacto' ? 'page' : undefined} onClick={() => isHome && setActive('contacto')}>
-            <span className="glyph"><ContactIcon /></span>
-            <span className="label">Contacto</span>
-          </Link>
-        </div>
+            {/* Grupo 2 */}
+            <div className="dock-group">
+              <Link href="/blog" aria-current={pathname.startsWith('/blog') ? 'page' : undefined} onClick={() => setActive('blog')}>
+                <span className="glyph"><BlogIcon /></span>
+                <span className="label">Blog</span>
+              </Link>
+              <Link href={isHome ? '#contacto' : '/#contacto'} aria-current={active === 'contacto' ? 'page' : undefined} onClick={() => isHome && setActive('contacto')}>
+                <span className="glyph"><ContactIcon /></span>
+                <span className="label">Contacto</span>
+              </Link>
+            </div>
 
-        <div className="dock-divider" aria-hidden="true" />
+            <div className="dock-divider" aria-hidden="true" />
 
-        {/* Grupo 3 */}
-        <div className="dock-group">
-          <button type="button" onClick={toggleTheme} aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'} title={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}>
-            <span className="glyph">{isDark ? <SunIcon /> : <MoonIcon />}</span>
-            <span className="label">{isDark ? 'Claro' : 'Oscuro'}</span>
-          </button>
-        </div>
+            {/* Grupo 3 */}
+            <div className="dock-group">
+              <button type="button" onClick={toggleTheme} aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'} title={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}>
+                <span className="glyph">{isDark ? <SunIcon /> : <MoonIcon />}</span>
+                <span className="label">{isDark ? 'Claro' : 'Oscuro'}</span>
+              </button>
+            </div>
+          </>
+        )}
       </nav>
     </>
   )

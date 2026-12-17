@@ -2,12 +2,15 @@
 
 import { useState, useEffect, useCallback, KeyboardEvent } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { PROJECTS } from '@/lib/portfolio'
 import { ProjectIcons } from '@/components/project-icons'
 
 export function Projects() {
+  const router = useRouter()
   const [active, setActive] = useState(0)
   const [lite, setLite] = useState(false)
+  const [isDark, setIsDark] = useState(false)
 
   useEffect(() => {
     const isGlobalLite = document.documentElement.classList.contains('lite')
@@ -15,6 +18,23 @@ export function Projects() {
     if (pref === '1' || (pref === null && isGlobalLite)) {
       setLite(true)
     }
+
+    const checkTheme = () => {
+      const root = document.documentElement
+      setIsDark(root.classList.contains('theme-dark'))
+    }
+    checkTheme()
+
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach(m => {
+        if (m.attributeName === 'class') {
+          checkTheme()
+        }
+      })
+    })
+    observer.observe(document.documentElement, { attributes: true })
+
+    return () => observer.disconnect()
   }, [])
 
   const toggleLite = () => {
@@ -53,15 +73,15 @@ export function Projects() {
           className="lite-toggle"
           onClick={toggleLite}
           aria-pressed={lite}
-          title="Alternar Modo Liviano (2D/3D)"
+          title={lite ? "Cambiar a Vista 3D" : "Cambiar a Vista 2D"}
+          style={{ fontFamily: 'var(--font)', fontVariantNumeric: 'normal' }}
         >
-          {lite ? '2D' : '3D'}
+          {lite ? 'Vista 2D' : 'Vista 3D'}
         </button>
 
         <div className="carousel">
           {PROJECTS.map((p, idx) => {
             const offset = idx - active
-            // Handle wrap-around math for visual offset
             let vOffset = offset
             if (offset < -2) vOffset += PROJECTS.length
             if (offset > 2) vOffset -= PROJECTS.length
@@ -83,6 +103,19 @@ export function Projects() {
               x = 62; rY = -10; scale = 0.92; opacity = 0.55;
             }
 
+            const activeContent = (
+              <picture>
+                <img
+                  src={p.img.dark && isDark ? p.img.dark : p.img.light}
+                  alt={p.img.alt}
+                  width={1366}
+                  height={854}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            )
+
             return (
               <div
                 key={p.id}
@@ -96,33 +129,35 @@ export function Projects() {
                     : `translateX(calc(var(--mx, var(--x)) * 1%)) rotateY(var(--ry)) scale(var(--s))`,
                   opacity: lite ? (isActive ? 1 : 0) : `var(--mo, ${opacity})`,
                   pointerEvents: (lite ? !isActive : hidden) ? 'none' : 'auto',
-                  zIndex: isActive ? 10 : 5
+                  zIndex: isActive ? 10 : 5,
+                  cursor: isActive ? 'pointer' : 'pointer'
                 }}
-                onClick={() => !isActive && !hidden && setActive(idx)}
+                onClick={() => {
+                  if (isActive) {
+                    router.push(`/proyectos/${p.id}`)
+                  } else if (!hidden) {
+                    setActive(idx)
+                  }
+                }}
                 aria-hidden={!isActive}
+                aria-label={isActive ? `Abrir detalle de ${p.title}` : undefined}
+                role={isActive ? "link" : "button"}
               >
-                <picture>
-                  {p.img.dark && <source srcSet={p.img.dark} media="(prefers-color-scheme: dark)" />}
-                  <img
-                    src={p.img.light}
-                    alt={p.img.alt}
-                    width={1366}
-                    height={854}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                {activeContent}
               </div>
             )
           })}
         </div>
 
-        <div className="carousel-nav">
-          <button onClick={handlePrev} aria-label="Proyecto anterior">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M15 5l-7 7 7 7"/></svg>
+        <div className="carousel-nav" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginTop: '16px', position: 'relative', zIndex: 20 }}>
+          <button onClick={handlePrev} aria-label="Proyecto anterior" style={{ width: '32px', height: '32px', display: 'grid', placeItems: 'center', borderRadius: '50%', background: 'var(--surface)', border: '1px solid var(--edge)', color: 'var(--text)', cursor: 'pointer' }}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2}><path d="M15 5l-7 7 7 7"/></svg>
           </button>
-          <button onClick={handleNext} aria-label="Proyecto siguiente">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M9 5l7 7-7 7"/></svg>
+          <span style={{ fontSize: '14px', color: 'var(--muted)', fontVariantNumeric: 'tabular-nums' }}>
+            {active + 1} / {PROJECTS.length}
+          </span>
+          <button onClick={handleNext} aria-label="Proyecto siguiente" style={{ width: '32px', height: '32px', display: 'grid', placeItems: 'center', borderRadius: '50%', background: 'var(--surface)', border: '1px solid var(--edge)', color: 'var(--text)', cursor: 'pointer' }}>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2}><path d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
       </div>

@@ -2,22 +2,21 @@ import Link from 'next/link'
 import type { ProjectView } from '@/lib/portfolio'
 import { PROJECTS, projectPath } from '@/lib/portfolio'
 import { Footer } from '@/components/sections'
+import { ProjectClose } from '@/components/project-close'
+import { BRAND } from '@/components/project-icons'
 
 export function ProjectPage({ p }: { p: ProjectView }) {
   const index = PROJECTS.findIndex((x) => x.id === p.id)
   const prev = PROJECTS[index - 1]
   const next = PROJECTS[index + 1]
+  const brandColor = BRAND[p.id] || 'var(--accent)'
 
   return (
-    <div className="page-column">
+    <div className="page-column project-column" style={{ position: 'relative' }}>
+      <ProjectClose />
       <main id="contenido" tabIndex={-1}>
         <header style={{ marginBottom: 28 }}>
-          <div style={{ marginBottom: 20 }}>
-            <Link href="/#proyectos" className="pill">
-              ← Volver a proyectos
-            </Link>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12, flexWrap: 'wrap' }}>
             <span
               className="pill"
               style={{
@@ -62,41 +61,52 @@ export function ProjectPage({ p }: { p: ProjectView }) {
               height={900}
               loading="eager"
               decoding="async"
+              style={{ display: 'block', width: '100%', height: 'auto' }}
             />
           )}
         </div>
 
-        {/* Acciones principales y stack */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 16,
-            padding: '16px 20px',
-            borderRadius: '12px',
-            background: 'var(--card)',
-            border: '1px solid var(--hairline-card)',
-            marginBottom: 36,
-            flexWrap: 'wrap',
-          }}
-        >
-          <div>
-            <div style={{ fontSize: '12px', fontFamily: 'var(--font-medium)', fontWeight: 'var(--medium)', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>
-              Tecnologías
-            </div>
-            <div style={{ fontSize: '14px', color: 'var(--text)' }}>
-              {p.technologies.length > 0 ? p.technologies.join(', ') : p.chips.join(', ')}
-            </div>
-          </div>
+        {/* Acciones principales y stack (Problema / Aporte / Stack con hairlines) */}
+        <div style={{ marginBottom: 36, display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <dl className="project-detail-grid" style={{ marginBottom: '16px' }}>
+            {p.problem && (
+              <>
+                <dt style={{ color: 'var(--muted)', fontSize: '14px', borderTop: '1px solid var(--line)', paddingTop: '12px', marginTop: '12px' }}>Problema</dt>
+                <dd style={{ color: 'var(--text)', fontSize: '15px', paddingTop: '12px', marginTop: '12px', borderTop: '1px solid var(--line)' }}>{p.problem}</dd>
+              </>
+            )}
+            {p.contribution && (
+              <>
+                <dt style={{ color: 'var(--muted)', fontSize: '14px', borderTop: '1px solid var(--line)', paddingTop: '12px', marginTop: '12px' }}>Aporte</dt>
+                <dd style={{ color: 'var(--text)', fontSize: '15px', paddingTop: '12px', marginTop: '12px', borderTop: '1px solid var(--line)' }}>{p.contribution}</dd>
+              </>
+            )}
+            {p.chips.length > 0 && (
+              <>
+                <dt style={{ color: 'var(--muted)', fontSize: '14px', borderTop: '1px solid var(--line)', paddingTop: '12px', marginTop: '12px' }}>Stack</dt>
+                <dd style={{ color: 'var(--text)', fontSize: '14px', paddingTop: '12px', marginTop: '12px', borderTop: '1px solid var(--line)' }}>{p.chips.join(', ')}</dd>
+              </>
+            )}
+          </dl>
 
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             {p.demoUrl && (
               <a
                 href={p.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                style={{
+                  background: brandColor,
+                  color: 'light-dark(#fff, #141416)',
+                  padding: '8px 16px',
+                  borderRadius: '9999px',
+                  textDecoration: 'none',
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
               >
                 Demo en vivo ↗
               </a>

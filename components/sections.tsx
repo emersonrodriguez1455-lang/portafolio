@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { content, site } from '@/lib/portfolio'
+import { content, site, CERTIFICATIONS } from '@/lib/portfolio'
 import { POSTS, postPath, formatDate } from '@/lib/blog'
 export { Nav } from '@/components/nav'
 
@@ -113,6 +113,48 @@ export function Trajectory() {
         <p>{bio}</p>
         <p className="ai-line">{content.about.aiLine}</p>
       </div>
+
+      {content.about.supportPractice && (
+        <div className="sub-block" aria-labelledby="heading-soporte">
+          <h3 className="section-heading sub-heading" id="heading-soporte">{content.about.supportPractice.title}</h3>
+          <div className="mathias-list">
+            <div className="mathias-row support-row">
+              <span className="label">{content.about.supportPractice.label}</span>
+              <span className="value">{content.about.supportPractice.text}</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {CERTIFICATIONS.length > 0 && (
+        <div className="sub-block" id="certificaciones" aria-labelledby="heading-certificaciones">
+          <h3 className="section-heading sub-heading" id="heading-certificaciones">Certificaciones</h3>
+          <ul className="rows" aria-label="Certificaciones">
+            {CERTIFICATIONS.map((c, i) => {
+              const inner = (
+                <>
+                  <span className="company">{c.title}</span>
+                  <span className="role">{c.issuer}</span>
+                  <span className="rule" aria-hidden="true" />
+                  <span className="years">{c.status}</span>
+                </>
+              )
+              return (
+                <li key={i}>
+                  {c.url ? (
+                    <a className="row cert-row" href={c.url} target="_blank" rel="noopener noreferrer">
+                      {inner}
+                      <span aria-hidden="true" className="cert-ext">↗</span>
+                    </a>
+                  ) : (
+                    <div className="row cert-row">{inner}</div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      )}
     </section>
   )
 }

@@ -12,18 +12,40 @@
     "cvUrl": "/cv/emerson-sontay-cv.pdf"
   },
   "nav": [
-    { "label": "Inicio", "href": "#inicio" },
-    { "label": "Proyectos", "href": "#proyectos" },
-    { "label": "Stack", "href": "#stack" },
-    { "label": "Trayectoria", "href": "#trayectoria" },
-    { "label": "Blog", "href": "#blog" },
-    { "label": "Contacto", "href": "#contacto" }
+    {
+      "label": "Inicio",
+      "href": "#inicio"
+    },
+    {
+      "label": "Proyectos",
+      "href": "#proyectos"
+    },
+    {
+      "label": "Stack",
+      "href": "#stack"
+    },
+    {
+      "label": "Trayectoria",
+      "href": "#trayectoria"
+    },
+    {
+      "label": "Blog",
+      "href": "#blog"
+    },
+    {
+      "label": "Contacto",
+      "href": "#contacto"
+    }
   ],
   "hero": {
     "greeting": "Emerson Sontay",
     "title": "Desarrollador Backend",
-    "focus": ["Node.js", "Express", "SQL"],
-    "summary": "Construyo APIs, bases de datos y sistemas web con Node.js, Express y SQL. Chimaltenango, Guatemala."
+    "focus": [
+      "Node.js",
+      "Express",
+      "SQL"
+    ],
+    "summary": "Construyo APIs, bases de datos y sistemas web con Node.js, Express y SQL, y brindo soporte técnico TI. Chimaltenango, Guatemala."
   },
   "projectsIntro": "Proyectos reales y participaciones en hackathons, con foco en backend, arquitectura web y resolución de problemas.",
   "projects": [
@@ -38,7 +60,11 @@
       "problem": "Áreas como finanzas, exportaciones y contabilidad necesitaban un canal directo con informática para reportar errores del sistema ERP, fallas de equipos y dar seguimiento formal a cada caso.",
       "contribution": "Diseñé y construí la interfaz web conectada a los endpoints del backend, con chat, filtros de prioridad, estados y métricas de resolución.",
       "summary": "Canal para que los colaboradores reporten fallas técnicas y el área de TIC les dé seguimiento.",
-      "tags": ["React", "Tailwind CSS", "API REST"],
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "API REST"
+      ],
       "status": "Sistema interno · LEGUMEX",
       "year": "2026",
       "swatch": "#4a7f2c",
@@ -100,7 +126,11 @@
       "problem": "El control de equipo se llevaba en seis formatos de papel físico con información repetida, historial disperso y riesgo constante de pérdida de documentos.",
       "contribution": "Desarrollé el frontend del sistema, unificando los formatos en dos tipos de actas con firma digital en pantalla, filtros de búsqueda y generación de PDF.",
       "summary": "Sistema de gestión de equipos y usuarios: entregas y devoluciones, estado de cada equipo, áreas y marcas, con actas en PDF.",
-      "tags": ["React", "Tailwind CSS", "API Laravel"],
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "API Laravel"
+      ],
       "status": "En uso en el área de TIC",
       "year": "2026",
       "swatch": "#4a7f2c",
@@ -161,7 +191,12 @@
       "problem": "Crear prototipos funcionales rápidos a partir de lenguaje natural sin reinventar la rueda, integrando software de código abierto ya disponible en GitHub.",
       "contribution": "Proyecto en equipo · Deskathon 2026. // TODO Emerson: confirmar tu aporte",
       "summary": "Describe tu idea y agentes reutilizan software open source de GitHub para entregar una app funcional.",
-      "tags": ["Next.js", "TypeScript", "AI Agents", "Hackathon"],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "AI Agents",
+        "Hackathon"
+      ],
       "status": "En equipo · Deskathon 2026",
       "year": "2026",
       "swatch": "#525252",
@@ -332,7 +367,12 @@
         "swatch": "#2f6b3a"
       }
     ],
-    "education": "Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Ingeniería en Sistemas, Universidad Mariano Gálvez (inicio previsto 2027)."
+    "education": "Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Ingeniería en Sistemas, Universidad Mariano Gálvez (inicio previsto 2027).",
+    "supportPractice": {
+      "title": "Soporte TI práctico",
+      "label": "Equipos de laboratorio y mantenimiento personal",
+      "text": "Mantenimiento preventivo y limpieza interna (cambio de pasta térmica, limpieza de ranuras de memoria RAM con limpiador de contactos), instalación y optimización de Windows y otros sistemas operativos, paquetería de Office y antivirus en PCs de laboratorios escolares, equipos propios y de conocidos."
+    }
   },
   "stack": [
     {
@@ -350,6 +390,10 @@
     {
       "category": "Herramientas",
       "items": "Git, GitHub, Linux, Vercel, Render"
+    },
+    {
+      "category": "Soporte TI",
+      "items": "Mantenimiento preventivo, instalación de Windows/SO, Office y antivirus, diagnóstico y mesa de ayuda"
     }
   ],
   "skills": {
@@ -357,19 +401,40 @@
     "groups": [
       {
         "title": "Backend",
-        "items": ["Node.js", "Express", "APIs REST"]
+        "items": [
+          "Node.js",
+          "Express",
+          "APIs REST"
+        ]
       },
       {
         "title": "Bases de datos",
-        "items": ["PostgreSQL", "MySQL", "SQL", "Supabase"]
+        "items": [
+          "PostgreSQL",
+          "MySQL",
+          "SQL",
+          "Supabase"
+        ]
       },
       {
         "title": "Frontend de apoyo",
-        "items": ["React", "Next.js", "HTML", "CSS", "JavaScript"]
+        "items": [
+          "React",
+          "Next.js",
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ]
       },
       {
         "title": "Herramientas",
-        "items": ["Git", "GitHub", "Linux", "Vercel", "Render"]
+        "items": [
+          "Git",
+          "GitHub",
+          "Linux",
+          "Vercel",
+          "Render"
+        ]
       }
     ]
   },
@@ -377,5 +442,17 @@
     "title": "¿Hablamos?",
     "message": "Escríbeme y te respondo lo antes posible.",
     "availability": "Cualquier horario · Español"
-  }
+  },
+  "certifications": [
+    {
+      "title": "Certificado Profesional de Soporte de TI de Microsoft",
+      "issuer": "Coursera",
+      "status": "En curso"
+    },
+    {
+      "title": "Cisco Networking Academy",
+      "issuer": "Redes y soporte TI",
+      "status": "En curso"
+    }
+  ]
 }

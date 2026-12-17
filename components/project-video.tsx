@@ -183,7 +183,7 @@ export function ProjectVideo({
               width: '100%',
               height: 3,
               appearance: 'none',
-              background: `linear-gradient(to right, var(--text) ${progress}%, var(--line) ${progress}%)`,
+              background: `linear-gradient(to right, var(--text) ${progress}%, var(--video-track, var(--line)) ${progress}%)`,
               borderRadius: 3,
               cursor: 'pointer'
             }}

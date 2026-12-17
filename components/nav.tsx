@@ -156,7 +156,7 @@ export function Nav({ current }: NavProps = {}) {
 
             {/* Grupo 2 */}
             <div className="dock-group">
-              <Link href="/blog" aria-current={pathname.startsWith('/blog') ? 'page' : undefined} onClick={() => setActive('blog')}>
+              <Link href="/blog" aria-current={pathname.startsWith('/blog') || (isHome && active === 'blog') ? 'page' : undefined} onClick={() => setActive('blog')}>
                 <span className="glyph"><BlogIcon /></span>
                 <span className="label">Blog</span>
               </Link>

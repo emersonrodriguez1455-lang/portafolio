@@ -208,6 +208,7 @@ export function Projects() {
                   role="tabpanel"
                   aria-labelledby={`tab-${p.id}`}
                   className="project-detail"
+                  style={{ ['--brand' as string]: p.swatch }}
                 >
                   <p className="project-detail-desc">{p.summary}</p>
                   <dl className="project-detail-grid">

@@ -195,3 +195,7 @@ export const PROJECTS: ProjectView[] = content.projects.map((p) => {
 
 export const site = content.site
 export { content }
+
+/** Certificaciones (se editan en content/content.json; url es opcional) */
+export type Certification = { title: string; issuer: string; status: string; url?: string }
+export const CERTIFICATIONS: Certification[] = ((content as { certifications?: Certification[] }).certifications ?? [])

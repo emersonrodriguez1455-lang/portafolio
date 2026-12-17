@@ -1263,3 +1263,37 @@ main { padding-bottom: 0; }
 .row .swatch-icon { width: 30px; display: inline-flex; justify-content: center; align-items: center; flex: none; }
 #trayectoria .row .swatch-icon { width: 22px; }
 #trayectoria .brand-logo { width: 22px !important; height: 15px !important; }
+
+/* ===== Pasada 5: acento global neutro (carbón / hueso); el color queda para cada proyecto ===== */
+:root {
+  --accent: light-dark(#18181b, #f4f4f5);
+  --accent-ink: light-dark(#ffffff, #141416);
+  --video-track: light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.22));
+}
+@supports not (color: light-dark(#000, #fff)) {
+  :root { --accent: #18181b; --accent-ink: #ffffff; --video-track: rgba(0, 0, 0, 0.22); }
+  .theme-dark { --accent: #f4f4f5; --accent-ink: #141416; --video-track: rgba(255, 255, 255, 0.22); }
+}
+/* Fila activa de proyecto: nombre en el color real de la marca */
+.row.is-active .company { color: var(--brand, var(--text)); }
+/* "Ver detalle completo" neutro; "Demo en vivo" conserva el color del proyecto */
+.project-detail-actions a.main-link { color: var(--text); }
+
+/* Sub-bloques dentro de Trayectoria */
+.sub-block { margin-top: 40px; }
+.sub-heading { margin: 0 0 4px; }
+.support-row { grid-template-columns: 180px 1fr; }
+@media (max-width: 580px) { .support-row { grid-template-columns: 1fr; } }
+.cert-row { cursor: default; }
+a.cert-row { cursor: pointer; }
+.cert-ext { margin-left: 6px; color: var(--secondary); font-size: 12px; }
+/* Certificaciones: alinear títulos con el encabezado y con Trayectoria */
+.cert-row { padding-left: 0; padding-right: 0; border-radius: 8px; }
+.cert-row:hover { background: transparent; }
+.cert-row .company { margin-left: 0; }
+@media (max-width: 639px) {
+  .cert-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .cert-row .company { grid-column: 1; }
+  .cert-row .role { grid-column: 1; }
+  .cert-row .years { grid-column: 2; }
+}

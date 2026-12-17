@@ -113,7 +113,58 @@
       ],
       "demoUrl": "https://tickets-tic-demo.vercel.app",
       "siteUrl": null,
-      "repoUrl": "https://github.com/emersonrodriguez1455-lang/legumex_tickets_frontend"
+      "repoUrl": "https://github.com/emersonrodriguez1455-lang/legumex_tickets_frontend",
+      "caseStudy": {
+        "title": "Caso visual: el flujo real, paso a paso",
+        "intro": "Capturas de la demo con datos ficticios. Cada paso explica el problema que había en la operación, por qué el flujo se diseñó así para el colaborador y para el técnico de TIC, y cómo lo resuelve el sistema.",
+        "steps": [
+          {
+            "src": "/projects/flujos/tickets-crear-light.webp",
+            "srcDark": "/projects/flujos/tickets-crear-dark.webp",
+            "alt": "Formulario Crear ticket con título, descripción, categoría y prioridad",
+            "title": "El colaborador reporta la falla",
+            "problem": "Las fallas llegaban por llamada o en el pasillo, sin detalles, y el técnico tenía que volver a preguntar qué pasó.",
+            "decision": "Un formulario corto pide título, descripción, categoría y prioridad explicada en palabras simples («Molesta, pero puedes seguir trabajando»).",
+            "tech": "La interfaz envía el ticket a la API REST: entra como Abierto y se avisa por correo a los administradores del área."
+          },
+          {
+            "src": "/projects/flujos/tickets-detalle-light.webp",
+            "srcDark": "/projects/flujos/tickets-detalle-dark.webp",
+            "alt": "Detalle del ticket con historial, técnico asignado, adjuntos, seguimiento automático y botón de llamada por Teams",
+            "title": "El admin asigna y da seguimiento",
+            "problem": "Sin un responsable claro, los casos se quedaban sin atender o dos técnicos tomaban el mismo.",
+            "decision": "Cada ticket muestra quién lo tiene, la meta de primera respuesta según la prioridad y el historial de comentarios, cambios y adjuntos (captura de pantalla, foto de la etiqueta de inventario).",
+            "tech": "Solo un admin asigna; solo quien tiene el ticket puede escribir o cerrarlo. Si el solicitante no contesta, sale un recordatorio por correo y el ticket se cierra solo (se puede reabrir)."
+          },
+          {
+            "src": "/projects/flujos/tickets-chat-light.webp",
+            "srcDark": "/projects/flujos/tickets-chat-dark.webp",
+            "alt": "Pantalla de chat con todas las conversaciones de tickets y adjuntos",
+            "title": "Chat de soporte y llamada por Teams",
+            "problem": "Hay fallas que se explican mejor hablando, y el usuario no sabía en qué iba su caso.",
+            "decision": "Todas las conversaciones en una sola pantalla, con adjuntos. Desde el detalle, un botón llama por Microsoft Teams al usuario o al técnico sin buscar su contacto.",
+            "tech": "Cada conversación está ligada a su ticket; el botón de Teams abre un enlace directo de llamada con el correo de la persona."
+          },
+          {
+            "src": "/projects/flujos/tickets-metricas-light.webp",
+            "srcDark": "/projects/flujos/tickets-metricas-dark.webp",
+            "alt": "Métricas del área: tickets sin mover, sin dueño, primera respuesta y tiempo hasta el cierre",
+            "title": "Métricas para el área de TIC",
+            "problem": "No se sabía cuánto tardaba soporte en responder ni qué casos estaban olvidados.",
+            "decision": "Cuatro números que importan (sin mover, sin dueño, primera respuesta y tiempo hasta el cierre) y entradas contra cierres de los últimos 14 días.",
+            "tech": "Se calculan en el frontend a partir de los tickets cargados, sin endpoints extra, y se exportan a CSV."
+          },
+          {
+            "src": "/projects/flujos/tickets-usuarios-light.webp",
+            "srcDark": "/projects/flujos/tickets-usuarios-dark.webp",
+            "alt": "Gestión de usuarios con rol, tickets activos y activar o desactivar",
+            "title": "Usuarios y roles",
+            "problem": "Quien entra o sale de la empresa debe ganar o perder acceso sin que se borre su historial de tickets.",
+            "decision": "Lista con rol (Admin o Usuario) y carga de tickets activos; se activa o desactiva en lugar de eliminar, y un admin no puede desactivarse a sí mismo.",
+            "tech": "Gestión conectada a la API, con paginación y exportación a CSV."
+          }
+        ]
+      }
     },
     {
       "id": "formatos-tic",
@@ -178,7 +229,58 @@
       ],
       "demoUrl": "https://formatos-tic-demo.vercel.app",
       "siteUrl": null,
-      "repoUrl": "https://github.com/emersonrodriguez1455-lang/formatos-tic-demo"
+      "repoUrl": "https://github.com/emersonrodriguez1455-lang/formatos-tic-demo",
+      "caseStudy": {
+        "title": "Caso visual: el flujo real, paso a paso",
+        "intro": "Capturas de la demo con datos ficticios. Cada paso explica el problema que había con los formatos de papel, por qué el flujo se diseñó así para el colaborador y para el técnico de TIC, y cómo lo resuelve el sistema.",
+        "steps": [
+          {
+            "src": "/projects/flujos/formatos-inventario-light.webp",
+            "srcDark": "/projects/flujos/formatos-inventario-dark.webp",
+            "alt": "Catálogo de equipos con marca, características y estado Disponible o En posesión",
+            "title": "Inventario de equipos",
+            "problem": "El equipo de cómputo se controlaba en papel: no se sabía qué estaba disponible ni quién lo tenía.",
+            "decision": "Catálogo de equipos con marca, número de serie, características y estado (Disponible o En posesión), con búsqueda y filtros.",
+            "tech": "Marcas, departamentos, equipos y empleados son datos maestros que alimentan las actas desde la API Laravel; se exportan a CSV."
+          },
+          {
+            "src": "/projects/flujos/formatos-entrega-light.webp",
+            "srcDark": "/projects/flujos/formatos-entrega-dark.webp",
+            "alt": "Acta de entrega con colaborador, departamento, planta y equipo elegido del inventario",
+            "title": "Acta de entrega de equipo",
+            "problem": "Seis formatos de papel repetían los mismos datos y los documentos se perdían.",
+            "decision": "El acta reproduce la hoja física del departamento: al elegir al colaborador, el departamento y la fecha se llenan solos, y el equipo se escoge del inventario.",
+            "tech": "Selector con búsqueda, filas de equipo con observaciones y validación antes de guardar."
+          },
+          {
+            "src": "/projects/flujos/formatos-firma-light.webp",
+            "srcDark": "/projects/flujos/formatos-firma-dark.webp",
+            "alt": "Constancia y firmas: firma del colaborador y del encargado de TI dibujadas en pantalla",
+            "title": "Firmas digitales",
+            "problem": "Sin firma no hay responsable, y conseguir firmas en papel retrasaba cada entrega.",
+            "decision": "Firman en pantalla el colaborador que recibe y el encargado de TI: dibujando, subiendo una imagen o desde el registro histórico.",
+            "tech": "La firma se captura en un canvas y se guarda con el acta, junto a la cláusula de responsabilidad fija del formato."
+          },
+          {
+            "src": "/projects/flujos/formatos-historial-light.webp",
+            "srcDark": "/projects/flujos/formatos-historial-dark.webp",
+            "alt": "Historial de entregas con estado En posesión, Parcial o Devuelto y filtros",
+            "title": "Historial y estado del equipo",
+            "problem": "Saber si un equipo seguía con el usuario implicaba buscar hojas archivadas.",
+            "decision": "Historial de entregas con estado En posesión, Parcial o Devuelto, y filtros por planta, departamento y fechas.",
+            "tech": "Búsqueda y paginación; la devolución se registra por artículo, así una entrega puede quedar parcial."
+          },
+          {
+            "src": "/projects/flujos/formatos-acta-light.webp",
+            "srcDark": "/projects/flujos/formatos-acta-dark.webp",
+            "alt": "Detalle del acta con equipo entregado, registrar devolución y descargar PDF",
+            "title": "Acta lista para imprimir",
+            "problem": "TI necesita el original y Recursos Humanos una copia firmada.",
+            "decision": "El detalle muestra el acta completa con equipo, firmas y cláusula, y desde ahí se registra la devolución o se descarga el PDF.",
+            "tech": "El PDF se genera con los datos del acta, con el formato de 2 páginas: original para TI y copia para RRHH."
+          }
+        ]
+      }
     },
     {
       "id": "openmeld",
@@ -189,7 +291,7 @@
       "title": "OpenMeld",
       "shortRole": "En equipo · Deskathon 2026",
       "problem": "Crear prototipos funcionales rápidos a partir de lenguaje natural sin reinventar la rueda, integrando software de código abierto ya disponible en GitHub.",
-      "contribution": "Proyecto en equipo · Deskathon 2026. // TODO Emerson: confirmar tu aporte",
+      "contribution": "Proyecto en equipo de 4 en el Deskathon 2026.",
       "summary": "Describe tu idea y agentes reutilizan software open source de GitHub para entregar una app funcional.",
       "tags": [
         "Next.js",
@@ -214,7 +316,7 @@
         },
         {
           "title": "Mi rol",
-          "text": "Proyecto en equipo · Deskathon 2026. // TODO Emerson: confirmar tu aporte"
+          "text": "Proyecto en equipo de 4 en el Deskathon 2026."
         },
         {
           "title": "Estado",
@@ -242,7 +344,7 @@
       "shortRole": "Detección de roya de café para productores",
       "problem": "Pequeños y medianos caficultores de Guatemala que no pueden pagar un agrónomo necesitan una herramienta preventiva contra la roya y otras enfermedades de la hoja.",
       "contribution": "Definí la idea y las decisiones de producto (origen en hackathon y posterior evolución: landing informativa, app mobile-first PWA offline con modelo local ConvNeXt y segunda opinión en backend). Se construyó con ayuda de IA.",
-      "summary": "AgroAlerta AI empezó en el hackathon Build and Pitch y siguió como producto: una landing informativa sobre detección preventiva de roya del café en Guatemala y una app mobile-first que funciona sin señal, con inferencia en el teléfono (ConvNeXt) y una segunda opinión en el backend cuando hay conexión. Definí la idea y las decisiones de producto; se construyó con ayuda de IA.",
+      "summary": "AgroAlerta AI empezó en el hackathon Build and Pitch y siguió como producto: una landing informativa, ya publicada e indexada en Google, sobre detección preventiva de roya del café en Guatemala, y una app mobile-first que funciona sin señal, con inferencia en el teléfono (ConvNeXt) y una segunda opinión en el backend cuando hay conexión. Definí la idea y las decisiones de producto; se construyó con ayuda de IA.",
       "tags": [
         "Next.js",
         "PWA/offline",
@@ -262,7 +364,7 @@
         },
         {
           "title": "Landing informativa",
-          "text": "Landing en Next.js sobre detección preventiva de roya del café (y enfermedades como ojo de pardo y minador) en Guatemala, pensada para pequeños productores que no pueden pagar un agrónomo. Deja claro que es una herramienta de prevención, no una cura ni un reemplazo del técnico. Usa fotos reales de finca con licencia."
+          "text": "Landing en Next.js sobre detección preventiva de roya del café (y enfermedades como ojo de pardo y minador) en Guatemala, pensada para pequeños productores que no pueden pagar un agrónomo. Deja claro que es una herramienta de prevención, no una cura ni un reemplazo del técnico. Usa fotos reales de finca con licencia. Ya está publicada en producción e indexada en Google."
         },
         {
           "title": "App mobile-first y offline-first (PWA)",
@@ -391,8 +493,26 @@
     "education": "Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Ingeniería en Sistemas, Universidad Mariano Gálvez (inicio previsto 2027).",
     "supportPractice": {
       "title": "Soporte TI práctico",
-      "label": "Alistamiento y mantenimiento de estaciones de trabajo",
-      "text": "Limpieza y mantenimiento preventivo de hardware y software (limpieza interna, cambio de pasta térmica y limpieza de contactos de RAM), alistamiento de estaciones de trabajo, configuración de redes básicas, instalación y configuración de Windows, ofimática (Office) y antivirus, y diagnóstico de incidencias en equipos de usuario final y laboratorios."
+      "label": "Alistamiento y mantenimiento de equipos de cómputo",
+      "text": "Limpieza y mantenimiento preventivo de hardware y software (limpieza interna, cambio de pasta térmica y limpieza de contactos de RAM), alistamiento de equipos de cómputo de oficina, configuración de redes básicas, instalación y configuración de Windows, ofimática (Office) y antivirus, y diagnóstico de incidencias en equipos de usuario final y laboratorios.",
+      "items": [
+        {
+          "label": "Equipos de cómputo",
+          "text": "Alistamiento y mantenimiento preventivo de PC y laptops de oficina: limpieza interna, cambio de pasta térmica y limpieza de contactos de RAM."
+        },
+        {
+          "label": "Sistema y programas",
+          "text": "Instalación y configuración de Windows, Office y antivirus para dejar el equipo listo para el usuario."
+        },
+        {
+          "label": "Usuarios e incidencias",
+          "text": "Diagnóstico de fallas en equipos de usuario final y laboratorios; soporte a usuarios de 13 áreas en LEGUMEX."
+        },
+        {
+          "label": "Redes básicas",
+          "text": "Configuración de red básica para que el equipo quede conectado y funcionando."
+        }
+      ]
     }
   },
   "stack": [
@@ -411,10 +531,6 @@
     {
       "category": "Herramientas",
       "items": "Git, GitHub, Linux, Vercel, Render"
-    },
-    {
-      "category": "Soporte TI",
-      "items": "Mantenimiento preventivo de hardware y software, alistamiento de estaciones de trabajo, redes básicas, diagnóstico de incidencias, instalación y configuración de Windows, ofimática y antivirus"
     }
   ],
   "skills": {

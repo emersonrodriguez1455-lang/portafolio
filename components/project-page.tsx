@@ -5,6 +5,7 @@ import { Footer } from '@/components/sections'
 import { ProjectClose } from '@/components/project-close'
 import { BRAND, ProjectLogo } from '@/components/project-icons'
 import { ProjectVideo } from '@/components/project-video'
+import { ThemeImg } from '@/components/theme-img'
 
 export function ProjectPage({ p }: { p: ProjectView }) {
   const index = PROJECTS.findIndex((x) => x.id === p.id)
@@ -53,15 +54,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
               playsInline
             />
           ) : (
-            <img
-              src={p.img.light}
-              alt={p.img.alt}
-              width={1440}
-              height={900}
-              loading="eager"
-              decoding="async"
-              style={{ display: 'block', width: '100%', height: 'auto' }}
-            />
+            <ThemeImg light={p.img.light} dark={p.img.dark} alt={p.img.alt} width={1440} height={900} loading="eager" className="window-img" />
           )}
         </div>
 
@@ -80,6 +73,37 @@ export function ProjectPage({ p }: { p: ProjectView }) {
                 </li>
               ))}
             </ul>
+          </section>
+        )}
+
+        {/* Caso visual: capturas reales del flujo (solo proyectos que lo definen) */}
+        {p.caseStudy && p.caseStudy.steps.length > 0 && (
+          <section className="case-study" aria-labelledby="heading-caso-visual">
+            <h2 className="section-heading" id="heading-caso-visual">{p.caseStudy.title}</h2>
+            {p.caseStudy.intro && <p className="case-intro">{p.caseStudy.intro}</p>}
+            <ol className="case-steps">
+              {p.caseStudy.steps.map((s, i) => (
+                <li key={s.src} className="case-step">
+                  <figure className="window hairline case-shot">
+                    <ThemeImg light={s.src} dark={s.srcDark} alt={s.alt} width={1440} height={900} />
+                  </figure>
+                  <div className="case-text">
+                    <h3 className="case-title">
+                      <span className="case-num">{String(i + 1).padStart(2, '0')}</span>
+                      {s.title}
+                    </h3>
+                    <dl className="case-notes">
+                      <dt>Problema</dt>
+                      <dd>{s.problem}</dd>
+                      <dt>Por qué así</dt>
+                      <dd>{s.decision}</dd>
+                      <dt>Cómo</dt>
+                      <dd>{s.tech}</dd>
+                    </dl>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 

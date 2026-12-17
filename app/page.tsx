@@ -1,6 +1,7 @@
 import { Projects } from '@/components/projects'
 import {
   Hero,
+  SupportBlock,
   Stack,
   Trajectory,
   BlogSection,
@@ -16,6 +17,7 @@ export default function Home() {
       <div className="page-column">
         <main id="contenido" tabIndex={-1}>
           <Hero />
+          <SupportBlock />
           <Projects />
           <Stack />
           <Trajectory />

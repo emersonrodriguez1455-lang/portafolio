@@ -55,6 +55,14 @@ export type ProjectView = {
   og: string
   /** Capturas del sistema móvil (solo proyectos que las definen en content.json). */
   mobileShowcase?: MobileShowcase | null
+  /** Caso visual: capturas reales del flujo con problema, decisión y técnica. */
+  caseStudy?: CaseStudy | null
+}
+
+export type CaseStudy = {
+  title: string
+  intro?: string
+  steps: { src: string; srcDark?: string; alt: string; title: string; problem: string; decision: string; tech: string }[]
 }
 
 export type MobileShowcase = {
@@ -86,7 +94,7 @@ const EXTRA: Record<string, Extra> = {
     status: 'Presentado · LEGUMEX',
     live: true,
     chips: ['React', 'Vite', 'Tailwind CSS', 'API REST'],
-    img: { light: '/projects/tickets-tic-app.webp', alt: 'Bandeja de tickets del sistema de incidencias TIC' },
+    img: { light: '/projects/tickets-tic-light.webp', dark: '/projects/tickets-tic-dark.webp', alt: 'Bandeja de tickets del sistema de incidencias TIC' },
     amb: { light: '#4a7f2c' },
     flow: [
       ['Ticket', 'prioridad y adjuntos'],
@@ -102,7 +110,7 @@ const EXTRA: Record<string, Extra> = {
     status: 'En uso en el área de TIC',
     live: true,
     chips: ['React', 'Vite', 'Tailwind CSS', 'API Laravel'],
-    img: { light: '/projects/formatos-tic-app.webp', alt: 'Pantalla del sistema de formatos y actas de equipo' },
+    img: { light: '/projects/formatos-tic-light.webp', dark: '/projects/formatos-tic-dark.webp', alt: 'Pantalla Nueva Acta del sistema de formatos y actas de equipo' },
     amb: { light: '#4a7f2c' },
     flow: [
       ['Acta', 'entrega o devolución'],
@@ -199,6 +207,7 @@ export const PROJECTS: ProjectView[] = content.projects.map((p) => {
     technologies: p.technologies ?? [],
     og: `/og/proyectos/${p.id}.jpg`,
     mobileShowcase: (p as { mobileShowcase?: MobileShowcase }).mobileShowcase ?? null,
+    caseStudy: (p as { caseStudy?: CaseStudy }).caseStudy ?? null,
   }
 })
 

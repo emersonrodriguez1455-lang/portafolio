@@ -42,6 +42,28 @@ export function Hero() {
   )
 }
 
+/** 2. Soporte TI práctico (#soporte): visible justo después de la portada */
+type SupportItem = { label: string; text: string }
+export function SupportBlock() {
+  const sp = content.about.supportPractice as { title: string; label: string; text: string; items?: SupportItem[] } | undefined
+  if (!sp) return null
+  const items: SupportItem[] = sp.items && sp.items.length > 0 ? sp.items : [{ label: sp.label, text: sp.text }]
+  return (
+    <section className="section support-section" id="soporte" aria-labelledby="heading-soporte">
+      <h2 className="section-heading" id="heading-soporte">{sp.title}</h2>
+      <p className="support-lead">{sp.label}.</p>
+      <div className="mathias-list">
+        {items.map((it) => (
+          <div key={it.label} className="mathias-row support-row">
+            <span className="label">{it.label}</span>
+            <span className="value">{it.text}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 /** 3. Stack y herramientas (#stack) */
 export function Stack() {
   const stack = content.stack ?? [
@@ -113,18 +135,6 @@ export function Trajectory() {
         <p>{bio}</p>
         <p className="ai-line">{content.about.aiLine}</p>
       </div>
-
-      {content.about.supportPractice && (
-        <div className="sub-block" aria-labelledby="heading-soporte">
-          <h3 className="section-heading sub-heading" id="heading-soporte">{content.about.supportPractice.title}</h3>
-          <div className="mathias-list">
-            <div className="mathias-row support-row">
-              <span className="label">{content.about.supportPractice.label}</span>
-              <span className="value">{content.about.supportPractice.text}</span>
-            </div>
-          </div>
-        </div>
-      )}
 
       {CERTIFICATIONS.length > 0 && (
         <div className="sub-block" id="certificaciones" aria-labelledby="heading-certificaciones">

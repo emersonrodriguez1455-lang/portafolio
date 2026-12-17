@@ -5,12 +5,12 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { PROJECTS } from '@/lib/portfolio'
 import { ProjectLogo } from '@/components/project-icons'
+import { ThemeImg } from '@/components/theme-img'
 
 export function Projects() {
   const router = useRouter()
   const [active, setActive] = useState(0)
   const [lite, setLite] = useState(false)
-  const [isDark, setIsDark] = useState(false)
 
   useEffect(() => {
     const isGlobalLite = document.documentElement.classList.contains('lite')
@@ -19,23 +19,16 @@ export function Projects() {
       setLite(true)
     }
 
-    const checkTheme = () => {
-      const root = document.documentElement
-      setIsDark(root.classList.contains('theme-dark'))
-    }
-    checkTheme()
-
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach(m => {
-        if (m.attributeName === 'class') {
-          checkTheme()
-        }
-      })
-    })
-    observer.observe(document.documentElement, { attributes: true })
-
-    return () => observer.disconnect()
   }, [])
+
+  // Mantiene visible la pestaña activa en el selector (móvil), sin mover la página
+  useEffect(() => {
+    const tabs = document.querySelector<HTMLElement>('.project-tabs')
+    const tab = tabs?.querySelector<HTMLElement>('.project-tab.is-active')
+    if (!tabs || !tab) return
+    const left = tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2
+    tabs.scrollTo({ left: Math.max(0, left), behavior: 'smooth' })
+  }, [active])
 
   const toggleLite = () => {
     setLite(l => {
@@ -98,22 +91,13 @@ export function Projects() {
             if (isActive) {
               x = 0; rY = 0; scale = 1; opacity = 1;
             } else if (vOffset === -1) {
-              x = -62; rY = 10; scale = 0.92; opacity = 0.55;
+              x = -70; rY = 12; scale = 0.86; opacity = 0.1;
             } else if (vOffset === 1) {
-              x = 62; rY = -10; scale = 0.92; opacity = 0.55;
+              x = 70; rY = -12; scale = 0.86; opacity = 0.1;
             }
 
             const activeContent = (
-              <picture>
-                <img
-                  src={p.img.dark && isDark ? p.img.dark : p.img.light}
-                  alt={p.img.alt}
-                  width={1366}
-                  height={854}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
+              <ThemeImg light={p.img.light} dark={p.img.dark} alt={p.img.alt} width={1440} height={900} loading={isVisible ? 'eager' : 'lazy'} />
             )
 
             return (
@@ -162,96 +146,86 @@ export function Projects() {
         </div>
       </div>
 
-      <ul className="rows" role="tablist" aria-label="Proyectos de Emerson Sontay">
+      {/* Selector compacto: solo se lee el proyecto activo */}
+      <div className="project-tabs" role="tablist" aria-label="Proyectos de Emerson Sontay">
         {PROJECTS.map((p, idx) => {
           const isActive = idx === active
           return (
-            <li key={p.id} role="presentation">
-              <button
-                type="button"
-                role="tab"
-                id={`tab-${p.id}`}
-                aria-controls={`panel-${p.id}`}
-                aria-selected={isActive}
-                className={`row ${isActive ? 'is-active' : ''}`}
-                onClick={() => setActive(idx)}
-                style={{ ['--brand' as string]: p.swatch }}
-              >
-                <span className="swatch-icon" aria-hidden="true">
-                  <ProjectLogo id={p.id} />
-                </span>
-                <span className="company">{p.title}</span>
-                <span className="role">{p.shortRole}</span>
-                <span className="rule" aria-hidden="true" />
-                <span className="years">
-                  <span className="when">{p.year}</span>
-                  <svg
-                    className="external"
-                    viewBox="0 0 16 16"
-                    width="14"
-                    height="14"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 12 12 4M6 4h6v6" />
-                  </svg>
-                </span>
-              </button>
-
-              {isActive && (
-                <div
-                  id={`panel-${p.id}`}
-                  role="tabpanel"
-                  aria-labelledby={`tab-${p.id}`}
-                  className="project-detail"
-                  style={{ ['--brand' as string]: p.swatch }}
-                >
-                  <p className="project-detail-desc">{p.summary}</p>
-                  <dl className="project-detail-grid">
-                    {p.problem && (
-                      <>
-                        <dt>Problema</dt>
-                        <dd>{p.problem}</dd>
-                      </>
-                    )}
-                    {p.contribution && (
-                      <>
-                        <dt>Aporte</dt>
-                        <dd>{p.contribution}</dd>
-                      </>
-                    )}
-                    {p.chips.length > 0 && (
-                      <>
-                        <dt>Stack</dt>
-                        <dd>{p.chips.join(', ')}</dd>
-                      </>
-                    )}
-                  </dl>
-                  <div className="project-detail-actions">
-                    {p.demoUrl && (
-                      <a href={p.demoUrl} className="primary-link" target="_blank" rel="noopener noreferrer" style={{ padding: '0.5rem 1rem', textDecoration: 'none' }}>
-                        Demo en vivo ↗
-                      </a>
-                    )}
-                    <Link href={`/proyectos/${p.id}`} className="main-link">
-                      Ver detalle completo →
-                    </Link>
-                    {p.repoUrl && (
-                      <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">
-                        Código en GitHub ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-              )}
-            </li>
+            <button
+              key={p.id}
+              type="button"
+              role="tab"
+              id={`tab-${p.id}`}
+              aria-controls="panel-proyecto"
+              aria-selected={isActive}
+              className={`project-tab ${isActive ? 'is-active' : ''}`}
+              onClick={() => setActive(idx)}
+              style={{ ['--brand' as string]: p.swatch }}
+            >
+              <span className="swatch-icon" aria-hidden="true">
+                <ProjectLogo id={p.id} />
+              </span>
+              <span>{p.short}</span>
+            </button>
           )
         })}
-      </ul>
+      </div>
+
+      {(() => {
+        const p = PROJECTS[active]
+        return (
+          <div
+            key={p.id}
+            id="panel-proyecto"
+            role="tabpanel"
+            aria-labelledby={`tab-${p.id}`}
+            className="project-panel"
+            style={{ ['--brand' as string]: p.swatch }}
+          >
+            <div className="project-panel-head">
+              <h3 className="project-panel-title">{p.title}</h3>
+              <span className="project-panel-meta">{p.year}</span>
+            </div>
+            <p className="project-panel-role">{p.status}</p>
+            <p className="project-detail-desc">{p.summary}</p>
+            <dl className="project-detail-grid">
+              {p.problem && (
+                <>
+                  <dt>Problema</dt>
+                  <dd>{p.problem}</dd>
+                </>
+              )}
+              {p.contribution && (
+                <>
+                  <dt>Aporte</dt>
+                  <dd>{p.contribution}</dd>
+                </>
+              )}
+              {p.chips.length > 0 && (
+                <>
+                  <dt>Stack</dt>
+                  <dd>{p.chips.join(', ')}</dd>
+                </>
+              )}
+            </dl>
+            <div className="project-detail-actions">
+              {p.demoUrl && (
+                <a href={p.demoUrl} className="primary-link" target="_blank" rel="noopener noreferrer" style={{ padding: '0.5rem 1rem', textDecoration: 'none' }}>
+                  Demo en vivo ↗
+                </a>
+              )}
+              <Link href={`/proyectos/${p.id}`} className="main-link">
+                Ver detalle completo →
+              </Link>
+              {p.repoUrl && (
+                <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">
+                  Código en GitHub ↗
+                </a>
+              )}
+            </div>
+          </div>
+        )
+      })()}
     </section>
   )
 }

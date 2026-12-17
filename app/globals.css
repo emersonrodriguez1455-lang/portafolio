@@ -311,19 +311,25 @@ button {
 .row.is-active {
   background-color: var(--fill-selected);
 }
-.row .swatch, .row .proj-ic {
+.row .swatch-icon {
   flex: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--muted);
-  box-shadow: inset 0 0 0 1px var(--swatch-edge);
-  opacity: 0.55;
-  transition: background-color 0.45s var(--spring), opacity 0.45s var(--spring);
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  filter: grayscale(1);
+  opacity: 0.65;
+  transition: color 0.25s, opacity 0.25s, filter 0.25s;
 }
-.row:is(:hover, :focus-visible, .is-active) .swatch,
-.row:is(:hover, :focus-visible, .is-active) .proj-ic {
-  background: var(--swatch, var(--accent));
+.row .swatch-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.row:is(:hover, :focus-visible, .is-active) .swatch-icon {
+  color: var(--brand, var(--accent));
+  filter: none;
   opacity: 1;
 }
 .row.is-active .company {
@@ -744,4 +750,294 @@ button {
   font-size: 13px;
   color: var(--muted);
   font-family: var(--mono);
+}
+
+/* Showcase 3D Carousel */
+.showcase {
+  position: relative;
+  width: 100%;
+  perspective: 1200px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.showcase .carousel {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  height: min(52vh, 440px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+.showcase .card {
+  position: absolute;
+  width: 100%;
+  max-width: 700px;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s;
+  will-change: transform;
+  cursor: pointer;
+  background: var(--surface);
+}
+.showcase .card.is-active {
+  cursor: default;
+}
+.showcase .card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.showcase .lite-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.carousel-nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  z-index: 20;
+}
+.carousel-nav button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase .card {
+    transition: none !important;
+  }
+}
+@media (max-width: 639px) {
+  .row .role, .row .company {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    min-width: 0;
+  }
+}
+body, main {
+  padding-bottom: 96px;
+}
+
+
+@media (max-width: 639px) {
+  .showcase .card:not(.is-active) {
+    --mx: calc(var(--x) / 62 * 78) !important;
+    --mo: 0.35 !important;
+  }
+}
+:root {
+  --surface: #fdfdfd;
+}
+.theme-dark, .dark {
+  --surface: #1c1c1f;
+  --bg: #141416;
+}
+
+
+/* Dock Update */
+.dock {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(12px, env(safe-area-inset-bottom));
+  max-width: calc(100vw - 24px);
+  width: max-content;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border-radius: 9999px;
+  box-shadow: 0 4px 24px -6px rgba(0,0,0,0.1), 0 0 0 1px var(--line) inset;
+  padding: 8px;
+  gap: 8px;
+  
+}
+
+.dock-group {
+  display: flex;
+  gap: 4px;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+  margin: 0 4px;
+}
+
+.dock a, .dock button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  color: var(--muted);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+}
+
+.dock .glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  filter: grayscale(1);
+  transition: color 0.2s, filter 0.2s;
+}
+
+.dock a:hover, .dock button:hover,
+.dock a[aria-current="page"] {
+  color: var(--fg);
+  background: var(--fill-hover);
+}
+
+.dock a:hover .glyph, .dock button:hover .glyph,
+.dock a[aria-current="page"] .glyph {
+  color: var(--accent);
+  filter: none;
+}
+
+@media (max-width: 639px) {
+  .dock a, .dock button {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+  }
+  .dock .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+
+
+/* ===== Ajustes de verificación v2 (QA manual) ===== */
+/* Tokens: restaurar claro/oscuro también con prefers-color-scheme (el bloque anterior pisaba light-dark) */
+:root {
+  --bg: light-dark(#fdfdfd, #141416);
+  --surface: light-dark(#ffffff, #1c1c1f);
+  --fg: var(--text);
+}
+.theme-light { --bg: #fdfdfd; --surface: #ffffff; }
+.theme-dark, .dark { --bg: #141416; --surface: #1c1c1f; }
+
+/* Escaparate: más ancho que la columna para que las vecinas asomen; recorte sin scroll horizontal */
+.showcase {
+  overflow: clip;
+  width: auto;
+  margin-inline: calc(50% - min(50vw, 560px));
+  padding: 8px 0 0;
+  margin-bottom: 8px;
+}
+.showcase .carousel {
+  width: min(100% - 2 * var(--gutter), var(--column));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+.showcase .card {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  backface-visibility: hidden;
+}
+.showcase .card:not(.is-active) img { filter: grayscale(.35); }
+.showcase .lite-toggle {
+  top: 14px;
+  right: max(var(--gutter), calc(50% - var(--column) / 2));
+  transform: translateY(-100%) translateY(-6px);
+  font-family: var(--mono);
+  background: var(--surface);
+}
+.carousel-nav { margin-top: 12px; }
+.carousel-nav button { color: var(--text); }
+.carousel-nav svg { width: 18px; height: 18px; }
+.carousel-nav button:hover { background: var(--fill-hover); }
+
+/* Botón Demo en vivo: tinta con contraste según el color del proyecto */
+.project-detail-actions .primary-link {
+  background: var(--brand, var(--accent)) !important;
+  color: light-dark(#ffffff, #141416) !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+}
+
+/* Dock: superficie sólida coherente en ambos modos + sombra en capas */
+.dock { box-shadow: var(--shadow-float), 0 0 0 1px var(--hairline-dock) inset; }
+.dock a[aria-current="page"], .dock a:hover, .dock button:hover { color: var(--text); }
+
+/* Escritorio: que el dock no tape la fila activa al cargar */
+@media (min-width: 640px) {
+  .section { scroll-margin-top: 24px; }
+}
+
+/* Móvil: filas en dos líneas (título arriba, subtítulo debajo) sin truncar */
+@media (max-width: 639px) {
+  .row {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 2px;
+    align-items: start;
+    border-radius: 16px;
+  }
+  .row .swatch-icon { grid-row: 1 / span 2; margin-top: 1px; }
+  .row .company { margin-left: 0; grid-column: 2; white-space: normal; }
+  .row .role { margin-left: 0; grid-column: 2 / span 2; grid-row: 2; white-space: normal; overflow: visible; text-overflow: clip; }
+  .row .rule { display: none; }
+  .row .years { grid-column: 3; grid-row: 1; }
+  .showcase .card:not(.is-active) { --mo: 0.3 !important; }
+}
+
+/* QA v2b: escaparate más compacto en escritorio, flechas a los lados, toggle visible */
+@media (min-width: 640px) {
+  .showcase { --cw: min(100% - 2 * var(--gutter), 640px); padding-top: 4px; }
+  .showcase .carousel { width: var(--cw); }
+  .showcase .carousel-nav {
+    position: absolute; inset: 0; margin: 0; pointer-events: none;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-inline: max(8px, calc(50% - var(--cw) / 2 - 60px));
+  }
+  .showcase .carousel-nav button { pointer-events: auto; box-shadow: var(--shadow-float); }
+  .showcase .lite-toggle { top: 14px; right: calc(50% - var(--cw) / 2 + 10px); transform: none; }
+  #proyectos .section-heading { margin-bottom: 12px; }
+}
+@media (max-width: 639px) {
+  .showcase .lite-toggle { top: 16px; right: calc(var(--gutter) + 8px); transform: none; }
 }

@@ -86,7 +86,7 @@ const EXTRA: Record<string, Extra> = {
       ['Resuelto', 'métricas por área'],
     ],
     shortRole: 'Gestión de incidencias y soporte técnico',
-    swatch: '#4a7f2c',
+    swatch: 'light-dark(#2f6b3a, #5ab86b)',
     year: '2026',
   },
   'formatos-tic': {
@@ -102,7 +102,7 @@ const EXTRA: Record<string, Extra> = {
       ['PDF', 'historial y exportación'],
     ],
     shortRole: 'Control de activos y actas digitales de entrega',
-    swatch: '#4a7f2c',
+    swatch: 'light-dark(#2f6b3a, #5ab86b)',
     year: '2026',
   },
   openmeld: {
@@ -118,7 +118,7 @@ const EXTRA: Record<string, Extra> = {
       ['App', 'entrega de prototipo funcional'],
     ],
     shortRole: 'Agentes para reutilizar open source de GitHub',
-    swatch: '#525252',
+    swatch: 'light-dark(#18181b, #e4e4e7)',
     year: '2026',
   },
   'agroalerta-ai': {
@@ -134,7 +134,7 @@ const EXTRA: Record<string, Extra> = {
       ['Diagnóstico', 'segunda opinión en backend'],
     ],
     shortRole: 'Detección preventiva de roya de café para productores',
-    swatch: '#2f6b3a',
+    swatch: 'light-dark(#6f4528, #c79367)',
     year: '2026',
   },
   rastro: {
@@ -151,7 +151,7 @@ const EXTRA: Record<string, Extra> = {
       ['Galería', 'lo que capturas'],
     ],
     shortRole: 'Mapa interactivo de exploración urbana a pie',
-    swatch: '#d99a62',
+    swatch: 'light-dark(#2b5b84, #70ade3)',
     year: '2026',
   },
 }

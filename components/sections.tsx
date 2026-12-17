@@ -67,9 +67,17 @@ export function Stack() {
 }
 
 /** 4. Trayectoria + Sobre mí (#trayectoria) */
+import { TrajectoryIcons } from '@/components/project-icons'
+
 export function Trajectory() {
   const traj = content.about.trajectory ?? []
   const [bio] = content.about.paragraphs
+
+  const customSwatches: Record<string, string> = {
+    'Agroindustria LEGUMEX': 'light-dark(#2f6b3a, #5ab86b)',
+    'Liceo Cristiano Hispanoamericano': 'light-dark(#6b4f9a, #a98be0)',
+    'Universidad Mariano Gálvez': 'light-dark(#1f4e8c, #7fa9e6)',
+  }
 
   return (
     <section className="section" id="trayectoria" aria-labelledby="heading-trayectoria">
@@ -81,12 +89,14 @@ export function Trajectory() {
             key={i}
             className="row"
             tabIndex={0}
-            style={{ cursor: 'default', ['--swatch' as string]: item.swatch || 'var(--accent)' }}
+            style={{ cursor: 'default', ['--brand' as string]: customSwatches[item.company] || item.swatch || 'var(--accent)' }}
           >
             <span
-              className="swatch"
+              className="swatch-icon"
               aria-hidden="true"
-            />
+            >
+              {TrajectoryIcons[item.company] || <span className="swatch" />}
+            </span>
             <span className="company">{item.company}</span>
             <span className="role">{item.role}</span>
             <span className="rule" aria-hidden="true" />

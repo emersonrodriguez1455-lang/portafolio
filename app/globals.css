@@ -279,6 +279,14 @@ button {
 .window:not(.is-dimmed) img {
   filter: none;
 }
+/* Páginas de detalle: la ventana con imagen toma la proporción real de la captura (evita franja vacía) */
+.window.window-image {
+  aspect-ratio: auto;
+}
+.window.window-image img {
+  height: auto;
+  object-fit: contain;
+}
 
 .rows {
   list-style: none;

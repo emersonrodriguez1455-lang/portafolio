@@ -44,7 +44,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
         </header>
 
         {/* Ventana visual del proyecto */}
-        <div className="window hairline" style={{ marginBottom: 32 }}>
+        <div className={`window hairline${p.video ? '' : ' window-image'}`} style={{ marginBottom: 32 }}>
           {p.video ? (
             <ProjectVideo
               src={p.video.src}

@@ -53,6 +53,14 @@ export type ProjectView = {
   technologies: string[]
   /** Imagen 1200×630 para compartir (Open Graph). */
   og: string
+  /** Capturas del sistema móvil (solo proyectos que las definen en content.json). */
+  mobileShowcase?: MobileShowcase | null
+}
+
+export type MobileShowcase = {
+  title: string
+  intro?: string
+  screens: { src: string; alt: string; caption: string }[]
 }
 
 /** Ruta de la página propia de un proyecto. */
@@ -190,6 +198,7 @@ export const PROJECTS: ProjectView[] = content.projects.map((p) => {
     fullTitle: p.title,
     technologies: p.technologies ?? [],
     og: `/og/proyectos/${p.id}.jpg`,
+    mobileShowcase: (p as { mobileShowcase?: MobileShowcase }).mobileShowcase ?? null,
   }
 })
 

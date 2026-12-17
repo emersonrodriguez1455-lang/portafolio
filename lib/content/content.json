@@ -2,8 +2,8 @@
   "site": {
     "name": "Emerson Sontay",
     "fullName": "Emerson Gerardo Sontay Rodríguez",
-    "role": "Desarrollador Backend",
-    "headline": "Desarrollador Backend | Node.js, Express, SQL, APIs REST · También React",
+    "role": "Soporte TI y Desarrollo Web",
+    "headline": "Soporte TI y Desarrollo Web | Node.js, SQL, React",
     "location": "Chimaltenango, Guatemala",
     "email": "emersonrodriguez1455@gmail.com",
     "whatsappUrl": "https://wa.me/50254394463",
@@ -39,13 +39,13 @@
   ],
   "hero": {
     "greeting": "Emerson Sontay",
-    "title": "Desarrollador Backend",
+    "title": "Soporte TI y Desarrollo Web",
     "focus": [
       "Node.js",
       "Express",
       "SQL"
     ],
-    "summary": "Construyo APIs, bases de datos y sistemas web con Node.js, Express y SQL, y brindo soporte técnico TI. Chimaltenango, Guatemala."
+    "summary": "Brindo soporte técnico TI y desarrollo sistemas web con Node.js, SQL y React. Chimaltenango, Guatemala."
   },
   "projectsIntro": "Proyectos reales y participaciones en hackathons, con foco en backend, arquitectura web y resolución de problemas.",
   "projects": [
@@ -286,7 +286,28 @@
       ],
       "demoUrl": null,
       "siteUrl": null,
-      "repoUrl": "https://github.com/emersonrodriguez1455-lang/buildAndPitch"
+      "repoUrl": "https://github.com/emersonrodriguez1455-lang/buildAndPitch",
+      "mobileShowcase": {
+        "title": "Sistema móvil",
+        "intro": "App móvil (PWA) que funciona en el campo sin señal: escaneo de la hoja, análisis en el dispositivo y resultado con recomendaciones.",
+        "screens": [
+          {
+            "src": "/projects/agroalerta-mobile-1.webp",
+            "alt": "Pantalla de inicio de la app móvil de AgroAlerta AI con el botón Escanear una hoja",
+            "caption": "Inicio · escanear una hoja"
+          },
+          {
+            "src": "/projects/agroalerta-mobile-2.webp",
+            "alt": "Resultado del análisis en la app móvil de AgroAlerta AI: roya, nivel de certeza y qué hacer hoy",
+            "caption": "Resultado · roya y nivel de certeza"
+          },
+          {
+            "src": "/projects/agroalerta-mobile-3.webp",
+            "alt": "Parte inferior del resultado en la app móvil de AgroAlerta AI: guardar en mi parcela, escuchar consejos y aviso para acudir a un experto",
+            "caption": "Seguimiento · guardar en parcela y aviso a experto"
+          }
+        ]
+      }
     },
     {
       "id": "rastro",
@@ -341,7 +362,7 @@
   "about": {
     "title": "Trayectoria y Sobre mí",
     "paragraphs": [
-      "Soy desarrollador enfocado en backend: diseño y construyo APIs REST, modelos de datos y aplicaciones web con Node.js, Express y bases de datos relacionales (PostgreSQL, MySQL). Tengo práctica real en frontend con React y en soporte de TI (práctica profesional en LEGUMEX), y abordo cada proyecto entendiendo el problema de principio a fin."
+      "Me enfoco en soporte técnico TI y desarrollo de sistemas web con lógica clara, bases de datos SQL y APIs con Node.js y Express. Tengo experiencia práctica en soporte a usuarios y sistemas internos en LEGUMEX, y abordo cada proyecto entendiendo el problema de principio a fin."
     ],
     "aiLine": "Uso IA como apoyo y reviso y pruebo todo lo que entrego.",
     "trajectory": [
@@ -370,8 +391,8 @@
     "education": "Bachillerato Industrial y Perito en Computación, Liceo Cristiano Hispanoamericano, Chimaltenango, 2026. Ingeniería en Sistemas, Universidad Mariano Gálvez (inicio previsto 2027).",
     "supportPractice": {
       "title": "Soporte TI práctico",
-      "label": "Equipos de laboratorio y mantenimiento personal",
-      "text": "Mantenimiento preventivo y limpieza interna (cambio de pasta térmica, limpieza de ranuras de memoria RAM con limpiador de contactos), instalación y optimización de Windows y otros sistemas operativos, paquetería de Office y antivirus en PCs de laboratorios escolares, equipos propios y de conocidos."
+      "label": "Alistamiento y mantenimiento de estaciones de trabajo",
+      "text": "Limpieza y mantenimiento preventivo de hardware y software (limpieza interna, cambio de pasta térmica y limpieza de contactos de RAM), alistamiento de estaciones de trabajo, configuración de redes básicas, instalación y configuración de Windows, ofimática (Office) y antivirus, y diagnóstico de incidencias en equipos de usuario final y laboratorios."
     }
   },
   "stack": [
@@ -393,7 +414,7 @@
     },
     {
       "category": "Soporte TI",
-      "items": "Mantenimiento preventivo, instalación de Windows/SO, Office y antivirus, diagnóstico y mesa de ayuda"
+      "items": "Mantenimiento preventivo de hardware y software, alistamiento de estaciones de trabajo, redes básicas, diagnóstico de incidencias, instalación y configuración de Windows, ofimática y antivirus"
     }
   ],
   "skills": {
@@ -451,7 +472,7 @@
     },
     {
       "title": "Cisco Networking Academy",
-      "issuer": "Redes y soporte TI",
+      "issuer": "Fundamentos de redes",
       "status": "En curso"
     }
   ]

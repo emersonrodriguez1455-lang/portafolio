@@ -1297,3 +1297,32 @@ a.cert-row { cursor: pointer; }
   .cert-row .role { grid-column: 1; }
   .cert-row .years { grid-column: 2; }
 }
+
+/* ===== Pasada 6: vitrina del sistema móvil (marcos de teléfono en CSS puro) ===== */
+.mobile-showcase { margin: 0 0 40px; }
+.mobile-showcase .section-heading { margin-bottom: 8px; }
+.mobile-showcase-intro { margin: 0 0 20px; font-size: 15px; line-height: 24px; color: var(--secondary); max-width: 600px; }
+.phone-row {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+}
+.phone-item { min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.phone-frame {
+  margin: 0; width: 100%; max-width: 210px;
+  padding: 6px; border-radius: 28px;
+  background: light-dark(#1c1c1e, #2a2a2d);
+  border: 1px solid light-dark(#1c1c1e, #3a3a3e);
+  box-shadow: var(--shadow-window);
+}
+.phone-frame img { display: block; width: 100%; height: auto; border-radius: 22px; aspect-ratio: 585 / 1266; object-fit: cover; object-position: top; }
+.phone-caption { margin: 12px 0 0; font-size: 13px; line-height: 18px; color: var(--secondary); text-align: center; }
+@media (max-width: 639px) {
+  .phone-row {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 4px 2px 8px; margin: 0 -2px;
+    scrollbar-width: none;
+  }
+  .phone-row::-webkit-scrollbar { display: none; }
+  .phone-item { flex: 0 0 62%; scroll-snap-align: center; }
+  .phone-frame { max-width: none; }
+}

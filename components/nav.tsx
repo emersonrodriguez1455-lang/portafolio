@@ -63,26 +63,34 @@ export function Nav({ current }: NavProps = {}) {
   }, [isDark])
 
   useEffect(() => {
-    if (!isHome || current || isProjectPage) return
+    // current solo fija el estado inicial; en el inicio el observador sigue la seccion visible.
+    if (!isHome || isProjectPage) return
     const sections = ['inicio', 'proyectos', 'trayectoria', 'blog', 'contacto']
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id)
-          }
-        })
-      },
-      { rootMargin: '-20% 0px -60% 0px' }
-    )
-
-    sections.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-
-    return () => observer.disconnect()
+    let raf = 0
+    // Sección activa = la última cuyo inicio ya pasó la línea de lectura (35 % del alto visible).
+    // Arriba del todo siempre es Inicio; al final de la página, Contacto.
+    const update = () => {
+      raf = 0
+      const doc = document.documentElement
+      if (window.scrollY < 40) { setActive('inicio'); return }
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) { setActive('contacto'); return }
+      const line = window.scrollY + window.innerHeight * 0.35
+      let currentId = 'inicio'
+      for (const id of sections) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top + window.scrollY <= line) currentId = id
+      }
+      setActive(currentId)
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [isHome, current, isProjectPage])
 
   useEffect(() => {

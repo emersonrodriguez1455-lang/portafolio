@@ -65,6 +65,24 @@ export function ProjectPage({ p }: { p: ProjectView }) {
           )}
         </div>
 
+        {/* Sistema móvil (solo si el proyecto define capturas móviles) */}
+        {p.mobileShowcase && p.mobileShowcase.screens.length > 0 && (
+          <section className="mobile-showcase" aria-labelledby="heading-sistema-movil">
+            <h2 className="section-heading" id="heading-sistema-movil">{p.mobileShowcase.title}</h2>
+            {p.mobileShowcase.intro && <p className="mobile-showcase-intro">{p.mobileShowcase.intro}</p>}
+            <ul className="phone-row" aria-label="Pantallas del sistema móvil">
+              {p.mobileShowcase.screens.map((s) => (
+                <li key={s.src} className="phone-item">
+                  <figure className="phone-frame">
+                    <img src={s.src} alt={s.alt} width={585} height={1266} loading="lazy" decoding="async" />
+                  </figure>
+                  <p className="phone-caption">{s.caption}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Acciones principales y stack (Problema / Aporte / Stack con hairlines) */}
         <div style={{ marginBottom: 36, display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <dl className="project-detail-grid" style={{ marginBottom: '16px' }}>

@@ -55,6 +55,9 @@ export type ProjectView = {
   og: string
   /** Capturas del sistema móvil (solo proyectos que las definen en content.json). */
   mobileShowcase?: MobileShowcase | null
+  /** Enlaces propios de AgroAlerta AI: landing publicada y descarga del APK. */
+  landingUrl?: string | null
+  apkUrl?: string | null
   /** Caso visual: capturas reales del flujo con problema, decisión y técnica. */
   caseStudy?: CaseStudy | null
 }
@@ -105,6 +108,23 @@ const EXTRA: Record<string, Extra> = {
     swatch: 'light-dark(#2f6b3a, #5ab86b)',
     year: '2026',
   },
+  'soporte-ti': {
+    short: 'Soporte TI',
+    status: 'Práctica, proyecto escolar y freelance',
+    live: false,
+    chips: ['Mantenimiento preventivo', 'Windows y Office', 'Atención a usuarios', 'Inventario'],
+    img: { light: '/projects/soporte-ti-light.webp', dark: '/projects/soporte-ti-dark.webp', alt: 'Resumen visual del soporte TI de Emerson: LEGUMEX, laboratorio del Liceo, Ferretería JEED y equipos personales' },
+    amb: { light: '#2b6a78' },
+    flow: [
+      ['Reporta', 'el usuario describe la falla'],
+      ['Diagnóstico', 'hardware o software'],
+      ['Solución', 'mantenimiento o instalación'],
+      ['Entrega', 'equipo listo y explicado'],
+    ],
+    shortRole: 'Mantenimiento, diagnóstico y atención a usuarios',
+    swatch: 'light-dark(#2b6a78, #6fc0cf)',
+    year: '2026',
+  },
   'formatos-tic': {
     short: 'Formatos TIC',
     status: 'En uso en el área de TIC',
@@ -141,13 +161,13 @@ const EXTRA: Record<string, Extra> = {
     short: 'AgroAlerta AI',
     status: 'Build and Pitch · Evolución de producto',
     live: false,
-    chips: ['Next.js', 'TypeScript', 'PWA/offline', 'ConvNeXt'],
-    img: { light: '/projects/agroalerta-ai.webp', alt: 'Landing de producción de AgroAlerta AI' },
+    chips: ['Next.js', 'Android APK', '100 % offline', 'ConvNeXt (ONNX)'],
+    img: { light: '/projects/agroalerta-landing-v2.webp', alt: 'Landing publicada de AgroAlerta AI' },
     amb: { light: '#2f6b3a' },
     flow: [
       ['Escaneo', 'hoja de café en dispositivo'],
       ['ConvNeXt', 'modelo local sin señal'],
-      ['Diagnóstico', 'segunda opinión en backend'],
+      ['Diagnóstico', 'resultado en el teléfono'],
     ],
     shortRole: 'Detección preventiva de roya de café para productores',
     swatch: 'light-dark(#6f4528, #c79367)',
@@ -207,6 +227,8 @@ export const PROJECTS: ProjectView[] = content.projects.map((p) => {
     technologies: p.technologies ?? [],
     og: `/og/proyectos/${p.id}.jpg`,
     mobileShowcase: (p as { mobileShowcase?: MobileShowcase }).mobileShowcase ?? null,
+    landingUrl: (p as { landingUrl?: string }).landingUrl ?? null,
+    apkUrl: (p as { apkUrl?: string }).apkUrl ?? null,
     caseStudy: (p as { caseStudy?: CaseStudy }).caseStudy ?? null,
   }
 })

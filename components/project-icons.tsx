@@ -12,6 +12,7 @@ const svgProps = {
 // BRAND colors exported to be used elsewhere
 export const BRAND: Record<string, string> = {
   'tickets-tic': 'light-dark(#2f6b3a, #5ab86b)',
+  'soporte-ti': 'light-dark(#2b6a78, #6fc0cf)',
   'formatos-tic': 'light-dark(#2f6b3a, #5ab86b)',
   'openmeld': 'light-dark(#18181b, #e4e4e7)',
   'agroalerta-ai': 'light-dark(#6f4528, #c79367)',
@@ -20,6 +21,7 @@ export const BRAND: Record<string, string> = {
 
 export const LOGOS: Record<string, string> = {
   'tickets-tic': '/logos/legumex.png',
+  'soporte-ti': '/logos/soporte-ti.svg',
   'formatos-tic': '/logos/legumex.png',
   'Agroindustria LEGUMEX': '/logos/legumex.png',
   'openmeld': '/logos/openmeld.svg',
@@ -35,6 +37,8 @@ export function ProjectLogo({ id, size = 20 }: { id: string; size?: number }) {
   let dataLogo = id
   if (id === 'tickets-tic' || id === 'formatos-tic' || id === 'Agroindustria LEGUMEX') {
     dataLogo = 'legumex'
+  } else if (id === 'soporte-ti') {
+    dataLogo = 'soporte'
   } else if (id === 'agroalerta-ai') {
     dataLogo = 'agroalerta'
   }

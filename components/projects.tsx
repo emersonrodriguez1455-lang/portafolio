@@ -214,15 +214,26 @@ export function Projects() {
                   Demo en vivo ↗
                 </a>
               )}
-              <Link href={`/proyectos/${p.id}`} className="main-link">
-                Ver detalle completo →
+              <Link href={`/proyectos/${p.id}`} className="main-link detail-cta">
+                Ver caso completo <span aria-hidden="true">→</span>
               </Link>
               {p.repoUrl && (
                 <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">
                   Código en GitHub ↗
                 </a>
               )}
+              {p.landingUrl && (
+                <a href={p.landingUrl} target="_blank" rel="noopener noreferrer">
+                  Ver landing ↗
+                </a>
+              )}
+              {p.apkUrl && (
+                <a href={p.apkUrl} className="apk-link">
+                  Descargar APK ↓
+                </a>
+              )}
             </div>
+            <p className="detail-hint">Tocá la imagen o «Ver caso completo» para abrir el detalle del proyecto.</p>
           </div>
         )
       })()}

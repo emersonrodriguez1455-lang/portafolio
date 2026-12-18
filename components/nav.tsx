@@ -27,6 +27,7 @@ function MoonIcon() { return <IconBase><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-
 
 const PROJECTS = [
   { id: 'tickets-tic', label: 'Tickets' },
+  { id: 'soporte-ti', label: 'Soporte TI' },
   { id: 'formatos-tic', label: 'Formatos' },
   { id: 'openmeld', label: 'OpenMeld' },
   { id: 'agroalerta-ai', label: 'AgroAlerta' },

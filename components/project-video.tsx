@@ -116,9 +116,11 @@ export function ProjectVideo({
         autoPlay={autoPlay}
         muted={muted}
         loop={loop}
-        playsInline={playsInline}
+        playsInline={playsInline ?? true}
+        {...({ 'webkit-playsinline': 'true' } as Record<string, string>)}
+        disablePictureInPicture
         preload="metadata"
-        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        className="project-video-el"
       />
       
       <div 

@@ -45,7 +45,8 @@ export function ProjectPage({ p }: { p: ProjectView }) {
         </header>
 
         {/* Ventana visual del proyecto */}
-        <div className={`window hairline${p.video ? '' : ' window-image'}`} style={{ marginBottom: 32 }}>
+        <div className={`media-stage${p.video ? ' is-video' : ''}`}>
+        <div className={`window hairline${p.video ? '' : ' window-image'}`}>
           {p.video ? (
             <ProjectVideo
               src={p.video.src}
@@ -56,6 +57,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
           ) : (
             <ThemeImg light={p.img.light} dark={p.img.dark} alt={p.img.alt} width={1440} height={900} loading="eager" className="window-img" />
           )}
+        </div>
         </div>
 
         {/* Sistema móvil (solo si el proyecto define capturas móviles) */}
@@ -150,6 +152,31 @@ export function ProjectPage({ p }: { p: ProjectView }) {
                 }}
               >
                 Demo en vivo ↗
+              </a>
+            )}
+            {p.landingUrl && (
+              <a href={p.landingUrl} target="_blank" rel="noopener noreferrer" className="pill" style={{ padding: '8px 16px', minHeight: 44 }}>
+                Ver landing ↗
+              </a>
+            )}
+            {p.apkUrl && (
+              <a
+                href={p.apkUrl}
+                style={{
+                  background: brandColor,
+                  color: 'light-dark(#fff, #141416)',
+                  padding: '8px 16px',
+                  minHeight: 44,
+                  borderRadius: '9999px',
+                  textDecoration: 'none',
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                }}
+              >
+                Descargar APK ↓
               </a>
             )}
             {p.repoUrl && (

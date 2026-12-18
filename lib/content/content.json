@@ -167,6 +167,60 @@
       }
     },
     {
+      "id": "soporte-ti",
+      "image": {
+        "src": "/projects/soporte-ti-light.webp",
+        "alt": "Resumen visual del soporte TI de Emerson: LEGUMEX, laboratorio del Liceo, Ferretería JEED y equipos personales"
+      },
+      "title": "Soporte TI",
+      "shortRole": "Mantenimiento, diagnóstico y atención a usuarios",
+      "problem": "En oficinas, comercios y laboratorios los equipos fallan por polvo, hardware o software, y el usuario necesita que alguien diagnostique, explique con claridad y deje el equipo funcionando.",
+      "contribution": "Hice inventario, mantenimiento preventivo, instalación de Windows y programas, y atención a usuarios. En LEGUMEX también construí las interfaces de los sistemas internos de tickets e inventario.",
+      "summary": "Mi experiencia en soporte técnico empezó con el mantenimiento de equipos propios y creció en mi práctica en LEGUMEX, donde atendí a usuarios de 13 áreas. También di mantenimiento preventivo al laboratorio de informática del Liceo y soporte freelance en Ferretería y Herramientas JEED.",
+      "tags": [
+        "Mantenimiento preventivo",
+        "Windows y Office",
+        "Atención a usuarios",
+        "Inventario"
+      ],
+      "status": "Práctica, proyecto escolar y freelance",
+      "year": "2026",
+      "swatch": "#2b6a78",
+      "video": {
+        "show": false
+      },
+      "sections": [
+        {
+          "title": "Cómo empecé",
+          "text": "Mi camino en soporte técnico empezó de forma autodidacta con mis propios equipos: abrí computadoras, reconecté memorias RAM, cambié cables, revisé los programas que arrancaban con el sistema y reinstalé Windows cuando el equipo ya no respondía bien."
+        },
+        {
+          "title": "Práctica en LEGUMEX",
+          "text": "En mi práctica profesional supervisada de soporte técnico y programación en Agroindustria LEGUMEX (agosto a septiembre de 2026) atendí a usuarios de 13 áreas: entregas y devoluciones de equipo, diagnóstico de fallas y mantenimiento preventivo. Levanté el inventario de los equipos de las oficinas con un script en PowerShell que recopilaba la serie, el nombre y otros datos de cada PC. Además, construí las interfaces de dos sistemas internos de TIC: el de tickets y el de formatos e inventario de equipos."
+        },
+        {
+          "title": "Laboratorio del Liceo",
+          "text": "En un proyecto escolar en equipo en el Liceo Cristiano Hispanoamericano hicimos el mantenimiento preventivo de 10 computadoras del laboratorio de informática: limpieza interna de polvo, ventiladores y disipadores, teclados y monitores; cambio de pasta térmica; y limpieza de contactos de memorias RAM y ranuras con borrador y limpiador de contactos. Después instalamos Windows y configuramos Office, AutoCAD, antivirus y un compresor de archivos."
+        },
+        {
+          "title": "Soporte freelance en JEED",
+          "text": "En octubre de 2026 brindé soporte técnico y mantenimiento preventivo a las computadoras de Ferretería y Herramientas JEED, en Chimaltenango, y atendí al personal de la tienda. Cuento con una carta de recomendación de ese trabajo."
+        },
+        {
+          "title": "Equipos personales",
+          "text": "Con mis propios equipos aprendí a diagnosticar y corregir fallas: reconexión de memorias RAM, cambio de cables, detección de programas sospechosos en el inicio con el administrador de tareas y reinstalación de Windows. También hago mantenimiento preventivo y optimizo equipos de bajos recursos."
+        },
+        {
+          "title": "Lo que sigo aprendiendo",
+          "text": "Curso el Certificado Profesional de Soporte de TI de Microsoft en Coursera y los fundamentos de redes en Cisco Networking Academy, ambos en curso. Mi plan es seguir profundizando en soporte y redes mientras avanzo hacia el desarrollo."
+        }
+      ],
+      "technologies": [],
+      "demoUrl": null,
+      "siteUrl": null,
+      "repoUrl": null
+    },
+    {
       "id": "formatos-tic",
       "image": {
         "src": "/projects/formatos-tic-app.webp",
@@ -337,19 +391,19 @@
     {
       "id": "agroalerta-ai",
       "image": {
-        "src": "/projects/agroalerta-ai.webp",
-        "alt": "Hero de la landing de producción de AgroAlerta AI"
+        "src": "/projects/agroalerta-landing-v2.webp",
+        "alt": "Landing publicada de AgroAlerta AI: hojas de café y el mensaje «AgroAlerta te ayuda a ver la roya a tiempo»"
       },
       "title": "AgroAlerta AI",
       "shortRole": "Detección de roya de café para productores",
       "problem": "Pequeños y medianos caficultores de Guatemala que no pueden pagar un agrónomo necesitan una herramienta preventiva contra la roya y otras enfermedades de la hoja.",
-      "contribution": "Definí la idea y las decisiones de producto (origen en hackathon y posterior evolución: landing informativa, app mobile-first PWA offline con modelo local ConvNeXt y segunda opinión en backend). Se construyó con ayuda de IA.",
-      "summary": "AgroAlerta AI empezó en el hackathon Build and Pitch y siguió como producto: una landing informativa, ya publicada e indexada en Google, sobre detección preventiva de roya del café en Guatemala, y una app mobile-first que funciona sin señal, con inferencia en el teléfono (ConvNeXt) y una segunda opinión en el backend cuando hay conexión. Definí la idea y las decisiones de producto; se construyó con ayuda de IA.",
+      "contribution": "Definí la idea y las decisiones de producto (origen en hackathon y posterior evolución: landing informativa y app Android 100 % offline con modelo local ConvNeXt). Se construyó con ayuda de IA.",
+      "summary": "AgroAlerta AI empezó en el hackathon Build and Pitch y siguió como producto: una landing informativa, ya publicada e indexada en Google, sobre detección preventiva de roya del café en Guatemala, y una app Android (APK) que funciona 100 % offline, con inferencia local en el teléfono (ConvNeXt en ONNX) y opción de un modelo mejorado. Definí la idea y las decisiones de producto; se construyó con ayuda de IA.",
       "tags": [
         "Next.js",
-        "PWA/offline",
-        "ConvNeXt",
-        "Backend"
+        "Android APK",
+        "100 % offline",
+        "ConvNeXt (ONNX)"
       ],
       "status": "Build and Pitch 2026",
       "year": "2026",
@@ -367,12 +421,12 @@
           "text": "Landing en Next.js sobre detección preventiva de roya del café (y enfermedades como ojo de pardo y minador) en Guatemala, pensada para pequeños productores que no pueden pagar un agrónomo. Deja claro que es una herramienta de prevención, no una cura ni un reemplazo del técnico. Usa fotos reales de finca con licencia. Ya está publicada en producción e indexada en Google."
         },
         {
-          "title": "App mobile-first y offline-first (PWA)",
-          "text": "Escaneo de la hoja, resultado con nivel de certeza, recomendaciones prácticas de manejo y registro organizado por finca y parcela. Funciona en el campo sin señal de internet."
+          "title": "App Android 100 % offline",
+          "text": "Aplicación Android instalable (APK), pensada para el celular: escaneo de la hoja, resultado con nivel de certeza, recomendaciones prácticas de manejo y registro organizado por finca y parcela. Funciona en el campo sin señal de internet, porque todo el análisis ocurre en el teléfono."
         },
         {
           "title": "Arquitectura de inferencia",
-          "text": "Inferencia en el dispositivo con ConvNeXt (modelo completo comprimido de ~50 MB para teléfonos con 6 GB+ de RAM, o modelo liviano de ~4–5 MB destilado para teléfonos con menos recursos, seleccionado al instalar) y segunda opinión en el backend cuando se detecta conexión."
+          "text": "Inferencia local en el teléfono con ConvNeXt exportado a ONNX: la app trae un modelo incluido y ofrece un modelo mejorado como opción. No depende de conexión para dar el diagnóstico."
         },
         {
           "title": "Mi rol y desarrollo",
@@ -390,26 +444,28 @@
       "siteUrl": null,
       "repoUrl": "https://github.com/emersonrodriguez1455-lang/buildAndPitch",
       "mobileShowcase": {
-        "title": "Sistema móvil",
-        "intro": "App móvil (PWA) que funciona en el campo sin señal: escaneo de la hoja, análisis en el dispositivo y resultado con recomendaciones.",
+        "title": "App móvil 100 % offline",
+        "intro": "App Android (APK) que funciona en el campo sin señal: escaneo de la hoja, análisis en el teléfono y resultado con recomendaciones.",
         "screens": [
           {
-            "src": "/projects/agroalerta-mobile-1.webp",
-            "alt": "Pantalla de inicio de la app móvil de AgroAlerta AI con el botón Escanear una hoja",
+            "src": "/projects/agroalerta-app-v2-1.webp",
+            "alt": "Inicio de la app Android de AgroAlerta AI con el botón Escanear una hoja",
             "caption": "Inicio · escanear una hoja"
           },
           {
-            "src": "/projects/agroalerta-mobile-2.webp",
-            "alt": "Resultado del análisis en la app móvil de AgroAlerta AI: roya, nivel de certeza y qué hacer hoy",
-            "caption": "Resultado · roya y nivel de certeza"
+            "src": "/projects/agroalerta-app-v2-2.webp",
+            "alt": "Pantalla ¿De dónde es la hoja? de la app Android de AgroAlerta AI para elegir parcela o usar la ubicación",
+            "caption": "Parcela · de dónde es la hoja"
           },
           {
-            "src": "/projects/agroalerta-mobile-3.webp",
-            "alt": "Parte inferior del resultado en la app móvil de AgroAlerta AI: guardar en mi parcela, escuchar consejos y aviso para acudir a un experto",
-            "caption": "Seguimiento · guardar en parcela y aviso a experto"
+            "src": "/projects/agroalerta-app-v2-3.webp",
+            "alt": "Resultado en la app Android de AgroAlerta AI: roya, nivel de certeza y qué hacer hoy",
+            "caption": "Resultado · roya y qué hacer hoy"
           }
         ]
-      }
+      },
+      "landingUrl": "https://agroalerta-emersonrodriguez1455-4551.vercel.app",
+      "apkUrl": "https://github.com/emersonrodriguez1455-lang/buildAndPitch/releases/latest/download/AgroAlerta-AI.apk"
     },
     {
       "id": "rastro",

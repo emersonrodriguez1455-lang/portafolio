@@ -1899,3 +1899,151 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 
 /* 18 dic 01:17: sin difuminado superior; inferior más ceñido al dock */
 .dock-fade { height: 104px; }
+
+/* ===== 18 dic: adaptación a PC / laptop / monitores (solo >= 1024px; móvil intacto) ===== */
+@media (min-width: 1024px) {
+  :root { --column: 960px; }
+  .page-column { padding-top: 64px; }
+
+  /* Hero con más presencia */
+  .hero-header { margin-bottom: 32px; }
+  .hero-avatar { width: 76px; height: 76px; border-radius: 16px; }
+  .hero-name { font-size: 26px; }
+  .hero-role { font-size: 16px; }
+  .hero-intro { font-size: 18px; line-height: 29px; max-width: 68ch; }
+  .hero-actions .pill, .hero-actions a, .hero-actions button { font-size: 15px; }
+
+  /* Carrusel más generoso: tarjeta activa ~780px, vecinas asomando */
+  .showcase { margin-inline: calc(50% - min(50vw, 640px)); }
+  .showcase { --cw: min(100% - 2 * var(--gutter), 780px); }
+  .showcase .carousel-nav button { width: 36px; height: 36px; }
+
+  /* Las 6 pestañas completas y centradas, sin scroll horizontal */
+  .project-tabs { overflow: visible; justify-content: center; margin-top: 20px; }
+  .project-tab { flex: 1 1 0; padding: 10px 14px; font-size: 14.5px; }
+
+  /* Ficha del proyecto: Problema / Aporte / Stack en 3 columnas */
+  .project-panel { margin-top: 18px; gap: 14px; font-size: 15px; line-height: 24px; }
+  .project-panel-title { font-size: 20px; line-height: 28px; }
+  .project-panel .project-detail-desc { max-width: 72ch; }
+  .project-panel .project-detail-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    gap: 8px 28px;
+    font-size: 14px; line-height: 22px;
+    align-items: start;
+  }
+
+  /* Página de detalle de proyecto */
+  .project-column { max-width: 1008px; }
+  .project-column .media-stage { padding: 36px; }
+  .project-column header p { max-width: 72ch !important; font-size: 17px !important; }
+  .project-hero-title h1 { font-size: 2.25rem !important; }
+  .project-close-btn { right: max(20px, calc(50vw - 504px)); top: 24px; }
+  .case-intro, .mobile-showcase-intro { max-width: 72ch; font-size: 16px; line-height: 26px; }
+  .phone-frame { max-width: 270px; }
+  .phone-row { gap: 32px; }
+  .case-step {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .case-notes { grid-template-columns: 1fr; gap: 2px; }
+  .case-notes dd { margin-bottom: 10px; }
+  .project-column .prose { font-size: 16.5px; }
+  .project-column .prose p, .project-column .prose li { max-width: 76ch; }
+
+  /* Blog: lista más amplia; artículo en ancho de lectura cómodo */
+  .page-column:has(> main .blog-entry), .page-column:has(.blog-entry) { max-width: 960px; }
+  .reading-column { max-width: 720px; }
+
+  /* Visor de CV: hoja tamaño documento centrada */
+  .cvv { background: light-dark(rgba(20, 20, 22, 0.55), rgba(0, 0, 0, 0.72)); }
+  .cvv::backdrop { background: light-dark(rgba(20, 20, 22, 0.55), rgba(0, 0, 0, 0.72)); }
+  .cvv[open] { background: transparent; }
+  .cvv-bar {
+    width: min(880px, calc(100vw - 64px));
+    margin: 16px auto 0;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-float);
+  }
+  .cvv-body { padding: 20px 24px 28px; }
+  .cvv-body img {
+    width: auto; max-width: min(800px, calc(100vw - 96px));
+    max-height: 82vh; height: auto;
+    border-radius: 6px;
+  }
+  .cvv-body.is-zoom { align-items: center; }
+  .cvv-body.is-zoom img { width: auto; max-width: none; max-height: none; height: auto; }
+  .cvv-body.is-zoom img { width: min(1200px, 92vw); }
+
+  /* Lightbox */
+  .lb-img { max-width: 88vw; max-height: 82vh; }
+  .lb-tools { top: 16px; right: 16px; }
+}
+@media (min-width: 1600px) {
+  :root { --column: 1000px; }
+  .showcase { --cw: min(100% - 2 * var(--gutter), 820px); }
+}
+
+/* ===== Ronda 2 PC ===== */
+@media (min-width: 1024px) {
+  /* Carrusel acotado por la altura de la ventana para que pestañas y ficha se vean sin bajar */
+  .showcase .carousel { width: min(var(--cw), calc((100vh - 372px) * 1.6)); }
+  /* CV: hoja de ancho documento legible; se baja con scroll si no cabe a lo alto */
+  .cvv-body img { width: min(780px, calc(100vw - 96px)); max-width: min(780px, calc(100vw - 96px)); max-height: none; }
+  .cvv-body.is-zoom img { width: min(1180px, 94vw); }
+  .cvv-bar { width: min(828px, calc(100vw - 64px)); }
+}
+/* Con el visor de CV o de imágenes abierto, el dock y su difuminado no deben verse encima */
+html.lb-open .dock, html.lb-open .dock-fade { visibility: hidden; }
+@media (min-width: 1024px) {
+  /* Ronda 2b: menos aire arriba en PC y carrusel según alto de ventana: pestañas visibles sin bajar */
+  .page-column { padding-top: 40px; }
+  .hero-header { margin-bottom: 22px; }
+  #proyectos.section { padding-top: 28px; }
+  .showcase .carousel { width: min(var(--cw), calc((100vh - 484px) * 1.6)); }
+}
+@media (min-width: 1024px) {
+  /* Ronda 2c: en PC el selector de 6 pestañas va arriba del carrusel: siempre visible y carrusel grande */
+  #proyectos.section { display: flex; flex-direction: column; }
+  #proyectos .section-heading { order: -2; }
+  #proyectos .project-tabs { order: -1; margin: 0 0 18px; }
+  .showcase .carousel { width: min(var(--cw), calc((100vh - 400px) * 1.6)); }
+}
+@media (min-width: 1024px) {
+  /* Ronda 2d: flechas y contador a los lados del carrusel (ahorra alto) para que el carrusel no quede bajo el dock */
+  .showcase .carousel-nav {
+    position: absolute !important; inset: 0 !important; margin: 0 !important;
+    pointer-events: none; display: flex !important; justify-content: space-between !important; align-items: center !important;
+    padding-inline: max(8px, calc(50% - var(--cw) / 2 - 64px));
+  }
+  .showcase .carousel-nav button { pointer-events: auto; }
+  .showcase .carousel-nav span { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 80%, transparent); }
+  .showcase { padding-bottom: 0; }
+  .showcase .carousel { width: min(var(--cw), calc((100vh - 432px) * 1.6)); }
+}
+@media (min-width: 1024px) {
+  /* Ronda 2e: contador fuera de la captura (junto a las pestañas) y Vista 3D fuera de la imagen */
+  .showcase .carousel-nav span { display: none; }
+  #proyectos .project-tabs { position: relative; }
+  .showcase .lite-toggle { bottom: auto !important; top: -50px !important; right: 0 !important; }
+}
+@media (min-width: 1024px) {
+  /* Vista 3D visible, fuera de la captura: en el margen derecho del escaparate */
+  .showcase .lite-toggle { top: auto !important; bottom: 10px !important; right: 12px !important; }
+}
+@media (min-width: 1024px) {
+  /* CV: fondo casi opaco para que no se transparenten flechas ni contenido detrás */
+  .cvv::backdrop { background: rgba(8, 8, 10, 0.9); }
+}
+@media (min-width: 1024px) { .cvv::backdrop { background: rgba(8, 8, 10, 0.97); } }
+@media (min-width: 1024px) {
+  /* Ronda 2f: Vista 3D alineado al borde derecho de la columna (no perdido en el borde del monitor) */
+  .showcase .lite-toggle { right: calc((100% - var(--column)) / 2) !important; }
+  /* Ficha del proyecto: que el título asome sobre el dock en laptop/1440 */
+  .showcase .carousel { width: min(var(--cw), calc((100vh - 476px) * 1.6)); }
+}

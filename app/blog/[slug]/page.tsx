@@ -32,9 +32,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       tags: p.tags,
       siteName: `${site.name} · Portafolio`,
       locale: 'es_GT',
-      images: [{ url: '/og-image-v3.png', width: 1200, height: 630 }],
+      images: [{ url: '/og-image-v4.png', width: 1200, height: 630 }],
     },
-    twitter: { card: 'summary_large_image', title: p.title, description: p.description, images: ['/og-image-v3.png'] },
+    twitter: { card: 'summary_large_image', title: p.title, description: p.description, images: ['/og-image-v4.png'] },
   }
 }
 
@@ -54,7 +54,7 @@ function jsonLd(p: Post) {
         dateModified: p.date,
         inLanguage: 'es',
         keywords: p.tags.join(', '),
-        image: `${SITE_URL}/og-image-v3.png`,
+        image: `${SITE_URL}/og-image-v4.png`,
         author: { '@type': 'Person', '@id': `${SITE_URL}/#persona`, name: site.fullName, url: `${SITE_URL}/` },
         publisher: { '@id': `${SITE_URL}/#persona` },
         isPartOf: { '@id': `${SITE_URL}/blog#blog` },

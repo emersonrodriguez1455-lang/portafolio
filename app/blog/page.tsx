@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: `${site.name} · Portafolio`,
     locale: 'es_GT',
-    images: [{ url: '/og-image-v3.png', width: 1200, height: 630 }],
+    images: [{ url: '/og-image-v4.png', width: 1200, height: 630 }],
   },
 }
 

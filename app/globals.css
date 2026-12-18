@@ -2047,3 +2047,31 @@ html.lb-open .dock, html.lb-open .dock-fade { visibility: hidden; }
   /* Ficha del proyecto: que el título asome sobre el dock en laptop/1440 */
   .showcase .carousel { width: min(var(--cw), calc((100vh - 476px) * 1.6)); }
 }
+
+/* ===== 18 dic: bloques visuales más amplios en monitores grandes (>= 1440px); texto y móvil intactos ===== */
+@media (min-width: 1440px) {
+  /* Detalle de proyecto: escenario visual, casos y pantallas móviles a ~1170 px */
+  .project-column .media-stage,
+  .project-column .case-steps,
+  .project-column .mobile-showcase {
+    width: min(1170px, calc(100vw - 96px));
+    margin-left: calc((100% - min(1170px, calc(100vw - 96px))) / 2);
+    margin-right: calc((100% - min(1170px, calc(100vw - 96px))) / 2);
+  }
+  .project-column .phone-frame { max-width: 300px; }
+  .project-close-btn { right: max(20px, calc(50vw - min(1170px, calc(100vw - 96px)) / 2)); }
+}
+@media (min-width: 1440px) {
+  /* Inicio: carrusel de proyectos más amplio (hasta ~1170 px), limitado por el alto de la ventana para no meterse bajo el dock */
+  /* El alto disponible va desde el carrusel (~352 px bajo el inicio) hasta el dock: así nunca queda debajo del dock */
+  /* Menos aire vertical arriba en monitores grandes: el carrusel empieza antes y puede crecer a lo ancho sin meterse bajo el dock */
+  .page-column { padding-top: 24px; }
+  .hero-header { margin-bottom: 12px; }
+  #proyectos.section { padding-top: 14px; }
+  #proyectos .section-heading { margin-bottom: 8px; }
+  #proyectos .project-tabs { margin-bottom: 10px; }
+  .showcase { padding-top: 2px; }
+  .showcase { --car-w: min(1170px, calc((100vh - 372px) * 1.6)); --cw: 1170px; margin-inline: calc(50% - min(50vw, 760px)); }
+  .showcase .carousel { width: var(--car-w); }
+  .showcase .lite-toggle { left: calc(50% + var(--car-w) / 2 + 14px) !important; right: auto !important; bottom: 12px !important; top: auto !important; transform: none !important; }
+}

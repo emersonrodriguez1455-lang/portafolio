@@ -102,7 +102,10 @@ export function Nav({ current }: NavProps = {}) {
     if (isProjectPage && scrollRef.current) {
       const activeEl = scrollRef.current.querySelector('[aria-current="page"]')
       if (activeEl) {
-        activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+        // Centrar al instante el proyecto activo: sin animación de scroll que "regrese" al proyecto anterior.
+        const box = scrollRef.current
+        const el = activeEl as HTMLElement
+        box.scrollLeft = Math.max(0, el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2)
       }
     }
   }, [isProjectPage, activeProjectId])
@@ -193,7 +196,7 @@ export function Nav({ current }: NavProps = {}) {
           </>
         )}
       </nav>
-          <div className="dock-fade" aria-hidden="true" />
+          {isProjectPage && <div className="dock-fade" aria-hidden="true" />}
     </>
   )
 }

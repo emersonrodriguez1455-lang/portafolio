@@ -35,12 +35,18 @@ export function useSlidePill(box: RefObject<HTMLElement | null>, selector: strin
         const prev = sessionStorage.getItem(persistKey)
         const el = c.querySelector<HTMLElement>(selector)
         if (prev && el) {
-          const [x, y, w, h] = prev.split(',').map(Number)
+          let [x, y, w, h] = prev.split(',').map(Number)
           if ([x, y, w, h].every(Number.isFinite) && (Math.abs(x - el.offsetLeft) > 1 || Math.abs(w - el.offsetWidth) > 1)) {
+            // Si el botón anterior quedó lejos (fuera de vista tras centrar la tira), arrancar cerca del destino: viaje corto.
+            const dist = x - el.offsetLeft
+            const far = Math.abs(dist) > 220
+            if (far) { x = el.offsetLeft + Math.sign(dist) * 56; w = el.offsetWidth }
             p.style.transition = 'none'
+            if (far) p.style.transitionDuration = '260ms'
             p.style.opacity = '1'
             p.style.width = `${w}px`; p.style.height = `${h}px`
             p.style.transform = `translate3d(${x}px, ${y}px, 0)`
+            if (far) window.setTimeout(() => { p.style.transitionDuration = '' }, 420)
             void p.offsetWidth
             p.style.transition = ''
             restored = true

@@ -13,6 +13,7 @@ import './globals.css'
 import './ux.css'
 import { Motion } from '@/components/motion'
 import { Lightbox } from '@/components/lightbox'
+import { CvViewer } from '@/components/cv-viewer'
 
 const title = SEO_TITLE
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'AXpbmpidLvJcGK9OF0bNBxyYlLOZGdCn8hdok-L7Hxo'
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <Motion />
         <Lightbox />
+        <CvViewer />
         {process.env.NODE_ENV === 'production' && (
           <>
             <Analytics />

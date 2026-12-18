@@ -96,7 +96,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
 
         {/* Ventana visual del proyecto */}
         <div className={`media-stage${p.video ? ' is-video' : ''}`}>
-        <div className={`window hairline${p.video ? '' : ' window-image'}`}>
+        <div className={`window hairline${p.video ? '' : ' window-image'}`} {...(p.video ? {} : { 'data-zoom': '', 'data-zoom-group': p.id, 'data-zoom-cap': p.img.alt, role: 'button', tabIndex: 0, 'aria-label': `Ampliar imagen: ${p.img.alt}` })}>
           {p.video ? (
             <ProjectVideo
               src={p.video.src}
@@ -118,7 +118,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
             <ul className="phone-row" aria-label="Pantallas del sistema móvil">
               {p.mobileShowcase.screens.map((s) => (
                 <li key={s.src} className="phone-item">
-                  <figure className="phone-frame">
+                  <figure className="phone-frame" data-zoom="" data-zoom-group={p.id} data-zoom-cap={s.caption || s.alt} role="button" tabIndex={0} aria-label={`Ampliar imagen: ${s.alt}`}>
                     <img src={s.src} alt={s.alt} width={585} height={1266} loading="lazy" decoding="async" />
                   </figure>
                   <p className="phone-caption">{s.caption}</p>
@@ -136,7 +136,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
             <ol className="case-steps">
               {p.caseStudy.steps.map((s, i) => (
                 <li key={s.src} className="case-step">
-                  <figure className="window hairline case-shot">
+                  <figure className="window hairline case-shot" data-zoom="" data-zoom-group={p.id} data-zoom-cap={s.alt} role="button" tabIndex={0} aria-label={`Ampliar imagen: ${s.alt}`}>
                     <ThemeImg light={s.src} dark={s.srcDark} alt={s.alt} width={1440} height={900} />
                   </figure>
                   <div className="case-text">

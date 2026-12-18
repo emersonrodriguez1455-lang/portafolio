@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ProjectLogo, BRAND } from './project-icons'
+import { useSlidePill, SlidePill } from './slide-pill'
 
 type NavProps = {
   current?: string
@@ -43,6 +44,9 @@ export function Nav({ current }: NavProps = {}) {
   const [active, setActive] = useState<string>(current ?? 'inicio')
   const [isDark, setIsDark] = useState<boolean>(false)
   const scrollRef = useRef<HTMLDivElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const stripPill = useSlidePill(scrollRef, 'a.project-link[aria-current="page"]', activeProjectId, 'pill-strip')
+  const dockPill = useSlidePill(navRef, ':scope > .dock-group > a[aria-current="page"]', `${active}|${pathname}`)
 
   useEffect(() => {
     const root = document.documentElement
@@ -98,7 +102,7 @@ export function Nav({ current }: NavProps = {}) {
     if (isProjectPage && scrollRef.current) {
       const activeEl = scrollRef.current.querySelector('[aria-current="page"]')
       if (activeEl) {
-        activeEl.scrollIntoView({ inline: 'center', block: 'nearest' })
+        activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
       }
     }
   }, [isProjectPage, activeProjectId])
@@ -106,7 +110,7 @@ export function Nav({ current }: NavProps = {}) {
   return (
     <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      <nav className={`dock hairline ${isProjectPage ? 'dock-projects' : ''}`} aria-label="Navegación principal">
+      <nav ref={navRef} className={`dock hairline ${isProjectPage ? 'dock-projects' : 'dock-slide'}`} aria-label="Navegación principal">
         {isProjectPage ? (
           <>
             <div className="dock-group">
@@ -117,6 +121,7 @@ export function Nav({ current }: NavProps = {}) {
             </div>
             <div className="dock-divider" aria-hidden="true" />
             <div className="dock-group project-strip" ref={scrollRef}>
+              <SlidePill pillRef={stripPill} kind="dock" />
               {PROJECTS.map(p => {
                 const isActive = activeProjectId === p.id
                 return (
@@ -145,6 +150,7 @@ export function Nav({ current }: NavProps = {}) {
           </>
         ) : (
           <>
+            <SlidePill pillRef={dockPill} kind="dock" />
             {/* Grupo 1 */}
             <div className="dock-group">
               <Link href={isHome ? '#inicio' : '/#inicio'} aria-current={active === 'inicio' ? 'page' : undefined} onClick={() => isHome && setActive('inicio')}>

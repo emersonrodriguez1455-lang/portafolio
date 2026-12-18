@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect, useCallback, KeyboardEvent } from 'react'
+import { useState, useEffect, useCallback, useRef, KeyboardEvent } from 'react'
+import { useSlidePill, SlidePill } from '@/components/slide-pill'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { PROJECTS } from '@/lib/portfolio'
@@ -11,6 +12,8 @@ export function Projects() {
   const router = useRouter()
   const [active, setActive] = useState(0)
   const [lite, setLite] = useState(false)
+  const tabsRef = useRef<HTMLDivElement>(null)
+  const tabPill = useSlidePill(tabsRef, '.project-tab.is-active', active)
 
   useEffect(() => {
     const isGlobalLite = document.documentElement.classList.contains('lite')
@@ -150,7 +153,8 @@ export function Projects() {
       </div>
 
       {/* Selector compacto: solo se lee el proyecto activo */}
-      <div className="project-tabs" role="tablist" aria-label="Proyectos de Emerson Sontay">
+      <div className="project-tabs" ref={tabsRef} role="tablist" aria-label="Proyectos de Emerson Sontay">
+        <SlidePill pillRef={tabPill} kind="tab" />
         {PROJECTS.map((p, idx) => {
           const isActive = idx === active
           return (

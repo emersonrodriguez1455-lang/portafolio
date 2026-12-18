@@ -1850,3 +1850,24 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .cvv-body img { min-width: 0; max-width: 100%; }
 .cvv-body.is-zoom img { max-width: none; }
 .cvv { overflow-x: hidden; }
+
+/* ===== 18 dic 01:10: dock del inicio fijo abajo + difuminado arriba y abajo ===== */
+.dock.dock-slide { position: fixed; }
+.dock-fade {
+  height: 124px;
+  z-index: 45;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 100%);
+}
+.top-fade {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 52px;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 45%, transparent) 0%, transparent 100%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.6) 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.6) 45%, transparent 100%);
+}
+.page-column { padding-bottom: 120px; }

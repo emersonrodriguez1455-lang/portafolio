@@ -196,7 +196,8 @@ export function Nav({ current }: NavProps = {}) {
           </>
         )}
       </nav>
-          {isProjectPage && <div className="dock-fade" aria-hidden="true" />}
+          <div className="dock-fade" aria-hidden="true" />
+      <div className="top-fade" aria-hidden="true" />
     </>
   )
 }

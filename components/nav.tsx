@@ -187,6 +187,7 @@ export function Nav({ current }: NavProps = {}) {
           </>
         )}
       </nav>
+          <div className="dock-fade" aria-hidden="true" />
     </>
   )
 }

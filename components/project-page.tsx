@@ -3,7 +3,7 @@ import type { ProjectView } from '@/lib/portfolio'
 import { PROJECTS, projectPath } from '@/lib/portfolio'
 import { Footer } from '@/components/sections'
 import { ProjectClose } from '@/components/project-close'
-import { BRAND, ProjectLogo } from '@/components/project-icons'
+import { BRAND, BTN, ProjectLogo } from '@/components/project-icons'
 import { ProjectVideo } from '@/components/project-video'
 import { ThemeImg } from '@/components/theme-img'
 
@@ -50,8 +50,8 @@ export function ProjectPage({ p }: { p: ProjectView }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
-                  background: brandColor,
-                  color: 'light-dark(#fff, #141416)',
+                  background: BTN[p.id] || '#2f6f3e',
+                  color: '#ffffff',
                   padding: '8px 16px',
                   borderRadius: '9999px',
                   textDecoration: 'none',
@@ -66,7 +66,7 @@ export function ProjectPage({ p }: { p: ProjectView }) {
               </a>
             )}
             {p.landingUrl && (
-              <a href={p.landingUrl} target="_blank" rel="noopener noreferrer" className="pill" style={{ padding: '8px 16px', minHeight: 44 }}>
+              <a href={p.landingUrl} target="_blank" rel="noopener noreferrer" style={{ background: BTN[p.id] || '#5a3420', color: '#ffffff', padding: '8px 16px', minHeight: 44, borderRadius: '9999px', textDecoration: 'none', fontSize: '14px', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                 Ver landing ↗
               </a>
             )}
@@ -74,8 +74,8 @@ export function ProjectPage({ p }: { p: ProjectView }) {
               <a
                 href={p.apkUrl}
                 style={{
-                  background: brandColor,
-                  color: 'light-dark(#fff, #141416)',
+                  background: BTN[p.id] || '#2f6f3e',
+                  color: '#ffffff',
                   padding: '8px 16px',
                   minHeight: 44,
                   borderRadius: '9999px',

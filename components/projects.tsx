@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, KeyboardEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { PROJECTS } from '@/lib/portfolio'
-import { ProjectLogo } from '@/components/project-icons'
+import { ProjectLogo, BTN } from '@/components/project-icons'
 import { ThemeImg } from '@/components/theme-img'
 
 export function Projects() {
@@ -163,7 +163,7 @@ export function Projects() {
               aria-selected={isActive}
               className={`project-tab ${isActive ? 'is-active' : ''}`}
               onClick={() => setActive(idx)}
-              style={{ ['--brand' as string]: p.swatch }}
+              style={{ ['--brand' as string]: p.swatch, ['--btn' as string]: BTN[p.id] || '#2f6f3e' }}
             >
               <span className="swatch-icon" aria-hidden="true">
                 <ProjectLogo id={p.id} />
@@ -183,7 +183,7 @@ export function Projects() {
             role="tabpanel"
             aria-labelledby={`tab-${p.id}`}
             className="project-panel"
-            style={{ ['--brand' as string]: p.swatch }}
+            style={{ ['--brand' as string]: p.swatch, ['--btn' as string]: BTN[p.id] || '#2f6f3e' }}
           >
             <div className="project-panel-head">
               <h3 className="project-panel-title">{p.title}</h3>

@@ -19,6 +19,16 @@ export const BRAND: Record<string, string> = {
   'rastro': 'light-dark(#2b5b84, #70ade3)',
 }
 
+/** Color del botón principal (Demo / landing / APK): tono propio de cada sistema, con texto blanco (contraste AA). */
+export const BTN: Record<string, string> = {
+  'tickets-tic': '#2f6f3e',
+  'formatos-tic': '#2f6f3e',
+  'agroalerta-ai': '#5a3420',
+  openmeld: '#2f2f35',
+  rastro: '#2b5b84',
+  'soporte-ti': '#2b6a78',
+}
+
 export const LOGOS: Record<string, string> = {
   'tickets-tic': '/logos/legumex.png',
   'soporte-ti': '/logos/soporte-ti.svg',
@@ -56,7 +66,16 @@ export function ProjectLogo({ id, size = 20 }: { id: string; size?: number }) {
         flex: 'none' 
       }}
     >
-      <img 
+      <img className="logo-base" 
+        src={src} 
+        alt="" 
+        aria-hidden="true" 
+        width={Math.round(size * 1.5)}
+        height={size}
+        decoding="async"
+        style={{ objectFit: 'contain', width: '100%', height: '100%' }}
+      />
+      <img className="logo-fill" 
         src={src} 
         alt="" 
         aria-hidden="true" 

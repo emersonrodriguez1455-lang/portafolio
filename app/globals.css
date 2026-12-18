@@ -1560,3 +1560,34 @@ a.cert-row { cursor: pointer; }
 
 /* Cambio de proyecto en el carrusel: transición solo de transform/opacity */
 .showcase .card { transition: transform .28s cubic-bezier(0.2, 0.7, 0.2, 1), opacity .26s ease; }
+
+/* Aviso en la tarjeta activa: al tocar la imagen se abre el caso completo */
+.showcase .card .card-hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: light-dark(rgba(255, 255, 255, 0.96), rgba(24, 24, 27, 0.94));
+  color: var(--text);
+  border: 1px solid light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.2));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 500;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: hint-in .28s ease both;
+}
+.showcase .card .card-hint-arrow { font-size: 12px; }
+@keyframes hint-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 639px) { .showcase .card .card-hint { top: 8px; right: 8px; padding: 5px 10px; font-size: 12px; } }
+.project-detail-actions.project-detail-secondary:empty { display: none; }
+.project-detail-actions a.apk-cta { text-decoration: none; }
+
+/* Botón ✕ de cerrar: halo del color del fondo para separarlo del texto al hacer scroll */
+.project-close-btn { box-shadow: 0 0 0 6px var(--bg), var(--shadow-float); }

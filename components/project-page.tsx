@@ -42,6 +42,56 @@ export function ProjectPage({ p }: { p: ProjectView }) {
           <p style={{ fontSize: '16px', color: 'var(--secondary)', lineHeight: 1.6, maxWidth: 640 }}>
             {p.summary}
           </p>
+          {(p.demoUrl || p.landingUrl || p.apkUrl) && (
+          <div className="project-top-actions" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 18 }}>
+            {p.demoUrl && (
+              <a
+                href={p.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  background: brandColor,
+                  color: 'light-dark(#fff, #141416)',
+                  padding: '8px 16px',
+                  borderRadius: '9999px',
+                  textDecoration: 'none',
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                Demo en vivo ↗
+              </a>
+            )}
+            {p.landingUrl && (
+              <a href={p.landingUrl} target="_blank" rel="noopener noreferrer" className="pill" style={{ padding: '8px 16px', minHeight: 44 }}>
+                Ver landing ↗
+              </a>
+            )}
+            {p.apkUrl && (
+              <a
+                href={p.apkUrl}
+                style={{
+                  background: brandColor,
+                  color: 'light-dark(#fff, #141416)',
+                  padding: '8px 16px',
+                  minHeight: 44,
+                  borderRadius: '9999px',
+                  textDecoration: 'none',
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                }}
+              >
+                Descargar APK ↓
+              </a>
+            )}
+          </div>
+          )}
         </header>
 
         {/* Ventana visual del proyecto */}
@@ -133,52 +183,6 @@ export function ProjectPage({ p }: { p: ProjectView }) {
           </dl>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            {p.demoUrl && (
-              <a
-                href={p.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  background: brandColor,
-                  color: 'light-dark(#fff, #141416)',
-                  padding: '8px 16px',
-                  borderRadius: '9999px',
-                  textDecoration: 'none',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                Demo en vivo ↗
-              </a>
-            )}
-            {p.landingUrl && (
-              <a href={p.landingUrl} target="_blank" rel="noopener noreferrer" className="pill" style={{ padding: '8px 16px', minHeight: 44 }}>
-                Ver landing ↗
-              </a>
-            )}
-            {p.apkUrl && (
-              <a
-                href={p.apkUrl}
-                style={{
-                  background: brandColor,
-                  color: 'light-dark(#fff, #141416)',
-                  padding: '8px 16px',
-                  minHeight: 44,
-                  borderRadius: '9999px',
-                  textDecoration: 'none',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
-              >
-                Descargar APK ↓
-              </a>
-            )}
             {p.repoUrl && (
               <a
                 href={p.repoUrl}

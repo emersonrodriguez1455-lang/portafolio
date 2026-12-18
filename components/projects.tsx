@@ -128,6 +128,9 @@ export function Projects() {
                 role={isActive ? "link" : "button"}
               >
                 {activeContent}
+                {isActive && (
+                  <span className="card-hint" aria-hidden="true">Clic para ver más <span className="card-hint-arrow">↗</span></span>
+                )}
               </div>
             )
           })}
@@ -188,6 +191,26 @@ export function Projects() {
             </div>
             <p className="project-panel-role">{p.status}</p>
             <p className="project-detail-desc">{p.summary}</p>
+            <div className="project-detail-actions">
+              {p.demoUrl && (
+                <a href={p.demoUrl} className="primary-link" target="_blank" rel="noopener noreferrer" style={{ padding: '0.5rem 1rem', textDecoration: 'none' }}>
+                  Demo en vivo ↗
+                </a>
+              )}
+              {p.landingUrl && (
+                <a href={p.landingUrl} className="primary-link" target="_blank" rel="noopener noreferrer" style={{ padding: '0.5rem 1rem', textDecoration: 'none' }}>
+                  Ver landing ↗
+                </a>
+              )}
+              {p.apkUrl && (
+                <a href={p.apkUrl} className="detail-cta apk-cta">
+                  Descargar APK ↓
+                </a>
+              )}
+              <Link href={`/proyectos/${p.id}`} className="main-link detail-cta">
+                Ver caso completo <span aria-hidden="true">→</span>
+              </Link>
+            </div>
             <dl className="project-detail-grid">
               {p.problem && (
                 <>
@@ -208,32 +231,14 @@ export function Projects() {
                 </>
               )}
             </dl>
-            <div className="project-detail-actions">
-              {p.demoUrl && (
-                <a href={p.demoUrl} className="primary-link" target="_blank" rel="noopener noreferrer" style={{ padding: '0.5rem 1rem', textDecoration: 'none' }}>
-                  Demo en vivo ↗
-                </a>
-              )}
-              <Link href={`/proyectos/${p.id}`} className="main-link detail-cta">
-                Ver caso completo <span aria-hidden="true">→</span>
-              </Link>
+            <div className="project-detail-actions project-detail-secondary">
               {p.repoUrl && (
                 <a href={p.repoUrl} target="_blank" rel="noopener noreferrer">
                   Código en GitHub ↗
                 </a>
               )}
-              {p.landingUrl && (
-                <a href={p.landingUrl} target="_blank" rel="noopener noreferrer">
-                  Ver landing ↗
-                </a>
-              )}
-              {p.apkUrl && (
-                <a href={p.apkUrl} className="apk-link">
-                  Descargar APK ↓
-                </a>
-              )}
             </div>
-            <p className="detail-hint">Tocá la imagen o «Ver caso completo» para abrir el detalle del proyecto.</p>
+            <p className="detail-hint">La imagen del proyecto y «Ver caso completo» abren el detalle.</p>
           </div>
         )
       })()}

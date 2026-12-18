@@ -1896,3 +1896,6 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   .project-panel > *, .project-column main > * { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* 18 dic 01:17: sin difuminado superior; inferior más ceñido al dock */
+.dock-fade { height: 104px; }
